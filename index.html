@@ -6,9 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="给右右的科普" />
+  <meta name="apple-mobile-web-app-title" content="给右右的 3D Science Museum" />
   <meta name="color-scheme" content="light" />
-  <title>给右右的科普 · 3D ENGINEERING ARCHIVE</title>
+  <title>给右右的 3D Science Museum</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5C4D'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23B48332' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23F7F5EE'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,6 +44,15 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    :focus {
+      outline: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--viridian) !important;
+      outline-offset: 2px;
     }
 
     html, body {
@@ -501,53 +510,55 @@
       flex-shrink: 0;
     }
 
-    /* High-Impact Solid International Deep Viridian Square Stamp (YY-01) */
-    .brand-emblem {
-      width: 44px;
-      height: 44px;
-      border-radius: 0;
-      background: var(--viridian);
-      color: #FFFFFF;
+    /* Live 60fps Three.js Armillary 3D Brand Emblem (48x48px Transparent) */
+    .brand-3d-emblem {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      min-height: 48px;
+      flex-shrink: 0;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      box-shadow: none;
-      font-family: var(--font-num);
-      font-variant-numeric: tabular-nums;
-      font-feature-settings: "tnum" 1;
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      line-height: 1;
+      overflow: visible;
+    }
+
+    .brand-3d-emblem canvas {
+      display: block;
+      width: 48px !important;
+      height: 48px !important;
+      pointer-events: none;
     }
 
     .brand-text {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
 
     .brand-title-row {
       display: flex;
       align-items: baseline;
-      gap: 6px;
+      gap: 7px;
+      white-space: nowrap;
     }
 
-    .brand-title {
-      font-size: 20px;
+    .brand-title-cn {
+      font-size: 19px;
       font-weight: 900;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.02em;
       color: var(--ink-black);
       line-height: 1.05;
     }
 
-    .brand-slash {
-      font-family: var(--font-mono);
+    .brand-title-en {
+      font-family: var(--font-num);
       font-size: 18px;
-      font-weight: 900;
+      font-weight: 700;
+      letter-spacing: 0.03em;
       color: var(--viridian);
-      line-height: 1;
+      line-height: 1.05;
     }
 
     .brand-subtitle {
@@ -555,47 +566,51 @@
       font-variant-numeric: tabular-nums;
       font-feature-settings: "tnum" 1;
       font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
+      font-weight: 600;
+      letter-spacing: 0.13em;
       color: var(--ink-secondary);
       line-height: 1.1;
     }
 
-    /* Center: Swiss Magazine Category Tabs (Cardless, Sharp Solid Black Active) */
-    .top-center-cluster {
+    /* Integrated Swiss Category Tabs inside Left Directory Header */
+    .drawer-filter-bar {
       display: flex;
-      align-items: center;
-      padding: 2px 4px;
-      min-height: 48px;
-    }
-
-    .filter-group {
-      display: flex;
-      align-items: center;
-      gap: 2px;
+      align-items: stretch;
+      border-bottom: 1px solid var(--rule-light);
+      flex-shrink: 0;
     }
 
     .filter-pill {
       appearance: none;
+      flex: 1 1 0;
       min-height: 44px;
       min-width: 44px;
-      padding: 0 16px;
+      padding: 0 4px;
       border-radius: 0;
       border: none;
+      border-right: 1px solid var(--rule-light);
       border-bottom: 2px solid transparent;
       background: transparent;
       color: var(--ink-secondary);
       font-family: inherit;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: background-color 0.16s var(--ease-swiss), color 0.16s var(--ease-swiss), border-color 0.16s var(--ease-swiss);
+    }
+
+    .filter-pill:last-child {
+      border-right: none;
     }
 
     .filter-pill:not(.is-active):hover {
       color: var(--ink-black);
+      background: rgba(15, 92, 77, 0.06);
       border-bottom-color: var(--viridian);
     }
 
@@ -1140,20 +1155,20 @@
     }
 
     /* =====================================================================
-     * ZONE 4: RIGHT MAGAZINE COVER DOSSIER (356px, Zero Cards, Pure Blur)
+     * ZONE 4: RIGHT MAGAZINE COVER DOSSIER (356px, Pure Details, Zero CTA)
      * ===================================================================== */
     #right-card {
-      top: calc(78px + var(--safe-top));
+      top: calc(82px + var(--safe-top));
       right: calc(22px + var(--safe-right));
       width: 356px;
-      max-height: calc(100vh - 166px - var(--safe-top) - var(--safe-bottom));
+      max-height: calc(100vh - 178px - var(--safe-top) - var(--safe-bottom));
       overflow-x: hidden;
       overflow-y: auto;
       scrollbar-width: none;
-      padding: 4px 0 8px 8px;
+      padding: 6px 4px 12px 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
       transform: translateX(calc(100% + 36px));
       opacity: 0;
       pointer-events: none;
@@ -1171,7 +1186,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 4px;
+      padding-bottom: 6px;
       border-bottom: 1px solid var(--rule-light);
     }
 
@@ -1186,19 +1201,19 @@
       color: var(--ink-black);
     }
 
-    /* Giant 68px Display Year + Sharp Deep Viridian NO.0X + 2px Swiss Rule */
+    /* Editorial Display Year + Sharp Deep Viridian NO.0X + 2px Swiss Rule */
     .card-header {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 12px;
     }
 
     .card-editorial-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 8px;
+      gap: 12px;
+      padding-bottom: 12px;
       border-bottom: 2px solid var(--ink-black);
     }
 
@@ -1206,10 +1221,10 @@
       font-family: var(--font-num);
       font-variant-numeric: tabular-nums;
       font-feature-settings: "tnum" 1;
-      font-size: 68px;
+      font-size: 60px;
       font-weight: 900;
-      line-height: 0.86;
-      letter-spacing: -0.055em;
+      line-height: 0.88;
+      letter-spacing: -0.05em;
       color: var(--ink-black);
     }
 
@@ -1217,7 +1232,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 6px;
+      gap: 7px;
       padding-top: 2px;
     }
 
@@ -1231,7 +1246,7 @@
       font-family: var(--font-num);
       font-variant-numeric: tabular-nums;
       font-feature-settings: "tnum" 1;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 900;
       letter-spacing: 0.10em;
       line-height: 1;
@@ -1252,14 +1267,14 @@
     .card-title-block {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
     }
 
     .card-title {
-      font-size: 32px;
+      font-size: 28px;
       font-weight: 900;
-      letter-spacing: -0.035em;
-      line-height: 1.08;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
       color: var(--ink-black);
       margin: 0;
     }
@@ -1267,7 +1282,7 @@
     .card-subtitle {
       font-size: 13px;
       font-weight: 600;
-      line-height: 1.38;
+      line-height: 1.46;
       color: var(--ink-secondary);
       margin: 0;
     }
@@ -1284,8 +1299,8 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
-      padding: 8px 0;
+      gap: 14px;
+      padding: 10px 0;
       border-bottom: 1px solid var(--rule-light);
       background: transparent;
     }
@@ -1304,7 +1319,7 @@
       font-family: var(--font-num);
       font-variant-numeric: tabular-nums;
       font-feature-settings: "tnum" 1;
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 900;
       letter-spacing: -0.03em;
       color: var(--ink-black);
@@ -1326,8 +1341,8 @@
     .radar-panel {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 6px 0;
+      gap: 16px;
+      padding: 10px 0 12px;
       border: none;
       border-bottom: 1px solid var(--rule-light);
       border-radius: 0;
@@ -1351,7 +1366,7 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
 
     .radar-meta-title {
@@ -1369,7 +1384,7 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--ink-secondary);
-      line-height: 1.35;
+      line-height: 1.4;
     }
 
     .radar-meta-val {
@@ -1382,7 +1397,7 @@
 
     /* Curator Guide — Frameless Left Brass Bar */
     .highlight-box {
-      padding: 2px 0 2px 12px;
+      padding: 4px 2px 4px 14px;
       border: none;
       border-left: 3px solid var(--brass);
       border-radius: 0;
@@ -1395,56 +1410,19 @@
       font-weight: 800;
       letter-spacing: 0.10em;
       color: var(--brass);
-      margin-bottom: 3px;
+      margin-bottom: 6px;
     }
 
     .highlight-text {
       font-size: 13px;
       font-weight: 500;
       color: var(--ink-black);
-      line-height: 1.48;
+      line-height: 1.56;
       margin: 0;
     }
 
-    /* Single Full-Width Sharp Rectangular Primary CTA */
-    .card-action-row {
-      display: block;
-      margin-top: 2px;
-    }
-
-    .brand-emblem, .filter-pill.is-active, .card-issue-no, .card-enter-btn, #primary-cta, #btn-cruise, .icon-btn:hover, .icon-btn.is-active, #btn-speed:hover, #btn-speed.is-active {
+    .filter-pill.is-active, .card-issue-no, #primary-cta, #btn-explode.is-exploded, #btn-cruise, .icon-btn:hover, .icon-btn.is-active, #btn-speed:hover, #btn-speed.is-active {
       text-shadow: none;
-    }
-
-    .card-enter-btn {
-      appearance: none;
-      width: 100%;
-      min-height: 48px;
-      padding: 0 20px;
-      border-radius: 0;
-      border: none;
-      background: var(--viridian);
-      color: #FFFFFF;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: none;
-      transition: background-color 0.16s var(--ease-swiss), transform 0.12s ease;
-    }
-
-    .card-enter-btn:hover {
-      background: var(--viridian-hover);
-      color: #FFFFFF;
-    }
-
-    .card-enter-btn:active {
-      transform: scale(0.99);
     }
 
     /* =====================================================================
@@ -1564,6 +1542,7 @@
       font-weight: 800;
       letter-spacing: 0.14em;
       color: var(--ink-secondary);
+      white-space: nowrap;
     }
 
     .timeline-bar {
@@ -1671,19 +1650,102 @@
       color: var(--ink-black);
     }
 
-    /* Right: Sharp Solid Black Enter 3D Hall Button */
+    /* Right: Action Cluster (Formal Outlined Secondary + Deep Viridian Solid Primary) */
+    .console-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Formal Secondary Button: Exploded Structural View ('结构透视') */
+    .btn-console-secondary {
+      appearance: none;
+      min-height: 46px;
+      min-width: 44px;
+      padding: 0 14px;
+      border-radius: 0;
+      border: 1.5px solid var(--viridian);
+      background: transparent;
+      color: var(--viridian);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.16s var(--ease-swiss), color 0.16s var(--ease-swiss), border-color 0.16s var(--ease-swiss), transform 0.12s ease;
+    }
+
+    .btn-console-secondary.is-visible {
+      display: inline-flex;
+    }
+
+    .btn-console-secondary:hover {
+      background: rgba(15, 92, 77, 0.10);
+      border-color: var(--viridian-hover);
+      color: var(--viridian-hover);
+    }
+
+    .btn-console-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-console-secondary svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .btn-console-secondary .explode-dot {
+      display: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brass);
+      flex-shrink: 0;
+    }
+
+    .btn-console-secondary.is-exploded {
+      background: var(--ink-black);
+      border-color: var(--ink-black);
+      color: #FFFFFF;
+    }
+
+    .btn-console-secondary.is-exploded:hover {
+      background: #232A28;
+      border-color: #232A28;
+      color: #FFFFFF;
+    }
+
+    .btn-console-secondary.is-exploded .explode-dot {
+      display: inline-block;
+    }
+
+    /* Primary Button: Deep Viridian Solid Enter 3D Hall / Blueprint CTA */
     #primary-cta {
       appearance: none;
       min-height: 46px;
+      min-width: 44px;
       padding: 0 18px;
       border-radius: 0;
-      border: none;
-      background: var(--ink-black);
+      border: 1.5px solid var(--viridian);
+      background: var(--viridian);
       color: #FFFFFF;
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 800;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -1691,12 +1753,17 @@
       white-space: nowrap;
       flex-shrink: 0;
       box-shadow: none;
-      transition: background-color 0.16s var(--ease-swiss);
+      transition: background-color 0.16s var(--ease-swiss), border-color 0.16s var(--ease-swiss), transform 0.12s ease;
     }
 
     #primary-cta:hover {
-      background: var(--viridian);
+      background: var(--viridian-hover);
+      border-color: var(--viridian-hover);
       color: #FFFFFF;
+    }
+
+    #primary-cta:active {
+      transform: scale(0.98);
     }
 
     #primary-cta svg {
@@ -1715,9 +1782,9 @@
       font-feature-settings: "tnum" 1;
       font-size: 12px;
       font-weight: 700;
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.80);
       padding-right: 9px;
-      border-right: 1px solid rgba(255, 255, 255, 0.25);
+      border-right: 1px solid rgba(255, 255, 255, 0.28);
     }
 
     /* High-Key White / Deep Viridian Precision Aperture Warp Overlay */
@@ -1926,21 +1993,32 @@
     /* Responsive adjustments */
     @media (max-width: 1280px) {
       .tick-meter-wrap, .telemetry-status { display: none; }
+      .cta-badge { display: none; }
+      .operation-console { gap: 12px; padding: 6px 10px; }
+    }
+
+    @media (max-width: 1080px) {
+      .era-tick .era-name { display: none; }
+      .era-tick { padding: 0 8px 4px; }
+      .timeline-header { gap: 8px; }
+      .timeline-op-tag { letter-spacing: 0.05em; }
+      #left-drawer { width: 286px; }
+      #right-card { width: 332px; gap: 11px; }
+      .card-display-year { font-size: 52px; }
+      .card-title { font-size: 25px; }
+      .spec-row { padding: 8px 0; }
+      .radar-panel { padding: 8px 0 10px; }
     }
 
     @media (max-width: 960px) {
       .brand-subtitle { display: none; }
-      #top-bar { flex-wrap: wrap; }
-      .top-center-cluster { order: 3; width: 100%; justify-content: center; overflow-x: auto; }
-      #left-drawer { top: calc(144px + var(--safe-top)); width: 272px; }
-      #left-expand-btn { top: calc(144px + var(--safe-top)); }
-      #right-card { top: calc(144px + var(--safe-top)); width: 316px; max-height: calc(100vh - 246px - var(--safe-top) - var(--safe-bottom)); }
-      .cta-badge { display: none; }
-      .operation-console { gap: 10px; padding: 6px 8px; }
-      .console-transport { padding-right: 10px; gap: 4px; }
+      #left-drawer { top: calc(82px + var(--safe-top)); width: 272px; }
+      #left-expand-btn { top: calc(82px + var(--safe-top)); }
+      #right-card { top: calc(82px + var(--safe-top)); width: 316px; max-height: calc(100vh - 176px - var(--safe-top) - var(--safe-bottom)); }
+      .operation-console { gap: 8px; padding: 6px 8px; }
+      .console-transport { padding-right: 8px; gap: 4px; }
       .timeline-bar { gap: 4px; }
-      .era-tick { padding: 0 8px 4px; }
-      .era-tick .era-name { display: none; }
+      .era-tick { padding: 0 7px 4px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1967,7 +2045,7 @@
 </head>
 <body class="is-intro">
   <!-- 3D High-Key Ceramic Studio Stage -->
-  <div id="canvas-container" aria-label="给右右的科普 3D 精密工程实验馆画布"></div>
+  <div id="canvas-container" aria-label="给右右的 3D Science Museum 精密工程实验馆画布"></div>
 <!-- 2D Projected Labels & Azimuth Dial Markers -->
   <div id="projection-layer" aria-hidden="false"></div>
 
@@ -2021,26 +2099,17 @@
     </div>
   </div>
 
-  <!-- Zone 1: Top Swiss Editorial Masthead (Cardless Pure Transparent + Blur) -->
+  <!-- Zone 1: Top Swiss Editorial Masthead (Live 3D Icon + Bilingual Brand, Zero Duplicate Filter) -->
   <header id="top-bar" class="hud-zone">
     <div class="brand-pill studio-surface">
-      <div class="brand-emblem tabular" aria-hidden="true">YY-01</div>
+      <div id="brand-3d-icon" class="brand-3d-emblem" aria-hidden="true"></div>
       <div class="brand-text">
         <div class="brand-title-row">
-          <span class="brand-title">给右右的科普</span>
-          <span class="brand-slash">/</span>
+          <span class="brand-title-cn">给右右的</span>
+          <span class="brand-title-en">3D Science Museum</span>
         </div>
-        <span class="brand-subtitle">3D ENGINEERING ARCHIVE</span>
+        <span class="brand-subtitle">ENGINEERING OBSERVATORY · EST. 2026</span>
       </div>
-    </div>
-
-    <div class="top-center-cluster studio-surface">
-      <nav class="filter-group" aria-label="展品分类筛选">
-        <button class="filter-pill is-active" type="button" data-filter="all">全部展品</button>
-        <button class="filter-pill" type="button" data-filter="space">航天探索</button>
-        <button class="filter-pill" type="button" data-filter="rail">轨道传奇</button>
-        <button class="filter-pill" type="button" data-filter="blueprint">筹备蓝图</button>
-      </nav>
     </div>
 
     <div class="utility-group studio-surface" aria-label="实验馆快捷控制">
@@ -2113,6 +2182,12 @@
       </div>
       <button id="btn-collapse-left" class="icon-btn" type="button" title="折叠展品名录" aria-label="折叠展品名录">◀</button>
     </div>
+    <nav class="drawer-filter-bar" aria-label="展品分类筛选">
+      <button class="filter-pill is-active" type="button" data-filter="all">全部</button>
+      <button class="filter-pill" type="button" data-filter="space">航天</button>
+      <button class="filter-pill" type="button" data-filter="rail">轨道</button>
+      <button class="filter-pill" type="button" data-filter="blueprint">蓝图</button>
+    </nav>
     <div id="exhibit-list" class="exhibit-list" role="listbox" aria-label="展品列表"></div>
   </aside>
 
@@ -2178,16 +2253,6 @@
       <div class="highlight-label">GUIDE // 亲子看点导览</div>
       <p id="rc-highlight" class="highlight-text"></p>
     </div>
-
-    <div class="card-action-row">
-      <button id="rc-enter-btn" class="card-enter-btn" type="button">
-        <span id="rc-enter-label">进入 3D 展厅</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12h14" />
-          <path d="M13 6l6 6-6 6" />
-        </svg>
-      </button>
-    </div>
   </aside>
 
   <!-- Zone 3: Bottom Centered OPERATION LOG / Human Engineering Era Console -->
@@ -2236,14 +2301,25 @@
         </div>
       </div>
 
-      <button id="primary-cta" type="button">
-        <span id="cta-exhibit-tag" class="cta-badge tabular">2026 · SpaceX 星舰</span>
-        <span id="cta-text">进入 3D 展厅</span>
-        <svg viewBox="0 0 24 24">
-          <path d="M5 12h14" />
-          <path d="M13 6l6 6-6 6" />
-        </svg>
-      </button>
+      <div class="console-actions">
+        <button id="btn-explode" class="btn-console-secondary" type="button" aria-pressed="false" title="轴向拆解结构透视">
+          <span class="explode-dot" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3l8 4-8 4-8-4 8-4z" />
+            <path d="M4 12l8 4 8-4" />
+            <path d="M4 17l8 4 8-4" />
+          </svg>
+          <span id="explode-label">结构透视</span>
+        </button>
+        <button id="primary-cta" type="button">
+          <span id="cta-exhibit-tag" class="cta-badge tabular">2026 · SpaceX 星舰</span>
+          <span id="cta-text">进入 3D 展厅</span>
+          <svg viewBox="0 0 24 24">
+            <path d="M5 12h14" />
+            <path d="M13 6l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -2481,6 +2557,7 @@
       selectedId: 'starship',
       hoveredId: null,
       isFocused: false,
+      isExploded: false,
       filter: 'all',
       leftCollapsed: false,
       rightCardOpen: false,
@@ -4575,6 +4652,37 @@
         boilerGroup.add(sp);
         steamPuffs.push(sp);
       }
+      // Precision Viridian/Brass dashed explode guide axes (visible during Structural Explode)
+      const bbAxisVertGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0.55, 0.32, 0),
+        new THREE.Vector3(0.55, 1.92, 0)
+      ]);
+      const bbAxisMat = new THREE.LineDashedMaterial({
+        color: VIRIDIAN_PRIMARY,
+        dashSize: 0.12,
+        gapSize: 0.08,
+        transparent: true,
+        opacity: 0
+      });
+      const bbAxisVert = new THREE.Line(bbAxisVertGeo, bbAxisMat);
+      bbAxisVert.computeLineDistances();
+      root.add(bbAxisVert);
+
+      const bbAxisHorizGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(-2.45, 0.72, 0),
+        new THREE.Vector3(-0.35, 0.72, 0)
+      ]);
+      const bbAxisHorizMat = new THREE.LineDashedMaterial({
+        color: BRASS_GOLD,
+        dashSize: 0.12,
+        gapSize: 0.08,
+        transparent: true,
+        opacity: 0
+      });
+      const bbAxisHoriz = new THREE.Line(bbAxisHorizGeo, bbAxisHorizMat);
+      bbAxisHoriz.computeLineDistances();
+      root.add(bbAxisHoriz);
+
       enableShadows(root);
       root.userData.partAnchors = [
         { group: boilerGroup, local: new THREE.Vector3(0.45, 0.88, 0.15) },
@@ -4587,7 +4695,14 @@
         couplingRods,
         fireboxMat,
         steamPuffs,
-        railGrp
+        railGrp,
+        explode: {
+          progress: 0,
+          chassisGroup,
+          boilerGroup,
+          cabTenderGroup,
+          axisMats: [bbAxisMat, bbAxisHorizMat]
+        }
       };
       return root;
     }
@@ -4622,13 +4737,18 @@
         bar.position.y = y0;
         lutGrp.add(bar);
       }
-      // Articulated Apollo Crew Access Swing-Arm
+      // Articulated Apollo Crew Access Swing-Arm (bolted directly to LUT mast hinge collar)
       const swingArmPivot = new THREE.Group();
-      swingArmPivot.position.set(0.06, 3.25, 0);
-      const swingArm = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.065, 0.075), lutMat);
-      swingArm.position.set(0.54, 0, 0.48);
-      swingArm.rotation.y = -0.72;
+      swingArmPivot.position.set(0, 3.25, 0);
+      swingArmPivot.rotation.y = -0.75;
+      const swingCollar = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.14, 0.16), gunmetalMat);
+      swingArmPivot.add(swingCollar);
+      const swingArm = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.065, 0.072), lutMat);
+      swingArm.position.set(0.59, 0, 0);
       swingArmPivot.add(swingArm);
+      const swingTip = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.10, 0.11), satinSteelMat);
+      swingTip.position.set(1.18, 0, 0);
+      swingArmPivot.add(swingTip);
       lutGrp.add(swingArmPivot);
       root.add(lutGrp);
 
@@ -4809,6 +4929,32 @@
       const lesTip = new THREE.Mesh(new THREE.ConeGeometry(0.034, 0.14, 14), viridianEnamelMat);
       lesTip.position.y = 5.67;
       apolloGroup.add(lesTip);
+      // Precision Viridian/Brass dashed axial explode centerline + stage marker rings
+      const svAxisGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0.25, 0),
+        new THREE.Vector3(0, 8.20, 0)
+      ]);
+      const svAxisMat = new THREE.LineDashedMaterial({
+        color: VIRIDIAN_PRIMARY,
+        dashSize: 0.16,
+        gapSize: 0.10,
+        transparent: true,
+        opacity: 0
+      });
+      const svAxisLine = new THREE.Line(svAxisGeo, svAxisMat);
+      svAxisLine.computeLineDistances();
+      rocketStack.add(svAxisLine);
+
+      const svJointRings = [];
+      [2.12, 3.65, 5.20].forEach(jy => {
+        const jMat = new THREE.MeshBasicMaterial({ color: BRASS_GOLD, transparent: true, opacity: 0 });
+        const jRing = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.009, 8, 36), jMat);
+        jRing.rotation.x = Math.PI / 2;
+        jRing.position.y = jy;
+        rocketStack.add(jRing);
+        svJointRings.push(jMat);
+      });
+
       enableShadows(root);
       root.userData.partAnchors = [
         { group: apolloGroup, local: new THREE.Vector3(0.0, 4.95, 0.0) },
@@ -4821,7 +4967,16 @@
         padRingMat,
         emberSprites,
         swingArmPivot,
-        rocketStack
+        rocketStack,
+        explode: {
+          progress: 0,
+          s1Group,
+          s2Group,
+          s3Group,
+          apolloGroup,
+          axisMats: [svAxisMat],
+          jointRingMats: svJointRings
+        }
       };
       return root;
     }
@@ -4847,14 +5002,119 @@
         leg.position.set(Math.cos(a) * 0.70, 0.11, Math.sin(a) * 0.70);
         root.add(leg);
       }
-      // Subtle Mechazilla tower silhouette on rear-left of plinth
-      const towerMast = new THREE.Mesh(new THREE.BoxGeometry(0.16, 4.1, 0.16), gunmetalMat);
-      towerMast.position.set(-1.15, 2.08, -1.05);
-      root.add(towerMast);
-      [-0.22, 0.22].forEach(cz => {
-        const chop = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.055, 0.055), satinSteelMat);
-        chop.position.set(-0.65, 3.35, -0.82 + cz);
-        root.add(chop);
+      // Stage 0 Mechazilla Launch & Catch Tower (Fully Connected Truss Mast + Guide Rails + Catch Carriage + Bolted Chopsticks)
+      const stage0Tower = new THREE.Group();
+      stage0Tower.position.set(-1.12, 0.06, -0.96);
+      stage0Tower.rotation.y = -Math.atan2(0.96, 1.12); // local +X points dead-center at rocket (0, y, 0)
+      root.add(stage0Tower);
+
+      // Concrete/Steel Tower Pedestal Base seated flush on plinth
+      const towerPedestal = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.24, 0.40), gunmetalMat);
+      towerPedestal.position.set(0, 0.12, 0);
+      stage0Tower.add(towerPedestal);
+
+      // Structural dark inner core + 4 heavy corner steel columns
+      const towerH = 4.24;
+      const towerCore = new THREE.Mesh(new THREE.BoxGeometry(0.18, towerH - 0.12, 0.18), gunmetalMat);
+      towerCore.position.set(0, 0.22 + (towerH - 0.12) * 0.5, 0);
+      stage0Tower.add(towerCore);
+
+      const colOff = 0.125;
+      [[-colOff, -colOff], [colOff, -colOff], [-colOff, colOff], [colOff, colOff]].forEach(([cx, cz]) => {
+        const col = new THREE.Mesh(new THREE.BoxGeometry(0.044, towerH, 0.044), titaniumMat);
+        col.position.set(cx, 0.20 + towerH * 0.5, cz);
+        stage0Tower.add(col);
+      });
+
+      // 9 Horizontal Truss Cross-Beams & Diagonal Bracing Struts along the mast
+      const bayCount = 8;
+      const bayH = (towerH - 0.24) / bayCount;
+      for (let b = 0; b <= bayCount; b++) {
+        const by = 0.30 + b * bayH;
+        const ring = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.036, 0.30), gunmetalMat);
+        ring.position.set(0, by, 0);
+        stage0Tower.add(ring);
+        if (b < bayCount) {
+          const byNext = by + bayH;
+          // Front & rear diagonal truss struts
+          [-colOff, colOff].forEach(sz => {
+            const pA = new THREE.Vector3(-colOff, by, sz);
+            const pB = new THREE.Vector3(colOff, byNext, sz);
+            stage0Tower.add(createStrut(pA, pB, 0.011, satinSteelMat));
+          });
+          [-colOff, colOff].forEach(sx => {
+            const pC = new THREE.Vector3(sx, by, -colOff);
+            const pD = new THREE.Vector3(sx, byNext, colOff);
+            stage0Tower.add(createStrut(pC, pD, 0.011, satinSteelMat));
+          });
+        }
+      }
+
+      // Top Lightning Arrestor Mast & Crown Cap
+      const towerCap = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.07, 0.34), titaniumMat);
+      towerCap.position.set(0, 0.20 + towerH + 0.02, 0);
+      stage0Tower.add(towerCap);
+      const lightningRod = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.018, 0.42, 8), brushedBrassMat);
+      lightningRod.position.set(0, 0.20 + towerH + 0.24, 0);
+      stage0Tower.add(lightningRod);
+
+      // Dual Vertical Carriage Guide Rails on rocket-facing side (+X)
+      [-0.105, 0.105].forEach(rz => {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(0.036, towerH - 0.16, 0.032), satinSteelMat);
+        rail.position.set(0.165, 0.20 + towerH * 0.5, rz);
+        stage0Tower.add(rail);
+      });
+
+      // Catch Carriage (滑轨抱臂小车) firmly gripping the mast & guide rails
+      const carriageY = 3.24;
+      const catchCarriage = new THREE.Group();
+      catchCarriage.position.set(0, carriageY, 0);
+      stage0Tower.add(catchCarriage);
+
+      // Wrap-around carriage collar hugging tower mast & rails (x: -0.17 to +0.26)
+      const carriageSleeve = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.34, 0.38), gunmetalMat);
+      carriageSleeve.position.set(0.05, 0, 0);
+      catchCarriage.add(carriageSleeve);
+
+      // Front heavy mounting beam carrying the two chopstick hinges
+      const carriageCrossbar = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.28, 0.56), titaniumMat);
+      carriageCrossbar.position.set(0.24, 0, 0);
+      catchCarriage.add(carriageCrossbar);
+
+      // Upper & lower brass-accented rail guide shoes
+      [-0.16, 0.16].forEach(sy => {
+        const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.036, 0.42), satinSteelMat);
+        shoe.position.set(0.05, sy, 0);
+        catchCarriage.add(shoe);
+      });
+
+      // Two Mechazilla Chopsticks Arms physically bolted to the Catch Carriage Hinge Turrets
+      [-1, 1].forEach(side => {
+        const zPivot = side * 0.24;
+        // Heavy vertical pivot turret cylinder on carriage crossbar
+        const turret = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.32, 12), gunmetalMat);
+        turret.position.set(0.27, 0, zPivot);
+        catchCarriage.add(turret);
+
+        // Chopstick arm assembly extending from turret (x = 0.27) toward booster (x = 1.32)
+        const armGrp = new THREE.Group();
+        armGrp.position.set(0.27, 0, zPivot);
+        armGrp.rotation.y = side * -0.05; // slight embrace angle toward vehicle
+        catchCarriage.add(armGrp);
+
+        const armBeam = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.082, 0.064), satinSteelMat);
+        armBeam.position.set(0.53, 0, 0);
+        armGrp.add(armBeam);
+
+        // Inner dark rubberized catch cushion rail
+        const cushion = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.036, 0.022), gunmetalMat);
+        cushion.position.set(0.56, 0.015, -side * 0.036);
+        armGrp.add(cushion);
+
+        // Upper diagonal hydraulic actuator brace bolted from carriage top to arm mid-span
+        const braceP1 = new THREE.Vector3(0.22, 0.18, zPivot * 0.85);
+        const braceP2 = new THREE.Vector3(0.68, 0.02, zPivot + side * 0.01);
+        catchCarriage.add(createStrut(braceP1, braceP2, 0.016, titaniumMat));
       });
 
       const steelMat = new THREE.MeshPhysicalMaterial({
@@ -5058,6 +5318,32 @@
         rvac.position.set(Math.cos(a) * 0.19, shipY0 + 0.06, Math.sin(a) * 0.19);
         shipGroup.add(rvac);
       }
+      // Precision Viridian/Brass dashed axial explode centerline + stage marker rings
+      const ssAxisGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0.22, 0),
+        new THREE.Vector3(0, 7.60, 0)
+      ]);
+      const ssAxisMat = new THREE.LineDashedMaterial({
+        color: VIRIDIAN_PRIMARY,
+        dashSize: 0.16,
+        gapSize: 0.10,
+        transparent: true,
+        opacity: 0
+      });
+      const ssAxisLine = new THREE.Line(ssAxisGeo, ssAxisMat);
+      ssAxisLine.computeLineDistances();
+      vehicleStack.add(ssAxisLine);
+
+      const ssJointRings = [];
+      [3.12, 4.35].forEach(jy => {
+        const jMat = new THREE.MeshBasicMaterial({ color: BRASS_GOLD, transparent: true, opacity: 0 });
+        const jRing = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.009, 8, 36), jMat);
+        jRing.rotation.x = Math.PI / 2;
+        jRing.position.y = jy;
+        vehicleStack.add(jRing);
+        ssJointRings.push(jMat);
+      });
+
       enableShadows(root);
       root.userData.partAnchors = [
         { group: shipGroup, local: new THREE.Vector3(0.30, 4.25, 0.22) },
@@ -5070,47 +5356,92 @@
         plasmaSprite,
         plasmaRipples,
         aeroFlaps,
-        gridFins
+        gridFins,
+        explode: {
+          progress: 0,
+          boosterGroup,
+          hotStageGroup,
+          shipGroup,
+          axisMats: [ssAxisMat],
+          jointRingMats: ssJointRings
+        }
       };
       return root;
     }
 
-    /* ---- Blueprint Exhibits: Refined Architectural Frosted White + Crisp Graphite Wireframe ---- */
+    /* ---- Blueprint Exhibits: Swiss Precision CAD Sculptures (#1D3C36 Edges + #D8E2DE Core + #B48332 Anchors) ---- */
+    const BLUEPRINT_EDGE_COLOR = 0x1D3C36;
+
     function buildBlueprintMat() {
       return new THREE.MeshPhysicalMaterial({
-        color: 0xFAF9F5,
-        roughness: 0.34,
-        metalness: 0.04,
+        color: 0xD8E2DE,
+        roughness: 0.36,
+        metalness: 0.08,
         transparent: true,
-        opacity: 0.78,
-        clearcoat: 0.35
+        opacity: 0.80,
+        clearcoat: 0.26,
+        polygonOffset: true,
+        polygonOffsetFactor: 1,
+        polygonOffsetUnits: 1
       });
+    }
+
+    function addBrassAnchorPin(parent, x, y, z, r = 0.028) {
+      const pin = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 10), brushedBrassMat);
+      pin.position.set(x, y, z);
+      parent.add(pin);
+      return pin;
+    }
+
+    function addCadLines(parent, pointPairs, colorHex = BLUEPRINT_EDGE_COLOR, opacity = 0.82) {
+      const geo = new THREE.BufferGeometry().setFromPoints(pointPairs);
+      const lines = new THREE.LineSegments(
+        geo,
+        new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity })
+      );
+      parent.add(lines);
+      return lines;
     }
 
     function buildConcordeSculpture() {
       const root = new THREE.Group();
       root.scale.setScalar(1.16);
-      const plinth = createMachinedPlinth(1.85, GRAPHITE_MID, true);
+      const plinth = createMachinedPlinth(1.85, BLUEPRINT_EDGE_COLOR, true);
       plinth.position.y = -0.10;
       root.add(plinth);
 
       const bpMat = buildBlueprintMat();
       const bodyGrp = new THREE.Group();
-      bodyGrp.position.y = 0.88;
+      bodyGrp.position.y = 0.90;
       bodyGrp.rotation.x = -0.12;
       root.add(bodyGrp);
 
       // Needle-slender fuselage + droop snoot nosecone
       const fuse = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 3.0, 20), bpMat);
       fuse.rotation.z = Math.PI / 2;
-      addDraftingEdges(fuse, GRAPHITE_DARK, 0.45, 22);
+      addDraftingEdges(fuse, BLUEPRINT_EDGE_COLOR, 0.84, 14);
       bodyGrp.add(fuse);
 
       const nose = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.88, 20), bpMat);
       nose.rotation.z = -Math.PI / 2 - 0.10;
       nose.position.set(1.90, -0.04, 0);
-      addDraftingEdges(nose, GRAPHITE_DARK, 0.48, 22);
+      addDraftingEdges(nose, BLUEPRINT_EDGE_COLOR, 0.86, 14);
       bodyGrp.add(nose);
+
+      // Fuselage structural rib frames & dorsal spine centerline
+      [-1.15, -0.65, -0.15, 0.35, 0.85, 1.32].forEach(rx => {
+        const rib = new THREE.Mesh(
+          new THREE.TorusGeometry(0.122, 0.0055, 6, 24),
+          new THREE.MeshBasicMaterial({ color: BLUEPRINT_EDGE_COLOR, transparent: true, opacity: 0.82 })
+        );
+        rib.rotation.y = Math.PI / 2;
+        rib.position.set(rx, 0, 0);
+        bodyGrp.add(rib);
+      });
+      addCadLines(bodyGrp, [
+        new THREE.Vector3(-1.48, 0.135, 0), new THREE.Vector3(1.48, 0.115, 0),
+        new THREE.Vector3(1.48, 0.115, 0), new THREE.Vector3(2.33, -0.08, 0)
+      ], BLUEPRINT_EDGE_COLOR, 0.86);
 
       // True Ogival Delta Wing (ExtrudeGeometry)
       const wingShape = new THREE.Shape();
@@ -5124,27 +5455,45 @@
       wingGeo.rotateX(Math.PI / 2);
       const wing = new THREE.Mesh(wingGeo, bpMat);
       wing.position.set(0.0, -0.02, 0);
-      addDraftingEdges(wing, GRAPHITE_DARK, 0.52, 18);
+      addDraftingEdges(wing, BLUEPRINT_EDGE_COLOR, 0.88, 12);
       bodyGrp.add(wing);
 
-      // Vertical tailfin
+      // Upper wing skin panel seams, ribs & elevon hinge drafting lines
+      const wingCadPts = [];
+      const wy = 0.035;
+      [-0.32, -0.62, -0.92, -1.16].forEach(wx => {
+        const halfSpan = wx === -0.32 ? 0.56 : (wx === -0.62 ? 0.86 : (wx === -0.92 ? 1.12 : 1.28));
+        wingCadPts.push(new THREE.Vector3(wx, wy, -halfSpan), new THREE.Vector3(wx, wy, halfSpan));
+      });
+      [-0.45, -0.82, 0.45, 0.82].forEach(wz => {
+        const xFront = Math.abs(wz) > 0.6 ? -0.58 : -0.18;
+        wingCadPts.push(new THREE.Vector3(xFront, wy, wz), new THREE.Vector3(-1.41, wy, wz));
+      });
+      addCadLines(bodyGrp, wingCadPts, BLUEPRINT_EDGE_COLOR, 0.78);
+
+      // Vertical tailfin + rudder hinge line
       const fin = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.68, 4), bpMat);
       fin.scale.set(1.35, 1.0, 0.14);
       fin.position.set(-1.18, 0.34, 0);
-      addDraftingEdges(fin, GRAPHITE_DARK, 0.48, 18);
+      addDraftingEdges(fin, BLUEPRINT_EDGE_COLOR, 0.86, 12);
       bodyGrp.add(fin);
 
-      // Twin Olympus 593 under-wing nacelles
+      // Twin Olympus 593 under-wing nacelles with intake splitters
       [-0.46, 0.46].forEach(z => {
         const nac = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.11, 0.18), bpMat);
         nac.position.set(-0.98, -0.09, z);
-        addDraftingEdges(nac, GRAPHITE_DARK, 0.50, 18);
+        addDraftingEdges(nac, BLUEPRINT_EDGE_COLOR, 0.86, 12);
         bodyGrp.add(nac);
       });
 
+      // Fine Antique Brass (#B48332) CAD datum anchor pins
+      addBrassAnchorPin(bodyGrp, 1.48, 0.02, 0, 0.026);
+      addBrassAnchorPin(bodyGrp, -1.24, 0.03, 1.24, 0.024);
+      addBrassAnchorPin(bodyGrp, -1.24, 0.03, -1.24, 0.024);
+
       // Architectural display pylon
-      const pylon = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.042, 0.85, 12), titaniumMat);
-      pylon.position.y = 0.42;
+      const pylon = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.042, 0.87, 12), titaniumMat);
+      pylon.position.y = 0.43;
       root.add(pylon);
 
       enableShadows(root);
@@ -5154,7 +5503,7 @@
     function buildISSSculpture() {
       const root = new THREE.Group();
       root.scale.setScalar(1.16);
-      const plinth = createMachinedPlinth(1.85, GRAPHITE_MID, true);
+      const plinth = createMachinedPlinth(1.85, BLUEPRINT_EDGE_COLOR, true);
       plinth.position.y = -0.10;
       root.add(plinth);
 
@@ -5166,30 +5515,60 @@
 
       // Main Integrated Truss Spine
       const truss = new THREE.Mesh(new THREE.BoxGeometry(3.35, 0.11, 0.11), bpMat);
-      addDraftingEdges(truss, GRAPHITE_DARK, 0.55, 15);
+      addDraftingEdges(truss, BLUEPRINT_EDGE_COLOR, 0.88, 12);
       station.add(truss);
+
+      // Truss bay cross-bracing CAD lines
+      const trussPts = [];
+      for (let i = -8; i < 8; i++) {
+        const x1 = i * 0.20;
+        const x2 = (i + 1) * 0.20;
+        trussPts.push(new THREE.Vector3(x1, 0.058, 0.058), new THREE.Vector3(x2, -0.058, 0.058));
+        trussPts.push(new THREE.Vector3(x1, 0.058, -0.058), new THREE.Vector3(x2, -0.058, -0.058));
+      }
+      addCadLines(station, trussPts, BLUEPRINT_EDGE_COLOR, 0.78);
 
       // Pressurized Habitation Modules (Destiny, Harmony, Columbus, Kibo)
       const hab = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 1.55, 18), bpMat);
       hab.rotation.x = Math.PI / 2;
-      addDraftingEdges(hab, GRAPHITE_DARK, 0.48, 20);
+      addDraftingEdges(hab, BLUEPRINT_EDGE_COLOR, 0.84, 14);
       station.add(hab);
 
       const crossMod = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.85, 16), bpMat);
       crossMod.rotation.z = Math.PI / 2;
       crossMod.position.set(0, 0, 0.32);
-      addDraftingEdges(crossMod, GRAPHITE_DARK, 0.48, 20);
+      addDraftingEdges(crossMod, BLUEPRINT_EDGE_COLOR, 0.84, 14);
       station.add(crossMod);
 
-      // 8 Twin Solar Array Wings
+      // Solar Alpha Rotary Joints (SARJ) in Antique Brass
+      [-0.82, 0.82].forEach(rx => {
+        const sarj = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.014, 8, 20), brushedBrassMat);
+        sarj.rotation.y = Math.PI / 2;
+        sarj.position.set(rx, 0, 0);
+        station.add(sarj);
+      });
+
+      // 8 Twin Solar Array Wings with crisp CAD photovoltaic cell grid lines
       [-1.42, -1.04, 1.04, 1.42].forEach(x => {
         [-0.78, 0.78].forEach(z => {
           const panel = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.018, 1.16), bpMat);
           panel.position.set(x, 0, z);
-          addDraftingEdges(panel, GRAPHITE_DARK, 0.48, 15);
+          addDraftingEdges(panel, BLUEPRINT_EDGE_COLOR, 0.86, 12);
           station.add(panel);
+
+          // Photovoltaic grid lines on top & bottom surfaces
+          const gridPts = [];
+          for (let g = -2; g <= 2; g++) {
+            const gz = z + g * 0.22;
+            gridPts.push(new THREE.Vector3(x - 0.115, 0.012, gz), new THREE.Vector3(x + 0.115, 0.012, gz));
+          }
+          gridPts.push(new THREE.Vector3(x, 0.012, z - 0.57), new THREE.Vector3(x, 0.012, z + 0.57));
+          addCadLines(station, gridPts, BLUEPRINT_EDGE_COLOR, 0.78);
         });
       });
+
+      addBrassAnchorPin(station, 0, 0.15, 0, 0.032);
+      addBrassAnchorPin(station, 0, 0, 0.78, 0.026);
 
       const pylon = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.040, 1.05, 12), titaniumMat);
       pylon.position.y = 0.52;
@@ -5202,7 +5581,7 @@
     function buildCarrierSculpture() {
       const root = new THREE.Group();
       root.scale.setScalar(1.18);
-      const plinth = createMachinedPlinth(2.0, GRAPHITE_MID, true);
+      const plinth = createMachinedPlinth(2.0, BLUEPRINT_EDGE_COLOR, true);
       plinth.position.y = -0.10;
       root.add(plinth);
 
@@ -5214,7 +5593,7 @@
       // Tapered lower hull
       const hull = new THREE.Mesh(new THREE.BoxGeometry(2.95, 0.28, 0.54), bpMat);
       hull.position.y = 0.14;
-      addDraftingEdges(hull, GRAPHITE_DARK, 0.48, 18);
+      addDraftingEdges(hull, BLUEPRINT_EDGE_COLOR, 0.84, 12);
       ship.add(hull);
 
       // Angled flight deck (ExtrudeGeometry)
@@ -5229,18 +5608,41 @@
       deckGeo.rotateX(Math.PI / 2);
       const deck = new THREE.Mesh(deckGeo, bpMat);
       deck.position.y = 0.34;
-      addDraftingEdges(deck, GRAPHITE_DARK, 0.55, 16);
+      addDraftingEdges(deck, BLUEPRINT_EDGE_COLOR, 0.88, 12);
       ship.add(deck);
+
+      // Flight deck CAD markings: angled landing runway + 4 EMALS catapult tracks
+      const dy = 0.346;
+      addCadLines(ship, [
+        // Angled runway sidelines & centerline
+        new THREE.Vector3(-1.46, dy, 0.28), new THREE.Vector3(0.42, dy, 0.38),
+        new THREE.Vector3(-1.46, dy, 0.02), new THREE.Vector3(0.42, dy, 0.12),
+        new THREE.Vector3(-1.46, dy, 0.15), new THREE.Vector3(0.42, dy, 0.25),
+        // Bow EMALS catapult tracks
+        new THREE.Vector3(0.48, dy, -0.18), new THREE.Vector3(1.50, dy, -0.18),
+        new THREE.Vector3(0.48, dy, -0.02), new THREE.Vector3(1.52, dy, -0.02),
+        // Waist catapults
+        new THREE.Vector3(-0.35, dy, 0.22), new THREE.Vector3(0.55, dy, 0.28)
+      ], BLUEPRINT_EDGE_COLOR, 0.84);
+
+      // Brass EMALS arresting wire & catapult shuttle accents
+      addCadLines(ship, [
+        new THREE.Vector3(-1.12, dy + 0.002, 0.05), new THREE.Vector3(-1.12, dy + 0.002, 0.27),
+        new THREE.Vector3(-1.00, dy + 0.002, 0.05), new THREE.Vector3(-1.00, dy + 0.002, 0.27),
+        new THREE.Vector3(-0.88, dy + 0.002, 0.05), new THREE.Vector3(-0.88, dy + 0.002, 0.27)
+      ], BRASS_GOLD, 0.90);
 
       // Aft-positioned Ford-class super-island + radar mast
       const island = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.48, 0.18), bpMat);
       island.position.set(-0.62, 0.56, -0.22);
-      addDraftingEdges(island, GRAPHITE_DARK, 0.54, 16);
+      addDraftingEdges(island, BLUEPRINT_EDGE_COLOR, 0.86, 12);
       ship.add(island);
 
       const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.022, 0.34, 8), gunmetalMat);
       mast.position.set(-0.62, 0.94, -0.22);
       ship.add(mast);
+      addBrassAnchorPin(ship, -0.62, 1.12, -0.22, 0.026);
+      addBrassAnchorPin(ship, 1.50, dy + 0.01, -0.18, 0.022);
 
       enableShadows(root);
       return root;
@@ -5737,7 +6139,7 @@
       if (dir.lengthSq() < 0.001) dir.set(0, 0, 1);
       const tangent = new THREE.Vector3(-dir.z, 0, dir.x).normalize();
       const isTall = (iconType === 'saturn-v' || iconType === 'starship');
-      const baseDist = isTall ? 15.6 : 10.4;
+      const baseDist = isTall ? (state.isExploded ? 18.2 : 15.6) : (state.isExploded ? 11.8 : 10.4);
       const dist = baseDist + radius * 0.025;
       const camPos = worldPos.clone()
         .addScaledVector(dir, dist * 0.84)
@@ -5748,7 +6150,10 @@
 
     function getFocusTargetOffsetY(iconType) {
       if (iconType === 'saturn-v' || iconType === 'starship') {
-        return 3.25;
+        return state.isExploded ? 3.85 : 3.25;
+      }
+      if (iconType === 'big-boy') {
+        return state.isExploded ? 1.15 : 0.90;
       }
       return 0.90;
     }
@@ -5783,6 +6188,8 @@
     function resetPanoramicView() {
       ambientAudio.setMood('gallery');
       state.isFocused = false;
+      state.isExploded = false;
+      updateExplodeButtonUI();
       state.rightCardOpen = false;
       rightCardEl.classList.remove('is-open');
       camAnim.trackExhibitId = null;
@@ -6000,8 +6407,6 @@
       document.getElementById('rc-title').textContent = exhibit.title;
       document.getElementById('rc-subtitle').textContent = exhibit.subtitle;
       document.getElementById('rc-highlight').textContent = exhibit.highlights;
-      document.getElementById('rc-enter-label').textContent =
-        exhibit.status === 'live' ? '进入 3D 展厅' : '查看筹备蓝图';
 
       const specsWrap = document.getElementById('rc-specs');
       specsWrap.innerHTML = exhibit.specs.map((s) => `
@@ -6073,6 +6478,9 @@
       const exhibit = state.exhibits.find(e => e.id === id);
       if (!exhibit) return;
 
+      if (state.selectedId !== id || exhibit.status !== 'live') {
+        state.isExploded = false;
+      }
       state.selectedId = id;
       if (openCard) {
         state.rightCardOpen = true;
@@ -6093,6 +6501,7 @@
       renderLeftDirectory();
       renderRightCard(exhibit);
       renderBottomBar(exhibit);
+      updateExplodeButtonUI();
       updateReticleContent(exhibit);
       updateTopTickMeter();
 
@@ -6140,8 +6549,8 @@
 
       const bodyHtml = `
         ${extraNote}
-        <div class="code-tree">my-science-museum/
-├── index.html              # 本实验馆首页 (Elvar Studio)
+        <div class="code-tree">youyou-3d-science-museum/
+├── index.html              # 给右右的 3D Science Museum 主馆星图
 ├── exhibits.json           # 展品星图配置 (新增只需加 1 条)
 └── exhibits/
     ├── big-boy-4014.html   # 1941 Big Boy 4014 展厅
@@ -6165,7 +6574,7 @@
       actions.push({ label: '我知道了', primary: true, onClick: closeModal });
 
       openModal({
-        title: missingExhibit ? '展厅文件放置提示' : 'GitHub Pages 3 步部署指南',
+        title: missingExhibit ? '展厅文件放置提示' : '给右右的 3D Science Museum · 部署指南',
         bodyHtml,
         actions
       });
@@ -6271,7 +6680,34 @@
       }
     });
 
-    document.getElementById('rc-enter-btn').addEventListener('click', enterCurrentExhibit);
+    const btnExplodeEl = document.getElementById('btn-explode');
+    const explodeLabelEl = document.getElementById('explode-label');
+
+    function updateExplodeButtonUI() {
+      if (!btnExplodeEl) return;
+      const exhibit = state.exhibits.find(e => e.id === state.selectedId);
+      const canExplode = Boolean(state.isFocused && exhibit && exhibit.status === 'live');
+      if (!canExplode) state.isExploded = false;
+      btnExplodeEl.classList.toggle('is-visible', canExplode);
+      btnExplodeEl.classList.toggle('is-exploded', state.isExploded);
+      btnExplodeEl.setAttribute('aria-pressed', state.isExploded ? 'true' : 'false');
+      if (explodeLabelEl) {
+        explodeLabelEl.textContent = state.isExploded ? '合拢复原' : '结构透视';
+      }
+    }
+
+    function setExplodedState(nextVal) {
+      const exhibit = state.exhibits.find(e => e.id === state.selectedId);
+      if (!state.isFocused || !exhibit || exhibit.status !== 'live') return;
+      state.isExploded = Boolean(nextVal);
+      updateExplodeButtonUI();
+      if (state.isFocused) flyToExhibit(state.selectedId);
+      ambientAudio.playSelectChime();
+    }
+
+    if (btnExplodeEl) {
+      btnExplodeEl.addEventListener('click', () => setExplodedState(!state.isExploded));
+    }
 
 
     const leftDrawer = document.getElementById('left-drawer');
@@ -6531,7 +6967,7 @@
               pEl.dot.setAttribute('cx', ax.toFixed(1));
               pEl.dot.setAttribute('cy', ay.toFixed(1));
 
-              const boxW = 176;
+              const boxW = w <= 1120 ? 152 : 176;
               let boxLeft = goR ? (endX + 6) : (endX - 6 - boxW);
               boxLeft = THREE.MathUtils.clamp(boxLeft, safeLeft + 6, safeRight - boxW - 6);
               const clampedEndX = goR ? (boxLeft - 6) : (boxLeft + boxW + 6);
@@ -6555,7 +6991,27 @@
       if (!anim) return;
 
 
+      const ex = anim.explode;
+      let exP = 0;
+      if (ex) {
+        const targetEx = (state.isExploded && state.isFocused && rec.exhibit.id === state.selectedId) ? 1.0 : 0.0;
+        ex.progress += (targetEx - ex.progress) * Math.min(1, dt * 6.2);
+        if (Math.abs(targetEx - ex.progress) < 0.001) ex.progress = targetEx;
+        exP = easeInOutCubic(THREE.MathUtils.clamp(ex.progress, 0, 1));
+        if (ex.axisMats) {
+          ex.axisMats.forEach(m => { m.opacity = exP * 0.78; });
+        }
+        if (ex.jointRingMats) {
+          ex.jointRingMats.forEach(m => { m.opacity = exP * 0.72; });
+        }
+      }
+
       if (anim.type === 'big-boy') {
+        if (ex) {
+          ex.boilerGroup.position.y = 0.22 + exP * 0.86;
+          ex.cabTenderGroup.position.x = -exP * 0.72;
+          ex.cabTenderGroup.position.y = 0.22 + exP * 0.24;
+        }
         const wheelSpeed = (prefersReducedMotion ? 0.5 : 3.4) * state.speedMultiplier;
         anim.wheels.forEach(w => { w.rotation.z -= dt * wheelSpeed; });
         // Drive dual-side articulated crank connecting rods on exact circular crankpin orbit
@@ -6579,11 +7035,16 @@
           sp.material.opacity = Math.sin(p * Math.PI) * 0.56;
         });
       } else if (anim.type === 'saturn-v') {
+        if (ex) {
+          ex.s2Group.position.y = exP * 0.56;
+          ex.s3Group.position.y = exP * 1.14;
+          ex.apolloGroup.position.y = exP * 1.76;
+        }
         const breath = 0.5 + 0.5 * Math.sin(t * 3.2);
         if (anim.engineMat) anim.engineMat.emissiveIntensity = 0.20 + breath * 0.42;
         if (anim.padRingMat) anim.padRingMat.opacity = 0.75 + breath * 0.24;
         if (anim.swingArmPivot) {
-          anim.swingArmPivot.rotation.y = Math.sin(t * 0.85) * 0.08;
+          anim.swingArmPivot.rotation.y = -0.75 + Math.sin(t * 0.85) * 0.08 - exP * 0.42;
         }
         if (anim.rocketStack && !prefersReducedMotion) {
           anim.rocketStack.rotation.y += dt * 0.14;
@@ -6594,6 +7055,10 @@
           sp.scale.set(sc, sc * 0.68, 1);
         });
       } else if (anim.type === 'starship') {
+        if (ex) {
+          ex.hotStageGroup.position.y = exP * 0.78;
+          ex.shipGroup.position.y = exP * 1.65;
+        }
         const pulse = 0.5 + 0.5 * Math.sin(t * 3.8);
         if (anim.glowMat) anim.glowMat.emissiveIntensity = 0.32 + pulse * 0.44;
         if (anim.plasmaSprite) {
@@ -6601,12 +7066,12 @@
           const sc = 1.25 + pulse * 0.26;
           anim.plasmaSprite.scale.set(sc, sc * 0.74, 1);
         }
-        // Smooth periodic aerodynamic flap sweep-test
+        // Smooth periodic aerodynamic flap sweep-test + full deploy when exploded
         if (anim.aeroFlaps) {
           anim.aeroFlaps.forEach(fl => {
             const amp = fl.userData.isFwd ? 0.20 : 0.15;
             const wave = Math.sin(t * 1.35 + (fl.userData.isFwd ? 0.0 : 1.1)) * amp;
-            fl.rotation.y = fl.userData.side * (0.12 + wave);
+            fl.rotation.y = fl.userData.side * (0.12 + wave + exP * 0.46);
           });
         }
         // Subtle hypersonic grid-fin trim-test oscillation
@@ -6660,6 +7125,130 @@
     const tmpColBrass = new THREE.Color(BRASS_GOLD);
     const tmpColGraphite = new THREE.Color(ORBIT_MAIN_COLOR);
     const tmpColMuted = new THREE.Color(ORBIT_BLUEPRINT_COLOR);
+
+    /* =====================================================================
+     * 15.5 Live 48x48px Transparent Three.js 3D Brand Armillary Icon
+     * ===================================================================== */
+    const brandIconController = (() => {
+      const mount = document.getElementById('brand-3d-icon');
+      if (!mount) return null;
+      try {
+        const iconRenderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance'
+        });
+        iconRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        iconRenderer.setSize(48, 48);
+        iconRenderer.setClearColor(0x000000, 0);
+        iconRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+        iconRenderer.toneMappingExposure = 1.12;
+        mount.appendChild(iconRenderer.domElement);
+
+        const iconScene = new THREE.Scene();
+        const iconCamera = new THREE.PerspectiveCamera(34, 1, 0.1, 20);
+        iconCamera.position.set(0, 0.48, 4.35);
+        iconCamera.lookAt(0, 0, 0);
+
+        iconScene.add(new THREE.AmbientLight(0xFFFFFF, 1.25));
+        const keyL = new THREE.DirectionalLight(0xFFF9EE, 2.4);
+        keyL.position.set(3.2, 4.2, 4.0);
+        iconScene.add(keyL);
+        const rimL = new THREE.DirectionalLight(0x5EEAD4, 1.35);
+        rimL.position.set(-3.0, -1.8, 2.2);
+        iconScene.add(rimL);
+
+        const emblemRoot = new THREE.Group();
+        emblemRoot.rotation.x = 0.24;
+        iconScene.add(emblemRoot);
+
+        // Outer precision Antique Brass armillary ring
+        const outerRingGrp = new THREE.Group();
+        const brassIconMat = new THREE.MeshStandardMaterial({
+          color: BRASS_GOLD,
+          metalness: 0.84,
+          roughness: 0.22
+        });
+        const outerRing = new THREE.Mesh(new THREE.TorusGeometry(1.12, 0.068, 16, 64), brassIconMat);
+        outerRingGrp.add(outerRing);
+        // 4 cardinal precision ticks on outer brass ring
+        for (let i = 0; i < 4; i++) {
+          const a = (i / 4) * Math.PI * 2;
+          const bead = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.11, 0.11), brassIconMat);
+          bead.position.set(Math.cos(a) * 1.12, Math.sin(a) * 1.12, 0);
+          outerRingGrp.add(bead);
+        }
+        emblemRoot.add(outerRingGrp);
+
+        // Inner tilted Deep Viridian metallic ring
+        const innerRingGrp = new THREE.Group();
+        innerRingGrp.rotation.x = Math.PI * 0.34;
+        innerRingGrp.rotation.y = Math.PI * 0.18;
+        const viridianIconMat = new THREE.MeshStandardMaterial({
+          color: VIRIDIAN_PRIMARY,
+          metalness: 0.70,
+          roughness: 0.24,
+          emissive: 0x0A3D33,
+          emissiveIntensity: 0.22
+        });
+        const innerRing = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.062, 16, 64), viridianIconMat);
+        innerRingGrp.add(innerRing);
+        emblemRoot.add(innerRingGrp);
+
+        // Center luminous viridian octahedron star core + brass edges
+        const coreGeo = new THREE.OctahedronGeometry(0.40, 0);
+        const coreMat = new THREE.MeshStandardMaterial({
+          color: 0x137864,
+          emissive: 0x0F5C4D,
+          emissiveIntensity: 0.55,
+          metalness: 0.52,
+          roughness: 0.18
+        });
+        const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+        const coreWire = new THREE.LineSegments(
+          new THREE.EdgesGeometry(coreGeo, 10),
+          new THREE.LineBasicMaterial({ color: 0xE6C378, transparent: true, opacity: 0.92 })
+        );
+        coreMesh.add(coreWire);
+        emblemRoot.add(coreMesh);
+
+        // Orbiting miniature satellite point along tilted orbital track
+        const satOrbit = new THREE.Group();
+        satOrbit.rotation.x = Math.PI * 0.34;
+        satOrbit.rotation.y = Math.PI * 0.18;
+        const satMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(0.125, 14, 14),
+          new THREE.MeshStandardMaterial({
+            color: 0xE8BC68,
+            emissive: BRASS_GOLD,
+            emissiveIntensity: 0.45,
+            metalness: 0.78,
+            roughness: 0.20
+          })
+        );
+        satMesh.position.set(0.84, 0, 0);
+        satOrbit.add(satMesh);
+        emblemRoot.add(satOrbit);
+
+        return {
+          update(t) {
+            const rate = prefersReducedMotion ? 0.25 : 1.0;
+            outerRingGrp.rotation.y = t * 0.55 * rate;
+            outerRingGrp.rotation.x = Math.sin(t * 0.42 * rate) * 0.28;
+            innerRingGrp.rotation.z = -t * 0.82 * rate;
+            innerRingGrp.rotation.y = Math.PI * 0.18 + t * 0.36 * rate;
+            coreMesh.rotation.y = t * 1.05 * rate;
+            coreMesh.rotation.x = Math.sin(t * 0.7 * rate) * 0.32;
+            const satAng = t * 1.65 * rate;
+            satMesh.position.set(Math.cos(satAng) * 0.84, Math.sin(satAng) * 0.84, 0);
+            satOrbit.rotation.y = innerRingGrp.rotation.y;
+            iconRenderer.render(iconScene, iconCamera);
+          }
+        };
+      } catch {
+        return null;
+      }
+    })();
 
     function animate(now) {
       requestAnimationFrame(animate);
@@ -6862,6 +7451,7 @@
       controls.update();
       updateProjections();
       updateMiniRadar(t);
+      if (brandIconController) brandIconController.update(t);
       composer.render();
     }
 
@@ -6918,9 +7508,11 @@
         return [p.x, p.y, p.z];
       },
       openDeploy: () => showDeployGuideModal(null),
+      setExploded: (val) => setExplodedState(val),
       getState: () => ({
         selectedId: state.selectedId,
         isFocused: state.isFocused,
+        isExploded: state.isExploded,
         rightCardOpen: state.rightCardOpen,
         filter: state.filter,
         audioEnabled: state.audioEnabled,
