@@ -1,0 +1,413 @@
+{
+  "museum": {
+    "title": "给右右的科普",
+    "subtitle": "3D 工程星图观测台",
+    "version": "6.0.0",
+    "edition": "V6.0 Ultimate",
+    "updated": "2026-12-10"
+  },
+  "exhibits": [
+    {
+      "id": "big-boy-4014",
+      "year": 1941,
+      "eraLabel": "1941 蒸汽时代",
+      "title": "Big Boy 4014",
+      "subtitle": "联合太平洋 4-8-8-4 巨型蒸汽机车",
+      "category": "rail",
+      "categoryLabel": "轨道传奇",
+      "themeColor": "#F59E0B",
+      "secondaryColor": "#FDE68A",
+      "orbitRadius": 12.5,
+      "orbitSpeed": 0.085,
+      "initialAngle": 0.65,
+      "specs": [
+        {
+          "label": "车体全长",
+          "value": "40.5",
+          "unit": "m"
+        },
+        {
+          "label": "满载总重",
+          "value": "548",
+          "unit": "t"
+        },
+        {
+          "label": "牵引功率",
+          "value": "6,290",
+          "unit": "hp"
+        }
+      ],
+      "annotations": [
+        {
+          "label": "高压火箱锅炉",
+          "detail": "20.7 bar 过热蒸汽",
+          "anchor": [
+            0.35,
+            0.85,
+            0.0
+          ],
+          "side": "left"
+        },
+        {
+          "label": "4-8-8-4 铰接动轮",
+          "detail": "16 动轮分节过弯",
+          "anchor": [
+            0.75,
+            0.05,
+            0.25
+          ],
+          "side": "right"
+        },
+        {
+          "label": "巨型煤水车",
+          "detail": "28 吨煤 · 95 吨水",
+          "anchor": [
+            -1.85,
+            0.42,
+            0.0
+          ],
+          "side": "left"
+        }
+      ],
+      "highlights": "看它像巨龙一样分节转弯的铰接底盘，16 个巨大动轮同时发力翻越落基山脉。",
+      "url": "./exhibits/big-boy-4014.html",
+      "status": "live",
+      "iconType": "big-boy"
+    },
+    {
+      "id": "saturn-v",
+      "year": 1969,
+      "eraLabel": "1969 阿波罗登月",
+      "title": "NASA 土星五号",
+      "subtitle": "阿波罗 11 号三级超重型登月火箭",
+      "category": "space",
+      "categoryLabel": "航天探索",
+      "themeColor": "#F97316",
+      "secondaryColor": "#38BDF8",
+      "orbitRadius": 20.5,
+      "orbitSpeed": 0.058,
+      "initialAngle": 2.45,
+      "specs": [
+        {
+          "label": "箭体全高",
+          "value": "110.6",
+          "unit": "m"
+        },
+        {
+          "label": "起飞推力",
+          "value": "34.5",
+          "unit": "MN"
+        },
+        {
+          "label": "地月运力",
+          "value": "48.6",
+          "unit": "t"
+        }
+      ],
+      "annotations": [
+        {
+          "label": "阿波罗指令舱",
+          "detail": "3 人乘组 · 逃逸塔",
+          "anchor": [
+            -0.35,
+            2.35,
+            0.0
+          ],
+          "side": "left"
+        },
+        {
+          "label": "S-II 液氢液氧级",
+          "detail": "5×J-2 真空引擎",
+          "anchor": [
+            0.15,
+            1.05,
+            0.25
+          ],
+          "side": "right"
+        },
+        {
+          "label": "5×F-1 一级推力",
+          "detail": "34.5 MN · 13 t/s",
+          "anchor": [
+            0.42,
+            -0.45,
+            0.25
+          ],
+          "side": "left"
+        }
+      ],
+      "highlights": "5 台 F-1 巨型发动机同时点火，每秒吞掉 13 吨推进剂，把宇航员送上 38 万公里外的月球。",
+      "url": "./exhibits/saturn-v.html",
+      "status": "live",
+      "iconType": "saturn-v"
+    },
+    {
+      "id": "starship",
+      "year": 2026,
+      "eraLabel": "2026 星舰纪元",
+      "title": "SpaceX 星舰",
+      "subtitle": "Block 2 完全可复用深空运载系统",
+      "category": "space",
+      "categoryLabel": "航天探索",
+      "themeColor": "#0A84FF",
+      "secondaryColor": "#64D2FF",
+      "orbitRadius": 28.8,
+      "orbitSpeed": 0.042,
+      "initialAngle": 4.55,
+      "specs": [
+        {
+          "label": "系统总高",
+          "value": "123.1",
+          "unit": "m"
+        },
+        {
+          "label": "起飞推力",
+          "value": "74.4",
+          "unit": "MN"
+        },
+        {
+          "label": "猛禽引擎",
+          "value": "33+6",
+          "unit": "台"
+        }
+      ],
+      "annotations": [
+        {
+          "label": "哑黑六边形隔热瓦",
+          "detail": "18,000 块陶瓷热盾",
+          "anchor": [
+            0.35,
+            1.85,
+            0.25
+          ],
+          "side": "right"
+        },
+        {
+          "label": "304L 不锈钢箭体",
+          "detail": "热分离环 · 筷子回收",
+          "anchor": [
+            -0.25,
+            0.88,
+            0.22
+          ],
+          "side": "left"
+        },
+        {
+          "label": "33×猛禽发动机",
+          "detail": "74.4 MN · 液氧甲烷",
+          "anchor": [
+            -0.32,
+            -0.58,
+            0.2
+          ],
+          "side": "left"
+        }
+      ],
+      "highlights": "观察发射塔“筷子”机械臂如何凌空夹住 71 米高的助推器，以及 18,000 块黑色六边形隔热瓦。",
+      "url": "./exhibits/starship.html",
+      "status": "live",
+      "iconType": "starship"
+    },
+    {
+      "id": "concorde",
+      "year": 1976,
+      "eraLabel": "FUTURE 未来展馆",
+      "title": "协和超音速客机",
+      "subtitle": "2.04 马赫三角翼民航传奇（筹备中）",
+      "category": "blueprint",
+      "categoryLabel": "筹备蓝图",
+      "themeColor": "#38BDF8",
+      "secondaryColor": "#7DD3FC",
+      "orbitRadius": 36.2,
+      "orbitSpeed": 0.026,
+      "initialAngle": 1.35,
+      "specs": [
+        {
+          "label": "巡航速度",
+          "value": "2.04",
+          "unit": "Mach"
+        },
+        {
+          "label": "巡航高度",
+          "value": "18.3",
+          "unit": "km"
+        },
+        {
+          "label": "跨洋航时",
+          "value": "3.5",
+          "unit": "h"
+        }
+      ],
+      "annotations": [
+        {
+          "label": "下垂式机头",
+          "detail": "起降下偏 12.5 度",
+          "anchor": [
+            1.45,
+            0.52,
+            0.0
+          ],
+          "side": "right"
+        },
+        {
+          "label": "双曲面三角翼",
+          "detail": "2.04 马赫巡航气动",
+          "anchor": [
+            -0.35,
+            0.55,
+            0.72
+          ],
+          "side": "left"
+        },
+        {
+          "label": "奥林匹斯加力引擎",
+          "detail": "4 台超音速涡喷",
+          "anchor": [
+            -1.0,
+            0.45,
+            -0.35
+          ],
+          "side": "left"
+        }
+      ],
+      "highlights": "筹备中：探索可下垂 12.5 度的机头如何帮助飞行员看清跑道，以及超音速飞行时热胀伸长的机身。",
+      "url": "./exhibits/concorde.html",
+      "status": "blueprint",
+      "iconType": "concorde"
+    },
+    {
+      "id": "iss",
+      "year": 1998,
+      "eraLabel": "FUTURE 未来展馆",
+      "title": "国际空间站 ISS",
+      "subtitle": "近地轨道人类常驻太空实验室（筹备中）",
+      "category": "blueprint",
+      "categoryLabel": "筹备蓝图",
+      "themeColor": "#60A5FA",
+      "secondaryColor": "#93C5FD",
+      "orbitRadius": 42.6,
+      "orbitSpeed": 0.019,
+      "initialAngle": 3.55,
+      "specs": [
+        {
+          "label": "桁架翼展",
+          "value": "109.0",
+          "unit": "m"
+        },
+        {
+          "label": "轨道速度",
+          "value": "7.66",
+          "unit": "km/s"
+        },
+        {
+          "label": "日出次数",
+          "value": "16",
+          "unit": "次/日"
+        }
+      ],
+      "annotations": [
+        {
+          "label": "主桁架与电池翼",
+          "detail": "109 米展开供电阵列",
+          "anchor": [
+            1.1,
+            0.65,
+            0.45
+          ],
+          "side": "right"
+        },
+        {
+          "label": "加压实验舱群",
+          "detail": "916 立方米微重力空间",
+          "anchor": [
+            0.0,
+            0.72,
+            0.2
+          ],
+          "side": "left"
+        },
+        {
+          "label": "穹顶观测舱",
+          "detail": "360 度俯瞰蔚蓝地球",
+          "anchor": [
+            -0.45,
+            0.48,
+            -0.35
+          ],
+          "side": "left"
+        }
+      ],
+      "highlights": "筹备中：像太空乐高一样在轨拼接而成的足球场大小空间站，每 90 分钟环绕地球一整圈。",
+      "url": "./exhibits/iss.html",
+      "status": "blueprint",
+      "iconType": "iss"
+    },
+    {
+      "id": "nuclear-carrier",
+      "year": 2030,
+      "eraLabel": "FUTURE 未来展馆",
+      "title": "核动力航母",
+      "subtitle": "海上移动航空城与电磁弹射系统（筹备中）",
+      "category": "blueprint",
+      "categoryLabel": "筹备蓝图",
+      "themeColor": "#818CF8",
+      "secondaryColor": "#A5B4FC",
+      "orbitRadius": 49.0,
+      "orbitSpeed": 0.014,
+      "initialAngle": 5.55,
+      "specs": [
+        {
+          "label": "舰体全长",
+          "value": "333.0",
+          "unit": "m"
+        },
+        {
+          "label": "满载排水",
+          "value": "100,000",
+          "unit": "t"
+        },
+        {
+          "label": "反应堆数",
+          "value": "2",
+          "unit": "座"
+        }
+      ],
+      "annotations": [
+        {
+          "label": "电磁弹射跑道",
+          "detail": "2 秒加速战机升空",
+          "anchor": [
+            1.1,
+            0.65,
+            0.0
+          ],
+          "side": "right"
+        },
+        {
+          "label": "一体化舰岛",
+          "detail": "双波段相控阵雷达",
+          "anchor": [
+            -0.38,
+            1.05,
+            0.3
+          ],
+          "side": "left"
+        },
+        {
+          "label": "双核反应堆舱",
+          "detail": "25 年免换料无限续航",
+          "anchor": [
+            -0.2,
+            0.3,
+            -0.25
+          ],
+          "side": "left"
+        }
+      ],
+      "highlights": "筹备中：揭秘双核反应堆如何提供数十年续航能量，以及 2 秒内把舰载机弹射升空的电磁跑道。",
+      "url": "./exhibits/nuclear-carrier.html",
+      "status": "blueprint",
+      "iconType": "carrier"
+    }
+  ]
+}
