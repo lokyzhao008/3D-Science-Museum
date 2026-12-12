@@ -1,4 +1,4 @@
-# 给右右的科普 · 3D 工程科学馆（GitHub Pages 发布包）
+# 给右右的 3D Science Museum（GitHub Pages 发布包 v2）
 
 一套开箱即用、针对桌面端与 iPad Safari 深度适配的 3D 互动工程科学馆静态站点，无需构建工具即可直接托管于 GitHub Pages。
 
@@ -8,7 +8,7 @@
 .
 ├── .nojekyll                   # 禁用 GitHub Pages 默认 Jekyll 构建
 ├── README.md                   # 部署与扩展说明
-├── index.html                  # 主馆星图门户（Museum Viridian V5）
+├── index.html                  # 给右右的 3D Science Museum 主馆星图（V6 Brand Edition）
 ├── exhibits.json               # 展品元数据配置（新增展厅入口）
 └── exhibits/
     ├── big-boy-4014.html       # Big Boy 4014 大男孩蒸汽机车（V6.3 BGM）
@@ -18,7 +18,7 @@
 
 ## GitHub Pages 快速部署步骤
 
-1. 在 GitHub 创建一个新仓库（例如 `youyou-science-museum`），并将本发布包解压后的全部文件上传至仓库根目录（包含 `.nojekyll` 隐藏文件）。
+1. 在 GitHub 创建一个新仓库（例如 `youyou-3d-science-museum`），并将本发布包解压后的全部文件上传至仓库根目录（包含 `.nojekyll` 隐藏文件）。
 2. 进入仓库的 **Settings → Pages**。
 3. 在 **Build and deployment → Source** 中选择 **Deploy from a branch**。
 4. 分支选择 **`main`**，目录选择 **`/ (root)`**，点击 **Save**。
