@@ -2250,6 +2250,7 @@
       <button class="filter-pill is-active" type="button" data-filter="all">全部</button>
       <button class="filter-pill" type="button" data-filter="space">航天</button>
       <button class="filter-pill" type="button" data-filter="rail">轨道</button>
+      <button class="filter-pill" type="button" data-filter="ocean">海洋</button>
       <button class="filter-pill" type="button" data-filter="blueprint">蓝图</button>
     </nav>
     <div id="exhibit-list" class="exhibit-list" role="listbox" aria-label="展品列表"></div>
@@ -2377,7 +2378,7 @@
         </button>
         <button id="primary-cta" type="button">
           <span id="cta-exhibit-tag" class="cta-badge tabular">2026 · SpaceX 星舰</span>
-          <span id="cta-text">进入 3D 展厅</span>
+          <span id="cta-text">进入 3D 互动展厅</span>
           <svg viewBox="0 0 24 24">
             <path d="M5 12h14" />
             <path d="M13 6l6 6-6 6" />
@@ -2423,174 +2424,408 @@
      * ===================================================================== */
     const DEFAULT_EXHIBITS = [
       {
-        "id": "big-boy-4014",
-        "year": 1941,
-        "eraLabel": "1941 蒸汽时代",
-        "title": "Big Boy 4014",
-        "subtitle": "联合太平洋 4-8-8-4 巨型蒸汽机车",
-        "category": "rail",
-        "categoryLabel": "轨道传奇",
-        "themeColor": "#F59E0B",
-        "secondaryColor": "#FDE68A",
-        "orbitRadius": 12.5,
-        "orbitSpeed": 0.085,
-        "initialAngle": 0.65,
-        "specs": [
-          { "label": "车体全长", "value": "40.5", "unit": "m" },
-          { "label": "满载总重", "value": "548", "unit": "t" },
-          { "label": "牵引功率", "value": "6,290", "unit": "hp" }
-        ],
-        "annotations": [
-          { "label": "高压火箱锅炉", "detail": "20.7 bar 过热蒸汽", "anchor": [0.35, 0.85, 0.0], "side": "left" },
-          { "label": "4-8-8-4 铰接动轮", "detail": "16 动轮分节过弯", "anchor": [0.75, 0.05, 0.25], "side": "right" },
-          { "label": "巨型煤水车", "detail": "28 吨煤 · 95 吨水", "anchor": [-1.85, 0.42, 0.0], "side": "left" }
-        ],
-        "highlights": "看它像巨龙一样分节转弯的铰接底盘，16 个巨大动轮同时发力翻越落基山脉。",
-        "url": "./exhibits/big-boy-4014.html",
-        "status": "live",
-        "iconType": "big-boy"
+            "id": "big-boy-4014",
+            "year": 1941,
+            "eraLabel": "1941 蒸汽时代",
+            "title": "Big Boy 4014",
+            "subtitle": "联合太平洋 4-8-8-4 巨型蒸汽机车",
+            "category": "rail",
+            "categoryLabel": "轨道传奇",
+            "themeColor": "#F59E0B",
+            "secondaryColor": "#FDE68A",
+            "orbitRadius": 12.5,
+            "orbitSpeed": 0.085,
+            "initialAngle": 0.65,
+            "specs": [
+                  {
+                        "label": "车体全长",
+                        "value": "40.5",
+                        "unit": "m"
+                  },
+                  {
+                        "label": "满载总重",
+                        "value": "548",
+                        "unit": "t"
+                  },
+                  {
+                        "label": "牵引功率",
+                        "value": "6,290",
+                        "unit": "hp"
+                  }
+            ],
+            "annotations": [
+                  {
+                        "label": "高压火箱锅炉",
+                        "detail": "20.7 bar 过热蒸汽",
+                        "anchor": [
+                              0.35,
+                              0.85,
+                              0.0
+                        ],
+                        "side": "left"
+                  },
+                  {
+                        "label": "4-8-8-4 铰接动轮",
+                        "detail": "16 动轮分节过弯",
+                        "anchor": [
+                              0.75,
+                              0.05,
+                              0.25
+                        ],
+                        "side": "right"
+                  },
+                  {
+                        "label": "巨型煤水车",
+                        "detail": "28 吨煤 · 95 吨水",
+                        "anchor": [
+                              -1.85,
+                              0.42,
+                              0.0
+                        ],
+                        "side": "left"
+                  }
+            ],
+            "highlights": "看它像巨龙一样分节转弯的铰接底盘，16 个巨大动轮同时发力翻越落基山脉。",
+            "url": "./exhibits/big-boy-4014.html",
+            "status": "live",
+            "iconType": "big-boy"
       },
       {
-        "id": "saturn-v",
-        "year": 1969,
-        "eraLabel": "1969 阿波罗登月",
-        "title": "NASA 土星五号",
-        "subtitle": "阿波罗 11 号三级超重型登月火箭",
-        "category": "space",
-        "categoryLabel": "航天探索",
-        "themeColor": "#F97316",
-        "secondaryColor": "#38BDF8",
-        "orbitRadius": 20.5,
-        "orbitSpeed": 0.058,
-        "initialAngle": 2.45,
-        "specs": [
-          { "label": "箭体全高", "value": "110.6", "unit": "m" },
-          { "label": "起飞推力", "value": "34.5", "unit": "MN" },
-          { "label": "地月运力", "value": "48.6", "unit": "t" }
-        ],
-        "annotations": [
-          { "label": "阿波罗指令舱", "detail": "3 人乘组 · 逃逸塔", "anchor": [-0.35, 2.35, 0.0], "side": "left" },
-          { "label": "S-II 液氢液氧级", "detail": "5×J-2 真空引擎", "anchor": [0.15, 1.05, 0.25], "side": "right" },
-          { "label": "5×F-1 一级推力", "detail": "34.5 MN · 13 t/s", "anchor": [0.42, -0.45, 0.25], "side": "left" }
-        ],
-        "highlights": "5 台 F-1 巨型发动机同时点火，每秒吞掉 13 吨推进剂，把宇航员送上 38 万公里外的月球。",
-        "url": "./exhibits/saturn-v.html",
-        "status": "live",
-        "iconType": "saturn-v"
+            "id": "saturn-v",
+            "year": 1969,
+            "eraLabel": "1969 阿波罗登月",
+            "title": "NASA 土星五号",
+            "subtitle": "阿波罗 11 号三级超重型登月火箭",
+            "category": "space",
+            "categoryLabel": "航天探索",
+            "themeColor": "#F97316",
+            "secondaryColor": "#38BDF8",
+            "orbitRadius": 20.5,
+            "orbitSpeed": 0.058,
+            "initialAngle": 2.45,
+            "specs": [
+                  {
+                        "label": "箭体全高",
+                        "value": "110.6",
+                        "unit": "m"
+                  },
+                  {
+                        "label": "起飞推力",
+                        "value": "34.5",
+                        "unit": "MN"
+                  },
+                  {
+                        "label": "地月运力",
+                        "value": "48.6",
+                        "unit": "t"
+                  }
+            ],
+            "annotations": [
+                  {
+                        "label": "阿波罗指令舱",
+                        "detail": "3 人乘组 · 逃逸塔",
+                        "anchor": [
+                              -0.35,
+                              2.35,
+                              0.0
+                        ],
+                        "side": "left"
+                  },
+                  {
+                        "label": "S-II 液氢液氧级",
+                        "detail": "5×J-2 真空引擎",
+                        "anchor": [
+                              0.15,
+                              1.05,
+                              0.25
+                        ],
+                        "side": "right"
+                  },
+                  {
+                        "label": "5×F-1 一级推力",
+                        "detail": "34.5 MN · 13 t/s",
+                        "anchor": [
+                              0.42,
+                              -0.45,
+                              0.25
+                        ],
+                        "side": "left"
+                  }
+            ],
+            "highlights": "5 台 F-1 巨型发动机同时点火，每秒吞掉 13 吨推进剂，把宇航员送上 38 万公里外的月球。",
+            "url": "./exhibits/saturn-v.html",
+            "status": "live",
+            "iconType": "saturn-v"
       },
       {
-        "id": "starship",
-        "year": 2026,
-        "eraLabel": "2026 星舰纪元",
-        "title": "SpaceX 星舰",
-        "subtitle": "Block 2 完全可复用深空运载系统",
-        "category": "space",
-        "categoryLabel": "航天探索",
-        "themeColor": "#0A84FF",
-        "secondaryColor": "#64D2FF",
-        "orbitRadius": 28.8,
-        "orbitSpeed": 0.042,
-        "initialAngle": 4.55,
-        "specs": [
-          { "label": "系统总高", "value": "123.1", "unit": "m" },
-          { "label": "起飞推力", "value": "74.4", "unit": "MN" },
-          { "label": "猛禽引擎", "value": "33+6", "unit": "台" }
-        ],
-        "annotations": [
-          { "label": "哑黑六边形隔热瓦", "detail": "18,000 块陶瓷热盾", "anchor": [0.35, 1.85, 0.25], "side": "right" },
-          { "label": "304L 不锈钢箭体", "detail": "热分离环 · 筷子回收", "anchor": [-0.25, 0.88, 0.22], "side": "left" },
-          { "label": "33×猛禽发动机", "detail": "74.4 MN · 液氧甲烷", "anchor": [-0.32, -0.58, 0.2], "side": "left" }
-        ],
-        "highlights": "观察发射塔“筷子”机械臂如何凌空夹住 71 米高的助推器，以及 18,000 块黑色六边形隔热瓦。",
-        "url": "./exhibits/starship.html",
-        "status": "live",
-        "iconType": "starship"
+            "id": "starship",
+            "year": 2026,
+            "eraLabel": "2026 星舰纪元",
+            "title": "SpaceX 星舰",
+            "subtitle": "Block 2 完全可复用深空运载系统",
+            "category": "space",
+            "categoryLabel": "航天探索",
+            "themeColor": "#0A84FF",
+            "secondaryColor": "#64D2FF",
+            "orbitRadius": 28.8,
+            "orbitSpeed": 0.042,
+            "initialAngle": 4.55,
+            "specs": [
+                  {
+                        "label": "系统总高",
+                        "value": "123.1",
+                        "unit": "m"
+                  },
+                  {
+                        "label": "起飞推力",
+                        "value": "74.4",
+                        "unit": "MN"
+                  },
+                  {
+                        "label": "猛禽引擎",
+                        "value": "33+6",
+                        "unit": "台"
+                  }
+            ],
+            "annotations": [
+                  {
+                        "label": "哑黑六边形隔热瓦",
+                        "detail": "18,000 块陶瓷热盾",
+                        "anchor": [
+                              0.35,
+                              1.85,
+                              0.25
+                        ],
+                        "side": "right"
+                  },
+                  {
+                        "label": "304L 不锈钢箭体",
+                        "detail": "热分离环 · 筷子回收",
+                        "anchor": [
+                              -0.25,
+                              0.88,
+                              0.22
+                        ],
+                        "side": "left"
+                  },
+                  {
+                        "label": "33×猛禽发动机",
+                        "detail": "74.4 MN · 液氧甲烷",
+                        "anchor": [
+                              -0.32,
+                              -0.58,
+                              0.2
+                        ],
+                        "side": "left"
+                  }
+            ],
+            "highlights": "观察发射塔“筷子”机械臂如何凌空夹住 71 米高的助推器，以及 18,000 块黑色六边形隔热瓦。",
+            "url": "./exhibits/starship.html",
+            "status": "live",
+            "iconType": "starship"
       },
       {
-        "id": "concorde",
-        "year": 1976,
-        "eraLabel": "FUTURE 未来展馆",
-        "title": "协和超音速客机",
-        "subtitle": "2.04 马赫三角翼民航传奇（筹备中）",
-        "category": "blueprint",
-        "categoryLabel": "筹备蓝图",
-        "themeColor": "#38BDF8",
-        "secondaryColor": "#7DD3FC",
-        "orbitRadius": 36.2,
-        "orbitSpeed": 0.026,
-        "initialAngle": 1.35,
-        "specs": [
-          { "label": "巡航速度", "value": "2.04", "unit": "Mach" },
-          { "label": "巡航高度", "value": "18.3", "unit": "km" },
-          { "label": "跨洋航时", "value": "3.5", "unit": "h" }
-        ],
-        "annotations": [
-          { "label": "下垂式机头", "detail": "起降下偏 12.5 度", "anchor": [1.45, 0.52, 0.0], "side": "right" },
-          { "label": "双曲面三角翼", "detail": "2.04 马赫巡航气动", "anchor": [-0.35, 0.55, 0.72], "side": "left" },
-          { "label": "奥林匹斯加力引擎", "detail": "4 台超音速涡喷", "anchor": [-1.0, 0.45, -0.35], "side": "left" }
-        ],
-        "highlights": "筹备中：探索可下垂 12.5 度的机头如何帮助飞行员看清跑道，以及超音速飞行时热胀伸长的机身。",
-        "url": "./exhibits/concorde.html",
-        "status": "blueprint",
-        "iconType": "concorde"
+            "id": "concorde",
+            "year": 1976,
+            "eraLabel": "FUTURE 未来展馆",
+            "title": "协和超音速客机",
+            "subtitle": "2.04 马赫三角翼民航传奇（筹备中）",
+            "category": "blueprint",
+            "categoryLabel": "筹备蓝图",
+            "themeColor": "#38BDF8",
+            "secondaryColor": "#7DD3FC",
+            "orbitRadius": 36.2,
+            "orbitSpeed": 0.026,
+            "initialAngle": 1.35,
+            "specs": [
+                  {
+                        "label": "巡航速度",
+                        "value": "2.04",
+                        "unit": "Mach"
+                  },
+                  {
+                        "label": "巡航高度",
+                        "value": "18.3",
+                        "unit": "km"
+                  },
+                  {
+                        "label": "跨洋航时",
+                        "value": "3.5",
+                        "unit": "h"
+                  }
+            ],
+            "annotations": [
+                  {
+                        "label": "下垂式机头",
+                        "detail": "起降下偏 12.5 度",
+                        "anchor": [
+                              1.45,
+                              0.52,
+                              0.0
+                        ],
+                        "side": "right"
+                  },
+                  {
+                        "label": "双曲面三角翼",
+                        "detail": "2.04 马赫巡航气动",
+                        "anchor": [
+                              -0.35,
+                              0.55,
+                              0.72
+                        ],
+                        "side": "left"
+                  },
+                  {
+                        "label": "奥林匹斯加力引擎",
+                        "detail": "4 台超音速涡喷",
+                        "anchor": [
+                              -1.0,
+                              0.45,
+                              -0.35
+                        ],
+                        "side": "left"
+                  }
+            ],
+            "highlights": "筹备中：探索可下垂 12.5 度的机头如何帮助飞行员看清跑道，以及超音速飞行时热胀伸长的机身。",
+            "url": "./exhibits/concorde.html",
+            "status": "blueprint",
+            "iconType": "concorde"
       },
       {
-        "id": "iss",
-        "year": 1998,
-        "eraLabel": "FUTURE 未来展馆",
-        "title": "国际空间站 ISS",
-        "subtitle": "近地轨道人类常驻太空实验室（筹备中）",
-        "category": "blueprint",
-        "categoryLabel": "筹备蓝图",
-        "themeColor": "#60A5FA",
-        "secondaryColor": "#93C5FD",
-        "orbitRadius": 42.6,
-        "orbitSpeed": 0.019,
-        "initialAngle": 3.55,
-        "specs": [
-          { "label": "桁架翼展", "value": "109.0", "unit": "m" },
-          { "label": "轨道速度", "value": "7.66", "unit": "km/s" },
-          { "label": "日出次数", "value": "16", "unit": "次/日" }
-        ],
-        "annotations": [
-          { "label": "主桁架与电池翼", "detail": "109 米展开供电阵列", "anchor": [1.1, 0.65, 0.45], "side": "right" },
-          { "label": "加压实验舱群", "detail": "916 立方米微重力空间", "anchor": [0.0, 0.72, 0.2], "side": "left" },
-          { "label": "穹顶观测舱", "detail": "360 度俯瞰蔚蓝地球", "anchor": [-0.45, 0.48, -0.35], "side": "left" }
-        ],
-        "highlights": "筹备中：像太空乐高一样在轨拼接而成的足球场大小空间站，每 90 分钟环绕地球一整圈。",
-        "url": "./exhibits/iss.html",
-        "status": "blueprint",
-        "iconType": "iss"
+            "id": "iss",
+            "year": 1998,
+            "eraLabel": "1998 轨道家园",
+            "title": "国际空间站 ISS",
+            "subtitle": "近地轨道人类常驻太空实验室",
+            "category": "space",
+            "categoryLabel": "航天探索",
+            "themeColor": "#2EC4A6",
+            "secondaryColor": "#D9A74A",
+            "orbitRadius": 42.6,
+            "orbitSpeed": 0.019,
+            "initialAngle": 3.55,
+            "specs": [
+                  {
+                        "label": "桁架翼展",
+                        "value": "109.0",
+                        "unit": "m"
+                  },
+                  {
+                        "label": "轨道速度",
+                        "value": "7.66",
+                        "unit": "km/s"
+                  },
+                  {
+                        "label": "日出次数",
+                        "value": "16",
+                        "unit": "次/日"
+                  }
+            ],
+            "annotations": [
+                  {
+                        "label": "琥珀金太阳能帆板",
+                        "detail": "8 组双面 Kapton 供电翼",
+                        "anchor": [
+                              1.22,
+                              1.24,
+                              0.45
+                        ],
+                        "side": "right"
+                  },
+                  {
+                        "label": "中心加压实验舱群",
+                        "detail": "916 立方米微重力空间",
+                        "anchor": [
+                              0.0,
+                              1.28,
+                              0.15
+                        ],
+                        "side": "left"
+                  },
+                  {
+                        "label": "对接龙飞船与穹顶舱",
+                        "detail": "360 度俯瞰蔚蓝地球",
+                        "anchor": [
+                              0.0,
+                              1.15,
+                              0.95
+                        ],
+                        "side": "right"
+                  }
+            ],
+            "highlights": "像太空乐高一样在轨拼接而成的足球场大小空间站，每 90 分钟环绕地球一整圈，在穹顶舱俯瞰蔚蓝地球。",
+            "url": "exhibits/iss.html",
+            "status": "live",
+            "iconType": "iss"
       },
       {
-        "id": "nuclear-carrier",
-        "year": 2030,
-        "eraLabel": "FUTURE 未来展馆",
-        "title": "核动力航母",
-        "subtitle": "海上移动航空城与电磁弹射系统（筹备中）",
-        "category": "blueprint",
-        "categoryLabel": "筹备蓝图",
-        "themeColor": "#818CF8",
-        "secondaryColor": "#A5B4FC",
-        "orbitRadius": 49.0,
-        "orbitSpeed": 0.014,
-        "initialAngle": 5.55,
-        "specs": [
-          { "label": "舰体全长", "value": "333.0", "unit": "m" },
-          { "label": "满载排水", "value": "100,000", "unit": "t" },
-          { "label": "反应堆数", "value": "2", "unit": "座" }
-        ],
-        "annotations": [
-          { "label": "电磁弹射跑道", "detail": "2 秒加速战机升空", "anchor": [1.1, 0.65, 0.0], "side": "right" },
-          { "label": "一体化舰岛", "detail": "双波段相控阵雷达", "anchor": [-0.38, 1.05, 0.3], "side": "left" },
-          { "label": "双核反应堆舱", "detail": "25 年免换料无限续航", "anchor": [-0.2, 0.3, -0.25], "side": "left" }
-        ],
-        "highlights": "筹备中：揭秘双核反应堆如何提供数十年续航能量，以及 2 秒内把舰载机弹射升空的电磁跑道。",
-        "url": "./exhibits/nuclear-carrier.html",
-        "status": "blueprint",
-        "iconType": "carrier"
+            "id": "shandong-cv17",
+            "year": 2019,
+            "eraLabel": "2019 深蓝航母",
+            "title": "山东舰航母 CV-17",
+            "subtitle": "中国首艘国产滑跃起飞常规动力航母",
+            "category": "ocean",
+            "categoryLabel": "深蓝海洋",
+            "themeColor": "#0F5C4D",
+            "secondaryColor": "#D9A74A",
+            "orbitRadius": 49.0,
+            "orbitSpeed": 0.014,
+            "initialAngle": 5.55,
+            "specs": [
+                  {
+                        "label": "舰体全长",
+                        "value": "305.0",
+                        "unit": "m"
+                  },
+                  {
+                        "label": "满载排水",
+                        "value": "65,000",
+                        "unit": "t"
+                  },
+                  {
+                        "label": "滑跃倾角",
+                        "value": "12",
+                        "unit": "°"
+                  }
+            ],
+            "annotations": [
+                  {
+                        "label": "12° 上翘滑跃甲板",
+                        "detail": "舰艏 17 舷号 · 歼-15 跃飞",
+                        "anchor": [
+                              1.18,
+                              0.62,
+                              0.0
+                        ],
+                        "side": "right"
+                  },
+                  {
+                        "label": "双层舰桥舰岛",
+                        "detail": "346A 相控阵雷达 · 航海舰桥",
+                        "anchor": [
+                              -0.36,
+                              1.02,
+                              -0.24
+                        ],
+                        "side": "left"
+                  },
+                  {
+                        "label": "斜角甲板与舰载机",
+                        "detail": "歼-15 飞鲨 · 直-18 编队",
+                        "anchor": [
+                              -0.68,
+                              0.66,
+                              0.18
+                        ],
+                        "side": "left"
+                  }
+            ],
+            "highlights": "看歼-15 飞鲨舰载机冲上 12° 上翘滑跃甲板腾空而起，探索双层舰岛 346A 相控阵雷达与斜角阻拦甲板的精妙配合。",
+            "url": "exhibits/shandong-cv17.html",
+            "status": "live",
+            "iconType": "carrier"
       }
-    ];
+];
 
     /* =====================================================================
      * 2. Minimalist Graphite Vector Icons (Zero Emoji)
@@ -3094,7 +3329,7 @@
       getAuditInfo() {
         return {
           engine: 'SciFiCinematicScoreV5',
-          continuousDrones: 0,
+          activeDrones: 0,
           currentMood: this.currentMood,
           running: this.running,
           scheduledNotesCount: this.scheduledNotesCount,
@@ -5908,161 +6143,773 @@
       return root;
     }
 
+    /* ---- Texture Pack D: ISS Amber-Gold Kapton Solar Array + Shandong CV-17 Flight Deck ---- */
+    function makeISSKaptonTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 1024;
+      const ctx = c.getContext('2d');
+      // Rich amber-gold Kapton solar blanket base
+      const grad = ctx.createLinearGradient(0, 0, 512, 1024);
+      grad.addColorStop(0, '#C77E1B');
+      grad.addColorStop(0.5, '#E3A43B');
+      grad.addColorStop(1, '#B36C14');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 512, 1024);
+
+      // Photovoltaic cell grid
+      const cols = 8, rows = 28;
+      const cw = 512 / cols, ch = 1024 / rows;
+      for (let r = 0; r < rows; r++) {
+        for (let col = 0; col < cols; col++) {
+          const shade = ((r * 7 + col * 13) % 5) * 6 - 12;
+          ctx.fillStyle = `rgb(${205 + shade}, ${136 + Math.round(shade * 0.7)}, ${34 + Math.round(shade * 0.3)})`;
+          ctx.fillRect(col * cw + 3, r * ch + 3, cw - 6, ch - 6);
+          // Fine silver silicon collector traces
+          ctx.strokeStyle = 'rgba(255, 232, 168, 0.32)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(col * cw + 4, r * ch + ch * 0.5);
+          ctx.lineTo(col * cw + cw - 4, r * ch + ch * 0.5);
+          ctx.stroke();
+        }
+      }
+      // Dark copper structural busbars & central deployment mast spine
+      ctx.fillStyle = '#3B2612';
+      ctx.fillRect(248, 0, 16, 1024);
+      for (let b = 1; b < 7; b++) {
+        ctx.fillRect(0, b * (1024 / 7) - 3, 512, 6);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    function makeShandongDeckTexture() {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 512;
+      const ctx = c.getContext('2d');
+      // Authentic PLAN non-skid charcoal-slate flight deck asphalt
+      ctx.fillStyle = '#363D45';
+      ctx.fillRect(0, 0, 1024, 512);
+      // Subtle aggregate wear grain & tire skid marks
+      for (let i = 0; i < 2400; i++) {
+        const x = (i * 197) % 1024;
+        const y = (i * 353) % 512;
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.03)' : 'rgba(10,14,18,0.06)';
+        ctx.fillRect(x, y, 3, 2);
+      }
+      // White perimeter edge stripes
+      ctx.strokeStyle = 'rgba(241, 244, 246, 0.86)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(18, 28, 988, 456);
+
+      // Angled landing runway (stern-left to port-mid)
+      ctx.save();
+      ctx.translate(460, 295);
+      ctx.rotate(-0.14);
+      // Tire rubber touchdown zone
+      ctx.fillStyle = 'rgba(20, 23, 26, 0.34)';
+      ctx.fillRect(-360, -48, 480, 96);
+      // White runway sidelines
+      ctx.strokeStyle = '#F2F5F7';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(-410, -64); ctx.lineTo(290, -64);
+      ctx.moveTo(-410, 64); ctx.lineTo(290, 64);
+      ctx.stroke();
+      // Dashed centerline
+      ctx.setLineDash([28, 22]);
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(-400, 0); ctx.lineTo(280, 0);
+      ctx.stroke();
+      // Yellow foul line along starboard edge of angled deck
+      ctx.setLineDash([]);
+      ctx.strokeStyle = '#EAB308';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(-405, -78); ctx.lineTo(285, -78);
+      ctx.stroke();
+      // 4 Arresting cables
+      ctx.strokeStyle = '#D9A74A';
+      ctx.lineWidth = 3;
+      for (let a = 0; a < 4; a++) {
+        const ax = -290 + a * 34;
+        ctx.beginPath();
+        ctx.moveTo(ax, -56); ctx.lineTo(ax, 56);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Bow ski-jump takeoff guide tracks (1 & 2)
+      ctx.strokeStyle = '#F2F5F7';
+      ctx.lineWidth = 4;
+      ctx.setLineDash([16, 12]);
+      ctx.beginPath();
+      ctx.moveTo(560, 178); ctx.lineTo(960, 198);
+      ctx.moveTo(510, 250); ctx.lineTo(960, 250);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Crisp white bow pennant number "17"
+      ctx.save();
+      ctx.translate(888, 252);
+      ctx.rotate(-Math.PI / 2);
+      ctx.font = '900 84px "Chakra Petch", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#F5F7F8';
+      ctx.strokeStyle = 'rgba(20, 24, 28, 0.72)';
+      ctx.lineWidth = 6;
+      ctx.strokeText('17', 0, 0);
+      ctx.fillText('17', 0, 0);
+      ctx.restore();
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    /* ---- 4. International Space Station ISS (Full-Color Museum Miniature + Plinth B + Explode) ---- */
     function buildISSSculpture() {
       const root = new THREE.Group();
       root.scale.setScalar(1.16);
-      const plinth = createMachinedPlinth(1.95, BLUEPRINT_EDGE_COLOR, true);
+
+      // Full Direction B Architectural Floating Stone Plinth (Live Exhibit!)
+      const plinth = createMachinedPlinth(2.20, BRASS_GOLD, false);
       plinth.position.y = 0.0;
       root.add(plinth);
       root.userData.s2Plinth = plinth;
-      const issFlange = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.05, 24), titaniumMat);
-      issFlange.position.y = 0.025;
-      root.add(issFlange);
 
-      const bpMat = buildBlueprintMat();
+      // Subtle Viridian orbital datum ring on white jade top tray
+      const datumRing = new THREE.Mesh(
+        new THREE.TorusGeometry(1.18, 0.010, 10, 64),
+        new THREE.MeshBasicMaterial({ color: VIRIDIAN_PRIMARY, transparent: true, opacity: 0.78 })
+      );
+      datumRing.rotation.x = Math.PI / 2;
+      datumRing.position.y = 0.008;
+      root.add(datumRing);
+
+      // Precision titanium orbital display pylon + brass gimbal collar
+      const baseFlange = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 0.055, 28), gunmetalMat);
+      baseFlange.position.y = 0.028;
+      root.add(baseFlange);
+      const brassCollar = new THREE.Mesh(new THREE.TorusGeometry(0.175, 0.012, 10, 32), brushedBrassMat);
+      brassCollar.rotation.x = Math.PI / 2;
+      brassCollar.position.y = 0.055;
+      root.add(brassCollar);
+
+      const pylon = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.036, 1.04, 16), titaniumMat);
+      pylon.position.y = 0.56;
+      root.add(pylon);
+      const gimbalRing = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.012, 10, 24), brushedBrassMat);
+      gimbalRing.position.y = 1.08;
+      root.add(gimbalRing);
+
+      // Main floating station assembly
       const station = new THREE.Group();
-      station.position.y = 1.15;
-      station.rotation.set(0.18, 0.35, -0.08);
+      station.position.y = 1.24;
+      station.rotation.set(0.36, 0.34, -0.06);
       root.add(station);
 
-      // Main Integrated Truss Spine
-      const truss = new THREE.Mesh(new THREE.BoxGeometry(3.35, 0.11, 0.11), bpMat);
-      addDraftingEdges(truss, BLUEPRINT_EDGE_COLOR, 0.88, 12);
-      station.add(truss);
+      // Materials
+      const trussSilverMat = new THREE.MeshStandardMaterial({
+        color: 0xC8CFD4, metalness: 0.74, roughness: 0.30
+      });
+      const moduleWhiteMat = new THREE.MeshStandardMaterial({
+        color: 0xECEFE9, metalness: 0.22, roughness: 0.38
+      });
+      const moduleMetalMat = new THREE.MeshStandardMaterial({
+        color: 0xAEB7BE, metalness: 0.68, roughness: 0.32
+      });
+      const radiatorWhiteMat = new THREE.MeshStandardMaterial({
+        color: 0xF4F6F4, metalness: 0.14, roughness: 0.42
+      });
+      const kaptonTex = makeISSKaptonTexture();
+      const kaptonMat = new THREE.MeshStandardMaterial({
+        map: kaptonTex,
+        color: 0xF5BE58,
+        emissive: 0x4A2A06,
+        emissiveIntensity: 0.16,
+        metalness: 0.58,
+        roughness: 0.24
+      });
+      const cupolaGlassMat = new THREE.MeshPhysicalMaterial({
+        color: 0x0C2233, metalness: 0.18, roughness: 0.08, clearcoat: 1.0, clearcoatRoughness: 0.06
+      });
 
-      // Truss bay cross-bracing CAD lines
+      // === SUBGROUP 1: Main Integrated Truss Spine (ITS) ===
+      const trussGroup = new THREE.Group();
+      station.add(trussGroup);
+
+      const spineCore = new THREE.Mesh(new THREE.BoxGeometry(3.48, 0.095, 0.095), trussSilverMat);
+      trussGroup.add(spineCore);
+
+      // 3D Truss framing rails & cross-bracing struts
       const trussPts = [];
       for (let i = -8; i < 8; i++) {
-        const x1 = i * 0.20;
-        const x2 = (i + 1) * 0.20;
-        trussPts.push(new THREE.Vector3(x1, 0.058, 0.058), new THREE.Vector3(x2, -0.058, 0.058));
-        trussPts.push(new THREE.Vector3(x1, 0.058, -0.058), new THREE.Vector3(x2, -0.058, -0.058));
+        const x1 = i * 0.21;
+        const x2 = (i + 1) * 0.21;
+        trussPts.push(new THREE.Vector3(x1, 0.056, 0.056), new THREE.Vector3(x2, -0.056, 0.056));
+        trussPts.push(new THREE.Vector3(x1, -0.056, 0.056), new THREE.Vector3(x2, 0.056, 0.056));
+        trussPts.push(new THREE.Vector3(x1, 0.056, -0.056), new THREE.Vector3(x2, -0.056, -0.056));
       }
-      addCadLines(station, trussPts, BLUEPRINT_EDGE_COLOR, 0.78);
+      addCadLines(trussGroup, trussPts, 0x3D464C, 0.85);
 
-      // Pressurized Habitation Modules (Destiny, Harmony, Columbus, Kibo)
-      const hab = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 1.55, 18), bpMat);
-      hab.rotation.x = Math.PI / 2;
-      addDraftingEdges(hab, BLUEPRINT_EDGE_COLOR, 0.84, 14);
-      station.add(hab);
-
-      const crossMod = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.85, 16), bpMat);
-      crossMod.rotation.z = Math.PI / 2;
-      crossMod.position.set(0, 0, 0.32);
-      addDraftingEdges(crossMod, BLUEPRINT_EDGE_COLOR, 0.84, 14);
-      station.add(crossMod);
-
-      // Solar Alpha Rotary Joints (SARJ) in Antique Brass
-      [-0.82, 0.82].forEach(rx => {
-        const sarj = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.014, 8, 20), brushedBrassMat);
+      // Solar Alpha Rotary Joints (SARJ) in brushed brass
+      [-0.86, 0.86].forEach(rx => {
+        const sarj = new THREE.Mesh(new THREE.TorusGeometry(0.088, 0.016, 10, 24), brushedBrassMat);
         sarj.rotation.y = Math.PI / 2;
         sarj.position.set(rx, 0, 0);
-        station.add(sarj);
+        trussGroup.add(sarj);
+        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.072, 0.10, 16), gunmetalMat);
+        hub.rotation.z = Math.PI / 2;
+        hub.position.set(rx, 0, 0);
+        trussGroup.add(hub);
       });
 
-      // 8 Twin Solar Array Wings with crisp CAD photovoltaic cell grid lines
-      [-1.42, -1.04, 1.04, 1.42].forEach(x => {
-        [-0.78, 0.78].forEach(z => {
-          const panel = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.018, 1.16), bpMat);
-          panel.position.set(x, 0, z);
-          addDraftingEdges(panel, BLUEPRINT_EDGE_COLOR, 0.86, 12);
-          station.add(panel);
+      // === SUBGROUP 2 & 3: 8 Iconic Double-Sided Amber-Gold Kapton Solar Array Wings ===
+      const solarWingLeftGroup = new THREE.Group();
+      const solarWingRightGroup = new THREE.Group();
+      station.add(solarWingLeftGroup);
+      station.add(solarWingRightGroup);
 
-          // Photovoltaic grid lines on top & bottom surfaces
-          const gridPts = [];
-          for (let g = -2; g <= 2; g++) {
-            const gz = z + g * 0.22;
-            gridPts.push(new THREE.Vector3(x - 0.115, 0.012, gz), new THREE.Vector3(x + 0.115, 0.012, gz));
-          }
-          gridPts.push(new THREE.Vector3(x, 0.012, z - 0.57), new THREE.Vector3(x, 0.012, z + 0.57));
-          addCadLines(station, gridPts, BLUEPRINT_EDGE_COLOR, 0.78);
+      const buildSolarWingPair = (parentGrp, xPositions) => {
+        xPositions.forEach(x => {
+          // Beta gimbal canister on truss
+          const canister = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.18, 14), moduleMetalMat);
+          canister.rotation.x = Math.PI / 2;
+          canister.position.set(x, 0, 0);
+          parentGrp.add(canister);
+
+          [-0.78, 0.78].forEach(z => {
+            const wingPivot = new THREE.Group();
+            wingPivot.position.set(x, 0, z);
+            wingPivot.rotation.x = 0.32;
+            const panel = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.014, 1.24), kaptonMat);
+            wingPivot.add(panel);
+            // Crisp metallic gold-brass edge frame
+            const frameTop = new THREE.Mesh(new THREE.BoxGeometry(0.295, 0.018, 0.024), brushedBrassMat);
+            frameTop.position.z = 0.62;
+            wingPivot.add(frameTop);
+            const frameBot = new THREE.Mesh(new THREE.BoxGeometry(0.295, 0.018, 0.024), brushedBrassMat);
+            frameBot.position.z = -0.62;
+            wingPivot.add(frameBot);
+            parentGrp.add(wingPivot);
+          });
         });
+      };
+      buildSolarWingPair(solarWingLeftGroup, [-1.52, -1.14]);
+      buildSolarWingPair(solarWingRightGroup, [1.14, 1.52]);
+
+      // === SUBGROUP 4: White Foldable Thermal Control Radiators ===
+      const radiatorGroup = new THREE.Group();
+      station.add(radiatorGroup);
+      [-0.56, -0.38, 0.38, 0.56].forEach(rx => {
+        const rad = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.012, 0.54), radiatorWhiteMat);
+        rad.position.set(rx, -0.02, -0.38);
+        addDraftingEdges(rad, 0x7A858C, 0.55, 14);
+        radiatorGroup.add(rad);
       });
 
-      addBrassAnchorPin(station, 0, 0.15, 0, 0.032);
-      addBrassAnchorPin(station, 0, 0, 0.78, 0.026);
+      // === SUBGROUP 5: Central Pressurized Modules (Zvezda / Zarya / Unity / Destiny / Harmony / Columbus / Kibo / Cupola) ===
+      const modulesGroup = new THREE.Group();
+      station.add(modulesGroup);
 
-      const pylon = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.040, 1.02, 12), titaniumMat);
-      pylon.position.y = 0.53;
-      root.add(pylon);
+      // Longitudinal spine modules (Zvezda -> Zarya -> Unity -> Destiny -> Harmony)
+      const zvezda = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.13, 0.44, 20), moduleWhiteMat);
+      zvezda.rotation.x = Math.PI / 2;
+      zvezda.position.set(0, -0.03, -0.66);
+      modulesGroup.add(zvezda);
+
+      const zarya = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.125, 0.38, 20), moduleMetalMat);
+      zarya.rotation.x = Math.PI / 2;
+      zarya.position.set(0, -0.03, -0.24);
+      modulesGroup.add(zarya);
+
+      const destiny = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.145, 0.46, 22), moduleWhiteMat);
+      destiny.rotation.x = Math.PI / 2;
+      destiny.position.set(0, -0.03, 0.18);
+      modulesGroup.add(destiny);
+
+      const harmony = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.30, 22), moduleMetalMat);
+      harmony.rotation.x = Math.PI / 2;
+      harmony.position.set(0, -0.03, 0.54);
+      modulesGroup.add(harmony);
+
+      // Brass docking collar rings between pressurized modules
+      [-0.45, -0.04, 0.40].forEach(mz => {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.132, 0.012, 8, 22), brushedBrassMat);
+        ring.position.set(0, -0.03, mz);
+        modulesGroup.add(ring);
+      });
+
+      // Transverse European Columbus (+X) & Japanese Kibo (-X) labs
+      const columbus = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.36, 18), moduleWhiteMat);
+      columbus.rotation.z = Math.PI / 2;
+      columbus.position.set(0.30, -0.03, 0.50);
+      modulesGroup.add(columbus);
+
+      const kibo = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.125, 0.48, 20), moduleWhiteMat);
+      kibo.rotation.z = Math.PI / 2;
+      kibo.position.set(-0.34, -0.03, 0.50);
+      modulesGroup.add(kibo);
+      // Kibo Exposed Facility porch
+      const kiboPorch = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.04, 0.16), trussSilverMat);
+      kiboPorch.position.set(-0.66, -0.04, 0.50);
+      modulesGroup.add(kiboPorch);
+
+      // Iconic Earth-facing Cupola Observation Dome underneath Tranquility/Unity
+      const cupolaBase = new THREE.Mesh(new THREE.CylinderGeometry(0.088, 0.068, 0.06, 8), gunmetalMat);
+      cupolaBase.position.set(0.14, -0.17, 0.10);
+      modulesGroup.add(cupolaBase);
+      const cupolaDome = new THREE.Mesh(new THREE.SphereGeometry(0.066, 12, 8, 0, Math.PI * 2, Math.PI * 0.45, Math.PI * 0.55), cupolaGlassMat);
+      cupolaDome.position.set(0.14, -0.19, 0.10);
+      modulesGroup.add(cupolaDome);
+
+      // Canadarm2 articulated robotic arm silhouette
+      const arm1 = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.42, 8), moduleWhiteMat);
+      arm1.position.set(0.16, 0.12, 0.22);
+      arm1.rotation.z = -0.55;
+      modulesGroup.add(arm1);
+      const arm2 = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.38, 8), moduleWhiteMat);
+      arm2.position.set(0.36, 0.22, 0.30);
+      arm2.rotation.z = -1.25;
+      modulesGroup.add(arm2);
+
+      // === SUBGROUP 6: Docked SpaceX Crew Dragon Spacecraft ===
+      const dragonGroup = new THREE.Group();
+      station.add(dragonGroup);
+      const dragonTrunk = new THREE.Mesh(new THREE.CylinderGeometry(0.092, 0.096, 0.18, 18), moduleWhiteMat);
+      dragonTrunk.rotation.x = Math.PI / 2;
+      dragonTrunk.position.set(0, -0.03, 0.94);
+      dragonGroup.add(dragonTrunk);
+      const dragonCone = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.092, 0.16, 18), moduleWhiteMat);
+      dragonCone.rotation.x = Math.PI / 2;
+      dragonCone.position.set(0, -0.03, 0.77);
+      dragonGroup.add(dragonCone);
+      const dragonHeatshield = new THREE.Mesh(new THREE.CylinderGeometry(0.094, 0.094, 0.025, 18), gunmetalMat);
+      dragonHeatshield.rotation.x = Math.PI / 2;
+      dragonHeatshield.position.set(0, -0.03, 0.85);
+      dragonGroup.add(dragonHeatshield);
+      const dragonDockRing = new THREE.Mesh(new THREE.TorusGeometry(0.052, 0.008, 8, 16), brushedBrassMat);
+      dragonDockRing.position.set(0, -0.03, 0.695);
+      dragonGroup.add(dragonDockRing);
+
+      // Precision Viridian & Brass dashed explode guide axes (X truss + Z docking axis)
+      const issAxisXMat = new THREE.LineDashedMaterial({
+        color: VIRIDIAN_PRIMARY, dashSize: 0.12, gapSize: 0.08, transparent: true, opacity: 0
+      });
+      const issAxisX = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-2.35, 0, 0), new THREE.Vector3(2.35, 0, 0)]),
+        issAxisXMat
+      );
+      issAxisX.computeLineDistances();
+      station.add(issAxisX);
+
+      const issAxisZMat = new THREE.LineDashedMaterial({
+        color: BRASS_GOLD, dashSize: 0.12, gapSize: 0.08, transparent: true, opacity: 0
+      });
+      const issAxisZ = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0.40, -1.05), new THREE.Vector3(0, 0.40, 1.75)]),
+        issAxisZMat
+      );
+      issAxisZ.computeLineDistances();
+      station.add(issAxisZ);
 
       enableShadows(root);
+      root.userData.partAnchors = [
+        { group: solarWingRightGroup, local: new THREE.Vector3(1.32, 0.08, 0.45) },
+        { group: modulesGroup, local: new THREE.Vector3(0.0, 0.12, 0.18) },
+        { group: dragonGroup, local: new THREE.Vector3(0.0, 0.06, 0.92) }
+      ];
+      root.userData.animState = {
+        type: 'iss',
+        station,
+        baseStationY: 1.24,
+        gimbalRing,
+        explode: {
+          progress: 0,
+          solarWingLeftGroup,
+          solarWingRightGroup,
+          radiatorGroup,
+          modulesGroup,
+          dragonGroup,
+          axisMats: [issAxisXMat, issAxisZMat]
+        }
+      };
       return root;
     }
 
+    /* ---- 5. Shandong Aircraft Carrier CV-17 (Full-Color Museum Miniature + Plinth B + Explode) ---- */
     function buildCarrierSculpture() {
       const root = new THREE.Group();
       root.scale.setScalar(1.18);
-      const plinth = createMachinedPlinth(2.12, BLUEPRINT_EDGE_COLOR, true);
+
+      // Full Direction B Architectural Floating Stone Plinth (Live Exhibit!)
+      const plinth = createMachinedPlinth(2.26, BRASS_GOLD, false);
       plinth.position.y = 0.0;
       root.add(plinth);
       root.userData.s2Plinth = plinth;
-      [-0.75, 0.75].forEach(kx => {
-        const cradlePost = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.24, 0.26), titaniumMat);
-        cradlePost.position.set(kx, 0.12, 0);
-        root.add(cradlePost);
+
+      // Subtle Viridian datum line ring on white jade top tray
+      const datumRing = new THREE.Mesh(
+        new THREE.TorusGeometry(1.52, 0.010, 10, 72),
+        new THREE.MeshBasicMaterial({ color: VIRIDIAN_PRIMARY, transparent: true, opacity: 0.72 })
+      );
+      datumRing.rotation.x = Math.PI / 2;
+      datumRing.position.y = 0.008;
+      root.add(datumRing);
+
+      // Twin machined steel & brushed brass keel cradle blocks supporting hull solidly (zero floating)
+      [-0.78, 0.78].forEach(kx => {
+        const cradle = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.18, 0.34), gunmetalMat);
+        cradle.position.set(kx, 0.09, 0);
+        root.add(cradle);
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.022, 0.36), brushedBrassMat);
+        cap.position.set(kx, 0.185, 0);
+        root.add(cap);
       });
 
-      const bpMat = buildBlueprintMat();
       const ship = new THREE.Group();
-      ship.position.y = 0.24;
+      ship.position.y = 0.19;
       root.add(ship);
 
-      // Tapered lower hull
-      const hull = new THREE.Mesh(new THREE.BoxGeometry(2.95, 0.28, 0.54), bpMat);
-      hull.position.y = 0.14;
-      addDraftingEdges(hull, BLUEPRINT_EDGE_COLOR, 0.84, 12);
-      ship.add(hull);
+      // Authentic PLAN Materials
+      const redHullMat = new THREE.MeshStandardMaterial({
+        color: 0x8F3229, metalness: 0.18, roughness: 0.56
+      });
+      const waterlineMat = new THREE.MeshStandardMaterial({
+        color: 0x1D2226, metalness: 0.25, roughness: 0.62
+      });
+      const navyGrayMat = new THREE.MeshStandardMaterial({
+        color: 0x6C7782, metalness: 0.36, roughness: 0.44
+      });
+      const navyDarkMat = new THREE.MeshStandardMaterial({
+        color: 0x4C555E, metalness: 0.40, roughness: 0.48
+      });
+      const radar346Mat = new THREE.MeshStandardMaterial({
+        color: 0xA8B4BE, metalness: 0.52, roughness: 0.28
+      });
+      const bridgeGlassMat = new THREE.MeshPhysicalMaterial({
+        color: 0x10222E, metalness: 0.15, roughness: 0.10, clearcoat: 1.0
+      });
+      const j15GrayMat = new THREE.MeshStandardMaterial({
+        color: 0x98A3AD, metalness: 0.45, roughness: 0.34
+      });
+      const z18GrayMat = new THREE.MeshStandardMaterial({
+        color: 0x4E5964, metalness: 0.38, roughness: 0.42
+      });
+      const deckTex = makeShandongDeckTexture();
+      const deckTopMat = new THREE.MeshStandardMaterial({
+        map: deckTex, roughness: 0.68, metalness: 0.12
+      });
+      const deckSideMat = new THREE.MeshStandardMaterial({
+        color: 0x39414A, roughness: 0.62, metalness: 0.24
+      });
 
-      // Angled flight deck (ExtrudeGeometry)
+      // === LAYER 1: Lower Brick-Red Waterline Hull ===
+      const lowerHullGroup = new THREE.Group();
+      ship.add(lowerHullGroup);
+
+      const lowerShape = new THREE.Shape();
+      lowerShape.moveTo(-1.38, -0.22);
+      lowerShape.lineTo(1.18, -0.21);
+      lowerShape.lineTo(1.52, 0.0);
+      lowerShape.lineTo(1.18, 0.21);
+      lowerShape.lineTo(-1.38, 0.22);
+      lowerShape.closePath();
+      const lowerGeo = new THREE.ExtrudeGeometry(lowerShape, { depth: 0.14, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2 });
+      lowerGeo.rotateX(Math.PI / 2);
+      const lowerHull = new THREE.Mesh(lowerGeo, redHullMat);
+      lowerHull.position.y = 0.14;
+      lowerHullGroup.add(lowerHull);
+
+      // Black waterline boot-topping band
+      const bootGeo = new THREE.ExtrudeGeometry(lowerShape, { depth: 0.032, bevelEnabled: false });
+      bootGeo.rotateX(Math.PI / 2);
+      const bootBand = new THREE.Mesh(bootGeo, waterlineMat);
+      bootBand.position.y = 0.172;
+      bootBand.scale.set(1.008, 1, 1.015);
+      lowerHullGroup.add(bootBand);
+
+      // Bulbous bow
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.068, 14, 12), redHullMat);
+      bulb.scale.set(1.55, 0.85, 0.72);
+      bulb.position.set(1.52, 0.07, 0);
+      lowerHullGroup.add(bulb);
+
+      // === LAYER 2: Navy-Gray Flared Hangar Deck Hull ===
+      const hangarGroup = new THREE.Group();
+      ship.add(hangarGroup);
+
+      const upperShape = new THREE.Shape();
+      upperShape.moveTo(-1.44, -0.25);
+      upperShape.lineTo(1.24, -0.24);
+      upperShape.lineTo(1.58, 0.0);
+      upperShape.lineTo(1.24, 0.24);
+      upperShape.lineTo(-1.44, 0.25);
+      upperShape.closePath();
+      const upperGeo = new THREE.ExtrudeGeometry(upperShape, { depth: 0.20, bevelEnabled: false });
+      upperGeo.rotateX(Math.PI / 2);
+      const upperHull = new THREE.Mesh(upperGeo, navyGrayMat);
+      upperHull.position.y = 0.37;
+      hangarGroup.add(upperHull);
+
+      // Recessed starboard hangar openings & deck-edge aircraft elevators
+      [-0.86, 0.22].forEach(ex => {
+        const opening = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.11, 0.04), waterlineMat);
+        opening.position.set(ex, 0.28, -0.24);
+        hangarGroup.add(opening);
+        const elev = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.025, 0.16), navyDarkMat);
+        elev.position.set(ex, 0.35, -0.32);
+        hangarGroup.add(elev);
+      });
+
+      // === LAYER 3: Flight Deck + Iconic 12° Ski-Jump Bow Ramp ===
+      const flightDeckGroup = new THREE.Group();
+      ship.add(flightDeckGroup);
+
       const deckShape = new THREE.Shape();
-      deckShape.moveTo(-1.58, -0.34);
-      deckShape.lineTo(1.56, -0.30);
-      deckShape.lineTo(1.66, 0.22);
-      deckShape.lineTo(0.25, 0.46);
-      deckShape.lineTo(-1.58, 0.36);
+      deckShape.moveTo(-1.54, -0.33);
+      deckShape.lineTo(1.06, -0.28);
+      deckShape.lineTo(1.22, 0.22);
+      deckShape.lineTo(0.18, 0.44);
+      deckShape.lineTo(-1.54, 0.35);
       deckShape.closePath();
-      const deckGeo = new THREE.ExtrudeGeometry(deckShape, { depth: 0.06, bevelEnabled: false });
+      const deckGeo = new THREE.ExtrudeGeometry(deckShape, { depth: 0.055, bevelEnabled: false });
       deckGeo.rotateX(Math.PI / 2);
-      const deck = new THREE.Mesh(deckGeo, bpMat);
-      deck.position.y = 0.34;
-      addDraftingEdges(deck, BLUEPRINT_EDGE_COLOR, 0.88, 12);
-      ship.add(deck);
+      const deckMesh = new THREE.Mesh(deckGeo, deckSideMat);
+      deckMesh.position.y = 0.425;
+      flightDeckGroup.add(deckMesh);
 
-      // Flight deck CAD markings: angled landing runway + 4 EMALS catapult tracks
-      const dy = 0.346;
-      addCadLines(ship, [
-        // Angled runway sidelines & centerline
-        new THREE.Vector3(-1.46, dy, 0.28), new THREE.Vector3(0.42, dy, 0.38),
-        new THREE.Vector3(-1.46, dy, 0.02), new THREE.Vector3(0.42, dy, 0.12),
-        new THREE.Vector3(-1.46, dy, 0.15), new THREE.Vector3(0.42, dy, 0.25),
-        // Bow EMALS catapult tracks
-        new THREE.Vector3(0.48, dy, -0.18), new THREE.Vector3(1.50, dy, -0.18),
-        new THREE.Vector3(0.48, dy, -0.02), new THREE.Vector3(1.52, dy, -0.02),
-        // Waist catapults
-        new THREE.Vector3(-0.35, dy, 0.22), new THREE.Vector3(0.55, dy, 0.28)
-      ], BLUEPRINT_EDGE_COLOR, 0.84);
+      // Textured flight deck top surface overlay (aligned with deck footprint)
+      const deckTop = new THREE.Mesh(new THREE.PlaneGeometry(2.70, 0.72), deckTopMat);
+      deckTop.rotation.x = -Math.PI / 2;
+      deckTop.position.set(-0.18, 0.428, 0.03);
+      flightDeckGroup.add(deckTop);
 
-      // Brass EMALS arresting wire & catapult shuttle accents
-      addCadLines(ship, [
-        new THREE.Vector3(-1.12, dy + 0.002, 0.05), new THREE.Vector3(-1.12, dy + 0.002, 0.27),
-        new THREE.Vector3(-1.00, dy + 0.002, 0.05), new THREE.Vector3(-1.00, dy + 0.002, 0.27),
-        new THREE.Vector3(-0.88, dy + 0.002, 0.05), new THREE.Vector3(-0.88, dy + 0.002, 0.27)
-      ], BRASS_GOLD, 0.90);
+      // Iconic 12° Upward-Curving Ski-Jump Bow Ramp (from x=1.04 to x=1.64)
+      const rampSegs = 10;
+      const rampStartX = 1.04;
+      const rampLen = 0.62;
+      const rampW0 = 0.50, rampW1 = 0.36;
+      const rampVerts = [];
+      const rampUVs = [];
+      const rampIdx = [];
+      for (let i = 0; i <= rampSegs; i++) {
+        const u = i / rampSegs;
+        const x = rampStartX + u * rampLen;
+        // Quadratic upward curve ending at ~12 degrees
+        const y = 0.427 + 0.105 * (u * u);
+        const halfW = THREE.MathUtils.lerp(rampW0 * 0.5, rampW1 * 0.5, u);
+        rampVerts.push(x, y, -halfW, x, y, halfW);
+        rampUVs.push(0.76 + u * 0.24, 0.24, 0.76 + u * 0.24, 0.76);
+        if (i < rampSegs) {
+          const k = i * 2;
+          rampIdx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2);
+        }
+      }
+      const rampGeo = new THREE.BufferGeometry();
+      rampGeo.setAttribute('position', new THREE.Float32BufferAttribute(rampVerts, 3));
+      rampGeo.setAttribute('uv', new THREE.Float32BufferAttribute(rampUVs, 2));
+      rampGeo.setIndex(rampIdx);
+      rampGeo.computeVertexNormals();
+      const skiJumpMesh = new THREE.Mesh(rampGeo, new THREE.MeshStandardMaterial({
+        map: deckTex, roughness: 0.64, metalness: 0.14, side: THREE.DoubleSide
+      }));
+      flightDeckGroup.add(skiJumpMesh);
 
-      // Aft-positioned Ford-class super-island + radar mast
-      const island = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.48, 0.18), bpMat);
-      island.position.set(-0.62, 0.56, -0.22);
-      addDraftingEdges(island, BLUEPRINT_EDGE_COLOR, 0.86, 12);
-      ship.add(island);
+      // Ski-jump structural side fairing hull walls
+      const rampSideShape = new THREE.Shape();
+      rampSideShape.moveTo(1.04, 0.37);
+      rampSideShape.lineTo(1.66, 0.37);
+      rampSideShape.lineTo(1.66, 0.532);
+      rampSideShape.quadraticCurveTo(1.35, 0.45, 1.04, 0.427);
+      rampSideShape.closePath();
+      const rampSupportGeo = new THREE.ExtrudeGeometry(rampSideShape, { depth: 0.36, bevelEnabled: false });
+      rampSupportGeo.translate(0, 0, -0.18);
+      const rampSupport = new THREE.Mesh(rampSupportGeo, navyGrayMat);
+      flightDeckGroup.add(rampSupport);
 
-      const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.022, 0.34, 8), gunmetalMat);
-      mast.position.set(-0.62, 0.94, -0.22);
-      ship.add(mast);
-      addBrassAnchorPin(ship, -0.62, 1.12, -0.22, 0.026);
-      addBrassAnchorPin(ship, 1.50, dy + 0.01, -0.18, 0.022);
+      // Jet Blast Deflectors (JBDs) in muted brass-steel
+      [[0.48, -0.06], [0.22, 0.08]].forEach(([jx, jz]) => {
+        const jbd = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.04, 0.12), brushedBrassMat);
+        jbd.position.set(jx, 0.445, jz);
+        jbd.rotation.z = 0.48;
+        flightDeckGroup.add(jbd);
+      });
+
+      // === LAYER 4: Dual-Deck Shandong Island Superstructure + 346A Phased-Array Radars ===
+      const islandGroup = new THREE.Group();
+      ship.add(islandGroup);
+
+      const ix = -0.34, iz = -0.24;
+      // Lower & upper island superstructure block
+      const islandBase = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.24, 0.18), navyGrayMat);
+      islandBase.position.set(ix, 0.55, iz);
+      islandGroup.add(islandBase);
+
+      const islandUpper = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.20, 0.16), navyGrayMat);
+      islandUpper.position.set(ix + 0.03, 0.77, iz);
+      islandGroup.add(islandUpper);
+
+      // Dual-level glazed bridge windows (navigation + flight control)
+      [0.64, 0.78].forEach(by => {
+        const win = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.036, 0.172), bridgeGlassMat);
+        win.position.set(ix + 0.12, by, iz);
+        islandGroup.add(win);
+      });
+
+      // 4 Iconic 346A Phased-Array Radar Panels on beveled faces
+      [
+        [ix + 0.245, 0.75, iz + 0.045, 0, 0.52],
+        [ix + 0.245, 0.75, iz - 0.045, 0, -0.52],
+        [ix - 0.185, 0.75, iz + 0.045, 0, -0.52],
+        [ix - 0.185, 0.75, iz - 0.045, 0, 0.52]
+      ].forEach(([rx, ry, rz, rotX, rotY]) => {
+        const panel = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.082, 0.072), radar346Mat);
+        panel.position.set(rx, ry, rz);
+        panel.rotation.set(rotX, rotY, 0);
+        islandGroup.add(panel);
+      });
+
+      // Funnel with dark exhaust soot cap + main radar mast + satcom domes
+      const funnel = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.26, 0.14), navyGrayMat);
+      funnel.position.set(ix - 0.15, 0.79, iz);
+      islandGroup.add(funnel);
+      const funnelCap = new THREE.Mesh(new THREE.BoxGeometry(0.165, 0.045, 0.145), waterlineMat);
+      funnelCap.position.set(ix - 0.15, 0.93, iz);
+      islandGroup.add(funnelCap);
+
+      const mainMast = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.028, 0.34, 8), navyDarkMat);
+      mainMast.position.set(ix + 0.05, 1.03, iz);
+      islandGroup.add(mainMast);
+      const topRadar = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.025, 0.022), brushedBrassMat);
+      topRadar.position.set(ix + 0.05, 1.18, iz);
+      islandGroup.add(topRadar);
+
+      const satDome = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 10), new THREE.MeshStandardMaterial({ color: 0xECEFE9, roughness: 0.35 }));
+      satDome.position.set(ix - 0.04, 0.90, iz);
+      islandGroup.add(satDome);
+
+      // === LAYER 5: Carrier Air Wing (4× J-15 Flying Shark + 1× Z-18 Naval Helicopter) ===
+      const airWingGroup = new THREE.Group();
+      ship.add(airWingGroup);
+
+      const buildMiniJ15 = () => {
+        const jet = new THREE.Group();
+        const fuse = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.024, 0.22, 8), j15GrayMat);
+        fuse.rotation.z = -Math.PI / 2;
+        jet.add(fuse);
+        const nose = new THREE.Mesh(new THREE.ConeGeometry(0.015, 0.06, 8), navyDarkMat);
+        nose.rotation.z = -Math.PI / 2;
+        nose.position.x = 0.135;
+        jet.add(nose);
+        const canopy = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.016, 0.020), bridgeGlassMat);
+        canopy.position.set(0.055, 0.016, 0);
+        jet.add(canopy);
+        // Swept main wings
+        const wingShape = new THREE.Shape();
+        wingShape.moveTo(0.04, 0);
+        wingShape.lineTo(-0.07, 0.11);
+        wingShape.lineTo(-0.10, 0.11);
+        wingShape.lineTo(-0.06, 0);
+        wingShape.lineTo(-0.10, -0.11);
+        wingShape.lineTo(-0.07, -0.11);
+        wingShape.closePath();
+        const wingGeo = new THREE.ExtrudeGeometry(wingShape, { depth: 0.006, bevelEnabled: false });
+        wingGeo.rotateX(Math.PI / 2);
+        const wings = new THREE.Mesh(wingGeo, j15GrayMat);
+        wings.position.y = 0.004;
+        jet.add(wings);
+        // Canards
+        const canard = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.005, 0.085), j15GrayMat);
+        canard.position.set(0.05, 0.003, 0);
+        jet.add(canard);
+        // Twin vertical stabilizers
+        [-0.022, 0.022].forEach(tz => {
+          const fin = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.036, 0.006), j15GrayMat);
+          fin.position.set(-0.085, 0.022, tz);
+          jet.add(fin);
+        });
+        return jet;
+      };
+
+      // 4× J-15: 1 poised on ski-jump takeoff spot + 3 parked along deck
+      const j15Configs = [
+        { pos: [0.84, 0.456, -0.05], rotY: 0.04, rotZ: 0.03 },
+        { pos: [-0.92, 0.452, -0.16], rotY: -0.52, rotZ: 0 },
+        { pos: [-1.18, 0.452, 0.10], rotY: 0.36, rotZ: 0 },
+        { pos: [-0.62, 0.452, 0.24], rotY: 0.28, rotZ: 0 }
+      ];
+      j15Configs.forEach(cfg => {
+        const j = buildMiniJ15();
+        j.position.set(...cfg.pos);
+        j.rotation.set(0, cfg.rotY, cfg.rotZ);
+        airWingGroup.add(j);
+      });
+
+      // 1× Z-18 Naval Helicopter with spinning rotor
+      const z18 = new THREE.Group();
+      const hBody = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.042, 0.042), z18GrayMat);
+      z18.add(hBody);
+      const hTail = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.018, 0.016), z18GrayMat);
+      hTail.position.set(-0.11, 0.012, 0);
+      z18.add(hTail);
+      const rotorPivot = new THREE.Group();
+      rotorPivot.position.set(0.01, 0.034, 0);
+      const blade1 = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.004, 0.010), waterlineMat);
+      const blade2 = new THREE.Mesh(new THREE.BoxGeometry(0.010, 0.004, 0.18), waterlineMat);
+      rotorPivot.add(blade1, blade2);
+      z18.add(rotorPivot);
+      z18.position.set(-0.24, 0.456, 0.16);
+      z18.rotation.y = 0.22;
+      airWingGroup.add(z18);
+
+      // Precision Viridian & Brass vertical dashed explode guide axes
+      const cvAxisMat1 = new THREE.LineDashedMaterial({
+        color: VIRIDIAN_PRIMARY, dashSize: 0.12, gapSize: 0.08, transparent: true, opacity: 0
+      });
+      const cvAxis1 = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0.55, 0.14, 0), new THREE.Vector3(0.55, 2.35, 0)]),
+        cvAxisMat1
+      );
+      cvAxis1.computeLineDistances();
+      ship.add(cvAxis1);
+
+      const cvAxisMat2 = new THREE.LineDashedMaterial({
+        color: BRASS_GOLD, dashSize: 0.12, gapSize: 0.08, transparent: true, opacity: 0
+      });
+      const cvAxis2 = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-0.34, 0.14, -0.24), new THREE.Vector3(-0.34, 2.45, -0.24)]),
+        cvAxisMat2
+      );
+      cvAxis2.computeLineDistances();
+      ship.add(cvAxis2);
 
       enableShadows(root);
+      root.userData.partAnchors = [
+        { group: flightDeckGroup, local: new THREE.Vector3(1.22, 0.56, 0.0) },
+        { group: islandGroup, local: new THREE.Vector3(-0.34, 1.02, -0.24) },
+        { group: airWingGroup, local: new THREE.Vector3(-0.62, 0.56, 0.22) }
+      ];
+      root.userData.animState = {
+        type: 'carrier',
+        topRadar,
+        rotorPivot,
+        explode: {
+          progress: 0,
+          lowerHullGroup,
+          hangarGroup,
+          flightDeckGroup,
+          islandGroup,
+          airWingGroup,
+          axisMats: [cvAxisMat1, cvAxisMat2]
+        }
+      };
       return root;
     }
 
@@ -6531,12 +7378,15 @@
       if (dir.lengthSq() < 0.001) dir.set(0, 0, 1);
       const tangent = new THREE.Vector3(-dir.z, 0, dir.x).normalize();
       const isTall = (iconType === 'saturn-v' || iconType === 'starship');
-      const baseDist = isTall ? (state.isExploded ? 18.2 : 15.6) : (state.isExploded ? 11.8 : 10.4);
-      const dist = baseDist + radius * 0.025;
+      const isWideLive = (iconType === 'iss' || iconType === 'carrier');
+      const baseDist = isTall
+        ? (state.isExploded ? 18.2 : 15.6)
+        : (isWideLive ? (state.isExploded ? 13.4 : 11.0) : (state.isExploded ? 11.8 : 10.4));
+      const dist = baseDist + radius * 0.022;
       const camPos = worldPos.clone()
         .addScaledVector(dir, dist * 0.84)
         .addScaledVector(tangent, dist * 0.46);
-      camPos.y = isTall ? 4.2 : 2.9;
+      camPos.y = isTall ? 4.2 : (iconType === 'carrier' && state.isExploded ? 3.8 : 3.1);
       return camPos;
     }
 
@@ -6546,6 +7396,12 @@
       }
       if (iconType === 'big-boy') {
         return state.isExploded ? 1.15 : 0.90;
+      }
+      if (iconType === 'iss') {
+        return state.isExploded ? 1.48 : 1.28;
+      }
+      if (iconType === 'carrier') {
+        return state.isExploded ? 1.38 : 0.72;
       }
       return 0.90;
     }
@@ -6729,7 +7585,7 @@
       'starship': 'BLOCK 2 DEEP SPACE SYSTEM',
       'concorde': 'MACH 2.04 SUPERSONIC JET',
       'iss': 'ORBITAL SPACE LABORATORY',
-      'nuclear-carrier': 'EMALS NUCLEAR CARRIER'
+      'shandong-cv17': 'TYPE 002 SKI-JUMP CARRIER'
     };
 
     function renderLeftDirectory() {
@@ -6787,7 +7643,7 @@
       'starship':     '0,18 20,15 40,11 60,5 80,7 100,3 120,6 140,4 160,7 180,5',
       'concorde':     '0,19 20,14 40,10 60,8 80,7 100,7 120,8 140,11 160,15 180,18',
       'iss':          '0,12 20,10 40,13 60,11 80,10 100,12 120,11 140,10 160,12 180,11',
-      'nuclear-carrier': '0,16 20,15 40,14 60,14 80,11 100,12 120,10 140,11 160,9 180,10'
+      'shandong-cv17': '0,16 20,15 40,14 60,13 80,10 100,11 120,9 140,10 160,8 180,9'
     };
 
     function renderRightCard(exhibit) {
@@ -6814,15 +7670,15 @@
     function renderBottomBar(exhibit) {
       document.getElementById('cta-exhibit-tag').textContent = `${exhibit.year} · ${exhibit.title}`;
       document.getElementById('cta-text').textContent =
-        exhibit.status === 'live' ? '进入 3D 展厅' : '查看筹备蓝图';
+        exhibit.status === 'live' ? '进入 3D 互动展厅' : '查看筹备蓝图';
 
       const eraMap = {
         'big-boy-4014': { key: 'big-boy-4014', pct: 12 },
-        'saturn-v': { key: 'saturn-v', pct: 40 },
-        'starship': { key: 'starship', pct: 68 },
-        'concorde': { key: 'concorde', pct: 100 },
-        'iss': { key: 'concorde', pct: 100 },
-        'nuclear-carrier': { key: 'concorde', pct: 100 }
+        'saturn-v': { key: 'saturn-v', pct: 36 },
+        'iss': { key: 'saturn-v', pct: 52 },
+        'shandong-cv17': { key: 'starship', pct: 66 },
+        'starship': { key: 'starship', pct: 78 },
+        'concorde': { key: 'concorde', pct: 100 }
       };
       const target = eraMap[exhibit.id] || { key: 'starship', pct: 68 };
       document.querySelectorAll('.era-tick').forEach(btn => {
@@ -6947,10 +7803,12 @@
 └── exhibits/
     ├── big-boy-4014.html   # 1941 Big Boy 4014 展厅
     ├── saturn-v.html       # 1969 NASA 土星五号展厅
+    ├── iss.html            # 1998 国际空间站 ISS 展厅
+    ├── shandong-cv17.html  # 2019 山东舰航母 CV-17 展厅
     └── starship.html       # 2026 SpaceX 星舰展厅</div>
         <ol class="modal-steps">
           <li><span class="step-num tabular">1</span><span>新建 GitHub 仓库，将 <code>index.html</code> 与 <code>exhibits.json</code> 放到仓库根目录。</span></li>
-          <li><span class="step-num tabular">2</span><span>新建 <code>exhibits/</code> 文件夹，把已做好的 3 个 3D 展厅 HTML 重命名为对应英文文件名放入其中。</span></li>
+          <li><span class="step-num tabular">2</span><span>新建 <code>exhibits/</code> 文件夹，把已做好的 5 个 3D 展厅 HTML 重命名为对应英文文件名放入其中。</span></li>
           <li><span class="step-num tabular">3</span><span>在仓库 <strong>Settings → Pages</strong> 中选择 <code>main</code> 分支根目录保存，1 分钟后即可在手机、iPad 与电脑随时访问。</span></li>
         </ol>
       `;
@@ -7479,6 +8337,36 @@
           rip.scale.set(sc, sc, 1);
           rip.material.opacity = (1.0 - p) * 0.42;
         });
+      } else if (anim.type === 'iss') {
+        if (!prefersReducedMotion && anim.station) {
+          anim.station.position.y = anim.baseStationY + Math.sin(t * 1.15) * 0.045;
+          anim.station.rotation.z = -0.06 + Math.sin(t * 0.65) * 0.025;
+        }
+        if (anim.gimbalRing && !prefersReducedMotion) {
+          anim.gimbalRing.rotation.y += dt * 0.65;
+        }
+        if (ex) {
+          ex.solarWingLeftGroup.position.x = -exP * 0.68;
+          ex.solarWingRightGroup.position.x = exP * 0.68;
+          ex.radiatorGroup.position.z = -exP * 0.46;
+          ex.radiatorGroup.position.y = exP * 0.22;
+          ex.modulesGroup.position.y = exP * 0.42;
+          ex.dragonGroup.position.z = exP * 0.68;
+          ex.dragonGroup.position.y = exP * 0.42;
+        }
+      } else if (anim.type === 'carrier') {
+        if (anim.topRadar && !prefersReducedMotion) {
+          anim.topRadar.rotation.y += dt * 2.4;
+        }
+        if (anim.rotorPivot && !prefersReducedMotion) {
+          anim.rotorPivot.rotation.y += dt * 9.5;
+        }
+        if (ex) {
+          ex.hangarGroup.position.y = exP * 0.34;
+          ex.flightDeckGroup.position.y = exP * 0.78;
+          ex.islandGroup.position.y = exP * 1.24;
+          ex.airWingGroup.position.y = exP * 1.62;
+        }
       }
     }
 

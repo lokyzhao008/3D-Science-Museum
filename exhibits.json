@@ -2,9 +2,9 @@
   "museum": {
     "title": "给右右的科普",
     "subtitle": "3D 工程星图观测台",
-    "version": "6.0.0",
-    "edition": "V6.0 Ultimate",
-    "updated": "2026-12-10"
+    "version": "7.0.0",
+    "edition": "V9.0 / V5.0 Full-Museum Edition",
+    "updated": "2026-12-12"
   },
   "exhibits": [
     {
@@ -278,13 +278,13 @@
     {
       "id": "iss",
       "year": 1998,
-      "eraLabel": "FUTURE 未来展馆",
+      "eraLabel": "1998 轨道家园",
       "title": "国际空间站 ISS",
-      "subtitle": "近地轨道人类常驻太空实验室（筹备中）",
-      "category": "blueprint",
-      "categoryLabel": "筹备蓝图",
-      "themeColor": "#60A5FA",
-      "secondaryColor": "#93C5FD",
+      "subtitle": "近地轨道人类常驻太空实验室",
+      "category": "space",
+      "categoryLabel": "航天探索",
+      "themeColor": "#2EC4A6",
+      "secondaryColor": "#D9A74A",
       "orbitRadius": 42.6,
       "orbitSpeed": 0.019,
       "initialAngle": 3.55,
@@ -307,106 +307,106 @@
       ],
       "annotations": [
         {
-          "label": "主桁架与电池翼",
-          "detail": "109 米展开供电阵列",
+          "label": "琥珀金太阳能帆板",
+          "detail": "8 组双面 Kapton 供电翼",
           "anchor": [
-            1.1,
-            0.65,
+            1.22,
+            1.24,
             0.45
           ],
           "side": "right"
         },
         {
-          "label": "加压实验舱群",
+          "label": "中心加压实验舱群",
           "detail": "916 立方米微重力空间",
           "anchor": [
             0.0,
-            0.72,
-            0.2
+            1.28,
+            0.15
           ],
           "side": "left"
         },
         {
-          "label": "穹顶观测舱",
+          "label": "对接龙飞船与穹顶舱",
           "detail": "360 度俯瞰蔚蓝地球",
           "anchor": [
-            -0.45,
-            0.48,
-            -0.35
+            0.0,
+            1.15,
+            0.95
           ],
-          "side": "left"
+          "side": "right"
         }
       ],
-      "highlights": "筹备中：像太空乐高一样在轨拼接而成的足球场大小空间站，每 90 分钟环绕地球一整圈。",
-      "url": "./exhibits/iss.html",
-      "status": "blueprint",
+      "highlights": "像太空乐高一样在轨拼接而成的足球场大小空间站，每 90 分钟环绕地球一整圈，在穹顶舱俯瞰蔚蓝地球。",
+      "url": "exhibits/iss.html",
+      "status": "live",
       "iconType": "iss"
     },
     {
-      "id": "nuclear-carrier",
-      "year": 2030,
-      "eraLabel": "FUTURE 未来展馆",
-      "title": "核动力航母",
-      "subtitle": "海上移动航空城与电磁弹射系统（筹备中）",
-      "category": "blueprint",
-      "categoryLabel": "筹备蓝图",
-      "themeColor": "#818CF8",
-      "secondaryColor": "#A5B4FC",
+      "id": "shandong-cv17",
+      "year": 2019,
+      "eraLabel": "2019 深蓝航母",
+      "title": "山东舰航母 CV-17",
+      "subtitle": "中国首艘国产滑跃起飞常规动力航母",
+      "category": "ocean",
+      "categoryLabel": "深蓝海洋",
+      "themeColor": "#0F5C4D",
+      "secondaryColor": "#D9A74A",
       "orbitRadius": 49.0,
       "orbitSpeed": 0.014,
       "initialAngle": 5.55,
       "specs": [
         {
           "label": "舰体全长",
-          "value": "333.0",
+          "value": "305.0",
           "unit": "m"
         },
         {
           "label": "满载排水",
-          "value": "100,000",
+          "value": "65,000",
           "unit": "t"
         },
         {
-          "label": "反应堆数",
-          "value": "2",
-          "unit": "座"
+          "label": "滑跃倾角",
+          "value": "12",
+          "unit": "°"
         }
       ],
       "annotations": [
         {
-          "label": "电磁弹射跑道",
-          "detail": "2 秒加速战机升空",
+          "label": "12° 上翘滑跃甲板",
+          "detail": "舰艏 17 舷号 · 歼-15 跃飞",
           "anchor": [
-            1.1,
-            0.65,
+            1.18,
+            0.62,
             0.0
           ],
           "side": "right"
         },
         {
-          "label": "一体化舰岛",
-          "detail": "双波段相控阵雷达",
+          "label": "双层舰桥舰岛",
+          "detail": "346A 相控阵雷达 · 航海舰桥",
           "anchor": [
-            -0.38,
-            1.05,
-            0.3
+            -0.36,
+            1.02,
+            -0.24
           ],
           "side": "left"
         },
         {
-          "label": "双核反应堆舱",
-          "detail": "25 年免换料无限续航",
+          "label": "斜角甲板与舰载机",
+          "detail": "歼-15 飞鲨 · 直-18 编队",
           "anchor": [
-            -0.2,
-            0.3,
-            -0.25
+            -0.68,
+            0.66,
+            0.18
           ],
           "side": "left"
         }
       ],
-      "highlights": "筹备中：揭秘双核反应堆如何提供数十年续航能量，以及 2 秒内把舰载机弹射升空的电磁跑道。",
-      "url": "./exhibits/nuclear-carrier.html",
-      "status": "blueprint",
+      "highlights": "看歼-15 飞鲨舰载机冲上 12° 上翘滑跃甲板腾空而起，探索双层舰岛 346A 相控阵雷达与斜角阻拦甲板的精妙配合。",
+      "url": "exhibits/shandong-cv17.html",
+      "status": "live",
       "iconType": "carrier"
     }
   ]
