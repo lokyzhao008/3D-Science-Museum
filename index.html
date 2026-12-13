@@ -15,8 +15,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" />
   <style>
     :root {
-      --bg-studio-center: #F7F5EE;
-      --bg-studio-edge: #EAE7DC;
+      --bg-studio-center: #F3F4F2;
+      --bg-studio-edge: #F3F4F2;
       --ink-black: #141918;
       --ink-primary: #141918;
       --ink-secondary: #434C49;
@@ -82,7 +82,7 @@
       position: fixed;
       inset: 0;
       z-index: 1;
-      background: radial-gradient(ellipse at 50% 46%, var(--bg-studio-center) 0%, #EFECE4 56%, var(--bg-studio-edge) 100%);
+      background: var(--bg-studio-center);
     }
 
     #canvas-container canvas {
@@ -2033,6 +2033,70 @@
       }
       .part-callout { transition-delay: 0ms !important; }
     }
+  
+    /* === V8.3 MOBILE PORTRAIT POLISH === */
+    @media (max-width: 640px) {
+      #top-bar {
+        padding: 10px 12px;
+      }
+      .brand-title {
+        font-size: 16px !important;
+      }
+      .brand-subtitle,
+      .telemetry-status,
+      .tick-meter-wrap {
+        display: none !important;
+      }
+      #left-drawer {
+        top: calc(68px + var(--safe-top)) !important;
+        left: calc(10px + var(--safe-left)) !important;
+        width: min(300px, calc(100vw - 20px)) !important;
+        bottom: calc(86px + var(--safe-bottom)) !important;
+      }
+      #left-expand-btn {
+        top: calc(68px + var(--safe-top)) !important;
+        left: calc(10px + var(--safe-left)) !important;
+      }
+      #right-card {
+        left: calc(10px + var(--safe-left)) !important;
+        right: calc(10px + var(--safe-right)) !important;
+        top: auto !important;
+        bottom: calc(78px + var(--safe-bottom)) !important;
+        width: auto !important;
+        max-height: 48dvh !important;
+      }
+      #bottom-dock {
+        left: calc(10px + var(--safe-left)) !important;
+        right: calc(10px + var(--safe-right)) !important;
+        bottom: calc(10px + var(--safe-bottom)) !important;
+        transform: none !important;
+      }
+      .operation-console {
+        width: 100% !important;
+        max-width: 100% !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        padding: 6px 8px !important;
+      }
+      .timeline-section {
+        display: none !important;
+      }
+      .console-transport {
+        padding-right: 6px !important;
+        border-right: 1px solid rgba(20, 25, 24, 0.14);
+      }
+      .console-actions {
+        gap: 6px !important;
+      }
+      #btn-explode span#explode-label {
+        display: none !important;
+      }
+      #primary-cta {
+        padding: 0 12px !important;
+        white-space: nowrap !important;
+      }
+    }
+
   </style>
   <script type="importmap">
     {
@@ -3149,13 +3213,14 @@
      * 5. Three.js Elvar High-Key Ceramic Studio Engine + Softbox PMREM
      * ===================================================================== */
     const container = document.getElementById('canvas-container');
+    const STUDIO_BG_HEX = 0xF3F4F2;
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xF7F5EE);
-    scene.fog = new THREE.FogExp2(0xEAE7DC, 0.00175);
+    scene.background = new THREE.Color(STUDIO_BG_HEX);
+    scene.fog = new THREE.FogExp2(STUDIO_BG_HEX, 0.0021);
 
     const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.2, 650);
-    const HOME_CAM_POS = new THREE.Vector3(0, 36.5, 61.0);
-    const HOME_TARGET = new THREE.Vector3(0, -0.35, 0);
+    const HOME_CAM_POS = new THREE.Vector3(0, 34.5, 62.5);
+    const HOME_TARGET = new THREE.Vector3(0, -0.20, 0);
 
     if (prefersReducedMotion) {
       camera.position.copy(HOME_CAM_POS);
@@ -3207,11 +3272,11 @@
       pmrem.compileEquirectangularShader();
 
       const envScene = new THREE.Scene();
-      envScene.background = new THREE.Color(0xF1EFE8);
+      envScene.background = new THREE.Color(0xF3F4F2);
 
       // Luminous porcelain studio enclosure
       const roomGeo = new THREE.BoxGeometry(64, 42, 64);
-      const roomMat = new THREE.MeshBasicMaterial({ color: 0xEFEDE5, side: THREE.BackSide });
+      const roomMat = new THREE.MeshBasicMaterial({ color: 0xF1F2F0, side: THREE.BackSide });
       envScene.add(new THREE.Mesh(roomGeo, roomMat));
 
       const topTex = makeSoftboxPanelTex('#FFFFFF', '#ECE9DF', true);
@@ -3299,7 +3364,7 @@
         uFocusCenter: { value: new THREE.Vector2(0.5, 0.5) },
         uWarpProgress: { value: 0.0 },
         uGrainStrength: { value: prefersReducedMotion ? 0.0 : 0.012 },
-        uVignette: { value: 0.085 },
+        uVignette: { value: 0.032 },
         uPerfScale: { value: state.perfScale }
       },
       vertexShader: `
@@ -3431,80 +3496,60 @@
     warmRimLight.position.set(-16, 26, -46);
     scene.add(warmRimLight);
 
-    /* ---- Seamless Ceramic Studio Cyclorama Dome (#F5F4EF -> #E7E5DC) + Shadow-Receiving Stage ---- */
+    /* ---- V7 Infinite White-Box Cyclorama (Zero Hard Edge / Unified #F3F4F2 Seamless Melt) ---- */
     function buildStudioCyclorama() {
-      const domeGeo = new THREE.SphereGeometry(295, 44, 32);
-      const domeMat = new THREE.ShaderMaterial({
-        side: THREE.BackSide,
-        depthWrite: false,
-        vertexShader: `
-          varying vec3 vDir;
-          void main() {
-            vDir = normalize(position);
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-          }
-        `,
-        fragmentShader: `
-          varying vec3 vDir;
-          void main() {
-            vec3 horizon = vec3(0.969, 0.961, 0.933); // #F7F5EE archival paper white
-            vec3 zenith  = vec3(0.918, 0.906, 0.863); // #EAE7DC warm linen edge
-            vec3 nadir   = vec3(0.941, 0.933, 0.902);
-            vec3 col = vDir.y >= 0.0
-              ? mix(horizon, zenith, smoothstep(0.0, 0.78, vDir.y))
-              : mix(horizon, nadir, smoothstep(0.0, 0.55, -vDir.y));
-            // Subtle warm overhead softbox glow on cyclorama curve
-            float glow = pow(max(0.0, dot(vDir, normalize(vec3(0.2, 0.65, 0.45)))), 4.0) * 0.028;
-            col += vec3(glow, glow * 0.96, glow * 0.88);
-            gl_FragColor = vec4(col, 1.0);
-          }
-        `
-      });
-      scene.add(new THREE.Mesh(domeGeo, domeMat));
-
       const floorY = -2.22;
-      // Seamless matte warm-gray PCFSoftShadowMap receiver
+
+      // Expanded shadow receiver (ShadowMaterial is 100% transparent outside shadows -> zero disc edge)
       const shadowFloor = new THREE.Mesh(
-        new THREE.CircleGeometry(145, 96),
-        new THREE.ShadowMaterial({ color: 0x2A251F, opacity: 0.24 })
+        new THREE.CircleGeometry(240, 128),
+        new THREE.ShadowMaterial({ color: 0x222927, opacity: 0.19 })
       );
       shadowFloor.rotation.x = -Math.PI / 2;
       shadowFloor.position.y = floorY;
       shadowFloor.receiveShadow = true;
       scene.add(shadowFloor);
 
-      // Architectural matte ceramic drafting stage disc with soft feather edge
-      const stageTex = (() => {
-        const c = document.createElement('canvas');
-        c.width = 512; c.height = 512;
-        const ctx = c.getContext('2d');
-        const g = ctx.createRadialGradient(256, 256, 32, 256, 256, 252);
-        g.addColorStop(0.0, 'rgba(247, 245, 238, 0.94)');
-        g.addColorStop(0.74, 'rgba(241, 238, 229, 0.78)');
-        g.addColorStop(0.92, 'rgba(234, 231, 220, 0.34)');
-        g.addColorStop(1.0, 'rgba(234, 231, 220, 0.0)');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, 512, 512);
-        const t = new THREE.CanvasTexture(c);
-        t.colorSpace = THREE.SRGBColorSpace;
-        return t;
-      })();
+      // Expanded Infinite Studio Floor with Radial Alpha Fade Shader (melts seamlessly into #F3F4F2)
+      const floorMat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        uniforms: {
+          uInnerColor: { value: new THREE.Color(0xF8F9F7) },
+          uBgColor:    { value: new THREE.Color(STUDIO_BG_HEX) },
+          uFadeStart:  { value: 26.0 },
+          uFadeEnd:    { value: 96.0 }
+        },
+        vertexShader: `
+          varying vec3 vWorldPos;
+          void main() {
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vWorldPos = wp.xyz;
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uInnerColor;
+          uniform vec3 uBgColor;
+          uniform float uFadeStart;
+          uniform float uFadeEnd;
+          varying vec3 vWorldPos;
+          void main() {
+            float r = length(vWorldPos.xz);
+            float tColor = smoothstep(0.0, 68.0, r);
+            vec3 col = mix(uInnerColor, uBgColor, tColor);
+            float alpha = (1.0 - smoothstep(uFadeStart, uFadeEnd, r)) * 0.72;
+            if (alpha < 0.002) discard;
+            gl_FragColor = vec4(col, alpha);
+          }
+        `
+      });
 
-      const stageDisc = new THREE.Mesh(
-        new THREE.CircleGeometry(62, 128),
-        new THREE.MeshStandardMaterial({
-          map: stageTex,
-          color: 0xFFFFFF,
-          roughness: 0.90,
-          metalness: 0.0,
-          transparent: true,
-          depthWrite: false
-        })
-      );
-      stageDisc.rotation.x = -Math.PI / 2;
-      stageDisc.position.y = floorY - 0.012;
-      stageDisc.receiveShadow = true;
-      scene.add(stageDisc);
+      const infiniteGround = new THREE.Mesh(new THREE.CircleGeometry(240, 128), floorMat);
+      infiniteGround.rotation.x = -Math.PI / 2;
+      infiniteGround.position.y = floorY - 0.015;
+      infiniteGround.renderOrder = -2;
+      scene.add(infiniteGround);
     }
 
     buildStudioCyclorama();
@@ -3571,44 +3616,64 @@
       { label: '270°', pos: new THREE.Vector3(-56.4, TABLE_Y, 0) }
     ];
 
+    function makeRadialFadeLineMat(hexColor, baseOpacity, fadeStart = 38.0, fadeEnd = 82.0) {
+      return new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        uniforms: {
+          uColor:     { value: new THREE.Color(hexColor) },
+          uOpacity:   { value: baseOpacity },
+          uFadeStart: { value: fadeStart },
+          uFadeEnd:   { value: fadeEnd }
+        },
+        vertexShader: `
+          varying vec3 vWorldPos;
+          void main() {
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vWorldPos = wp.xyz;
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uColor;
+          uniform float uOpacity;
+          uniform float uFadeStart;
+          uniform float uFadeEnd;
+          varying vec3 vWorldPos;
+          void main() {
+            float r = length(vWorldPos.xz);
+            float alpha = uOpacity * (1.0 - smoothstep(uFadeStart, uFadeEnd, r));
+            if (alpha < 0.002) discard;
+            gl_FragColor = vec4(uColor, alpha);
+          }
+        `
+      });
+    }
+
     function buildPolarAzimuthDial() {
       const dialGroup = new THREE.Group();
       const minorVerts = [];
       const majorVerts = [];
       const brassVerts = [];
 
-      // Precision radial drafting lines every 15 degrees
+      // Precision radial drafting lines every 15 degrees, extending far and fading smoothly to alpha=0
       for (let deg = 0; deg < 360; deg += 15) {
         const rad = THREE.MathUtils.degToRad(deg);
         const isCardinal = deg % 90 === 0;
         const innerR = isCardinal ? 5.6 : 9.4;
-        const outerR = 54.0;
+        const outerR = 88.0;
         const target = isCardinal ? majorVerts : minorVerts;
         target.push(
           Math.sin(rad) * innerR, TABLE_Y, -Math.cos(rad) * innerR,
           Math.sin(rad) * outerR, TABLE_Y, -Math.cos(rad) * outerR
         );
         if (isCardinal) {
-          // Antique brass laser datum notch at outer rim
+          // Subtle antique brass datum tick along cardinal axes
           brassVerts.push(
-            Math.sin(rad) * 51.8, TABLE_Y + 0.005, -Math.cos(rad) * 51.8,
-            Math.sin(rad) * 55.1, TABLE_Y + 0.005, -Math.cos(rad) * 55.1
+            Math.sin(rad) * 44.0, TABLE_Y + 0.005, -Math.cos(rad) * 44.0,
+            Math.sin(rad) * 48.5, TABLE_Y + 0.005, -Math.cos(rad) * 48.5
           );
         }
-      }
-
-      // Outer laser vernier degree ticks every 2.5°, 5°, and 15°
-      for (let deg = 0; deg < 360; deg += 2.5) {
-        const rad = THREE.MathUtils.degToRad(deg);
-        const isMajor = deg % 15 === 0;
-        const isMid = deg % 5 === 0;
-        const r1 = isMajor ? 51.8 : (isMid ? 52.85 : 53.5);
-        const r2 = 54.25;
-        const target = isMajor ? majorVerts : minorVerts;
-        target.push(
-          Math.sin(rad) * r1, TABLE_Y, -Math.cos(rad) * r1,
-          Math.sin(rad) * r2, TABLE_Y, -Math.cos(rad) * r2
-        );
       }
 
       // Precision '+' calibration crosshairs on the 3D drafting stage
@@ -3624,30 +3689,19 @@
 
       const minorGeo = new THREE.BufferGeometry();
       minorGeo.setAttribute('position', new THREE.Float32BufferAttribute(minorVerts, 3));
-      dialGroup.add(new THREE.LineSegments(minorGeo, new THREE.LineBasicMaterial({
-        color: GRAPHITE_DARK,
-        transparent: true,
-        opacity: 0.16
-      })));
+      dialGroup.add(new THREE.LineSegments(minorGeo, makeRadialFadeLineMat(GRAPHITE_DARK, 0.14, 34.0, 78.0)));
 
       const majorGeo = new THREE.BufferGeometry();
       majorGeo.setAttribute('position', new THREE.Float32BufferAttribute(majorVerts, 3));
-      dialGroup.add(new THREE.LineSegments(majorGeo, new THREE.LineBasicMaterial({
-        color: GRAPHITE_DARK,
-        transparent: true,
-        opacity: 0.34
-      })));
+      dialGroup.add(new THREE.LineSegments(majorGeo, makeRadialFadeLineMat(GRAPHITE_DARK, 0.26, 36.0, 82.0)));
 
       const brassGeo = new THREE.BufferGeometry();
       brassGeo.setAttribute('position', new THREE.Float32BufferAttribute(brassVerts, 3));
-      dialGroup.add(new THREE.LineSegments(brassGeo, new THREE.LineBasicMaterial({
-        color: BRASS_GOLD,
-        transparent: true,
-        opacity: 0.88
-      })));
+      dialGroup.add(new THREE.LineSegments(brassGeo, makeRadialFadeLineMat(BRASS_GOLD, 0.72, 42.0, 72.0)));
 
-      // Concentric technical drafting arcs
-      [6.4, 9.6, 16.5, 24.6, 32.5, 43.2, 54.25].forEach((r, idx) => {
+      // Concentric technical drafting circles with smooth radial alpha fade (no hard outer boundary)
+      const ringMat = makeRadialFadeLineMat(GRAPHITE_DARK, 0.15, 36.0, 76.0);
+      [6.4, 9.6, 16.5, 24.6, 32.5, 43.2, 54.0, 66.0].forEach((r) => {
         const pts = [];
         const segs = 180;
         for (let i = 0; i <= segs; i++) {
@@ -3655,12 +3709,7 @@
           pts.push(new THREE.Vector3(Math.cos(a) * r, TABLE_Y, Math.sin(a) * r));
         }
         const geo = new THREE.BufferGeometry().setFromPoints(pts);
-        const isOuter = idx === 6;
-        dialGroup.add(new THREE.Line(geo, new THREE.LineBasicMaterial({
-          color: GRAPHITE_DARK,
-          transparent: true,
-          opacity: isOuter ? 0.38 : 0.17
-        })));
+        dialGroup.add(new THREE.Line(geo, ringMat));
       });
 
       scene.add(dialGroup);
@@ -3905,59 +3954,398 @@
     function enableShadows(group) {
       group.traverse(obj => {
         if (obj.isMesh) {
-          obj.castShadow = true;
-          obj.receiveShadow = true;
+          if (obj.userData && obj.userData.noShadow) {
+            obj.castShadow = false;
+            obj.receiveShadow = false;
+          } else if (obj.material && obj.material.transparent) {
+            obj.castShadow = false;
+            obj.receiveShadow = Boolean(obj.userData && obj.userData.receiveShadow);
+          } else {
+            obj.castShadow = true;
+            obj.receiveShadow = true;
+          }
         }
       });
     }
 
-    /* ---- Shared Procedural High-Resolution PBR CanvasTextures ---- */
-    function createMachinedPlinth(radius = 2.05, accentHex = BRASS_GOLD, isBlueprint = false) {
-      const plinth = new THREE.Group();
-      const baseH = 0.22;
-      const baseMat = isBlueprint
-        ? new THREE.MeshPhysicalMaterial({ color: 0xE5E3DC, roughness: 0.45, metalness: 0.12 })
-        : gunmetalMat;
-      const topMat = isBlueprint
-        ? new THREE.MeshPhysicalMaterial({ color: 0xF7F6F1, roughness: 0.32, metalness: 0.04 })
-        : ceramicCoreMat;
-
-      // Chamfered anodized gunmetal lower tier
-      const lower = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.96, radius * 1.04, baseH, 56), baseMat);
-      lower.position.y = -baseH * 0.5;
-      plinth.add(lower);
-
-      // Recessed ceramic deck
-      const deck = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.89, radius * 0.92, 0.07, 56), topMat);
-      deck.position.y = 0.035;
-      plinth.add(deck);
-
-      // Micro-etched antique brass vernier inlay ring (ultra-fine)
-      const trimRing = new THREE.Mesh(
-        new THREE.TorusGeometry(radius * 0.93, 0.009, 10, 64),
-        isBlueprint
-          ? new THREE.MeshBasicMaterial({ color: GRAPHITE_MID, transparent: true, opacity: 0.55 })
-          : new THREE.MeshPhysicalMaterial({ color: accentHex, metalness: 0.25, roughness: 0.25, clearcoat: 0.5 })
-      );
-      trimRing.rotation.x = Math.PI / 2;
-      trimRing.position.y = 0.068;
-      plinth.add(trimRing);
-
-      // 36 micro-etched vernier ticks around the plinth bezel
-      const tVerts = [];
-      for (let i = 0; i < 36; i++) {
-        const a = (i / 36) * Math.PI * 2;
-        const r1 = radius * (i % 3 === 0 ? 0.80 : 0.84);
-        const r2 = radius * 0.885;
-        tVerts.push(Math.cos(a) * r1, 0.072, Math.sin(a) * r1, Math.cos(a) * r2, 0.072, Math.sin(a) * r2);
+    /* ---- V7 Plinth B · Architectural Stone & Recessed Light Plinth Shared Textures & Factory ---- */
+    const PLINTH_B_TEX = (() => {
+      // Deterministic PRNG for clean, repeatable gallery stone & jade textures
+      function makeRng(seed) {
+        let s = seed >>> 0;
+        return () => {
+          s = (s * 1664525 + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
       }
-      const tGeo = new THREE.BufferGeometry();
-      tGeo.setAttribute('position', new THREE.Float32BufferAttribute(tVerts, 3));
-      plinth.add(new THREE.LineSegments(tGeo, new THREE.LineBasicMaterial({
-        color: GRAPHITE_DARK,
+
+      // 1. High-res 1024x1024 Matte Architectural Stone / Travertine & Fair-Faced Concrete Texture + Bump
+      function makeStoneTextures(baseHex, isBlueprint) {
+        const S = 1024;
+        const cA = document.createElement('canvas');
+        cA.width = S; cA.height = S;
+        const ctxA = cA.getContext('2d');
+
+        const cB = document.createElement('canvas');
+        cB.width = S; cB.height = S;
+        const ctxB = cB.getContext('2d');
+
+        ctxA.fillStyle = baseHex; // #D6D8D5 (main) / #DCDEEB-warm #DCdedb (blueprint)
+        ctxA.fillRect(0, 0, S, S);
+
+        ctxB.fillStyle = '#808080';
+        ctxB.fillRect(0, 0, S, S);
+
+        const rng = makeRng(isBlueprint ? 70419 : 40149);
+
+        // Soft low-contrast architectural concrete/travertine clouding
+        for (let i = 0; i < 160; i++) {
+          const x = rng() * S;
+          const y = rng() * S;
+          const rad = 45 + rng() * 140;
+          const light = rng() > 0.48;
+          const alpha = (isBlueprint ? 0.024 : 0.038) + rng() * 0.028;
+          const g = ctxA.createRadialGradient(x, y, 0, x, y, rad);
+          g.addColorStop(0, light ? `rgba(248, 249, 246, ${alpha.toFixed(3)})` : `rgba(148, 152, 146, ${alpha.toFixed(3)})`);
+          g.addColorStop(1, 'rgba(214, 216, 213, 0)');
+          ctxA.fillStyle = g;
+          ctxA.beginPath();
+          ctxA.arc(x, y, rad, 0, Math.PI * 2);
+          ctxA.fill();
+
+          const gb = ctxB.createRadialGradient(x, y, 0, x, y, rad * 0.8);
+          gb.addColorStop(0, light ? 'rgba(155, 155, 155, 0.06)' : 'rgba(105, 105, 105, 0.06)');
+          gb.addColorStop(1, 'rgba(128, 128, 128, 0)');
+          ctxB.fillStyle = gb;
+          ctxB.beginPath();
+          ctxB.arc(x, y, rad * 0.8, 0, Math.PI * 2);
+          ctxB.fill();
+        }
+
+        // Delicate horizontal travertine sedimentary micro-striations
+        for (let i = 0; i < 85; i++) {
+          const y = rng() * S;
+          const h = 1.2 + rng() * 3.8;
+          const x0 = rng() * S;
+          const w = 120 + rng() * 340;
+          const isDark = rng() > 0.42;
+          ctxA.fillStyle = isDark ? 'rgba(116, 120, 114, 0.068)' : 'rgba(246, 247, 244, 0.055)';
+          ctxA.fillRect(x0, y, w, h);
+          if (x0 + w > S) ctxA.fillRect(0, y, x0 + w - S, h);
+
+          ctxB.fillStyle = isDark ? 'rgba(96, 96, 96, 0.14)' : 'rgba(156, 156, 156, 0.10)';
+          ctxB.fillRect(x0, y, w, h * 0.8);
+        }
+
+        // Fine natural mineral speckles & subtle travertine micro-pores
+        const speckCount = isBlueprint ? 4200 : 6200;
+        for (let i = 0; i < speckCount; i++) {
+          const x = rng() * S;
+          const y = rng() * S;
+          const r = 0.6 + rng() * 1.45;
+          const dark = rng() > 0.45;
+          ctxA.fillStyle = dark ? 'rgba(104, 108, 103, 0.11)' : 'rgba(250, 250, 247, 0.095)';
+          ctxA.fillRect(x, y, r, r);
+
+          if (i % 3 === 0) {
+            ctxB.fillStyle = dark ? 'rgba(92, 92, 92, 0.18)' : 'rgba(164, 164, 164, 0.14)';
+            ctxB.fillRect(x, y, r, r);
+          }
+        }
+
+        const map = new THREE.CanvasTexture(cA);
+        map.colorSpace = THREE.SRGBColorSpace;
+        map.wrapS = map.wrapT = THREE.RepeatWrapping;
+        map.repeat.set(2, 1);
+        map.anisotropy = 8;
+
+        const bump = new THREE.CanvasTexture(cB);
+        bump.wrapS = bump.wrapT = THREE.RepeatWrapping;
+        bump.repeat.set(2, 1);
+        bump.anisotropy = 4;
+
+        return { map, bump };
+      }
+
+      // 2. High-res 1024x1024 Pure Matte Honed White Jade / Ceramic Top Tray Texture (#F6F6F3 + ultra-subtle marble clouding)
+      function makeWhiteJadeTextures() {
+        const S = 1024;
+        const cA = document.createElement('canvas');
+        cA.width = S; cA.height = S;
+        const ctxA = cA.getContext('2d');
+
+        const cB = document.createElement('canvas');
+        cB.width = S; cB.height = S;
+        const ctxB = cB.getContext('2d');
+
+        ctxA.fillStyle = '#F6F6F3';
+        ctxA.fillRect(0, 0, S, S);
+
+        ctxB.fillStyle = '#808080';
+        ctxB.fillRect(0, 0, S, S);
+
+        const rng = makeRng(202612);
+
+        // Extremely delicate, low-contrast warm-white marble cloud wisps (zero lines/reticles)
+        for (let i = 0; i < 110; i++) {
+          const x = rng() * S;
+          const y = rng() * S;
+          const rad = 60 + rng() * 190;
+          const warm = rng() > 0.5;
+          const alpha = 0.014 + rng() * 0.018;
+          const g = ctxA.createRadialGradient(x, y, 0, x, y, rad);
+          g.addColorStop(0, warm ? `rgba(222, 221, 214, ${alpha.toFixed(3)})` : `rgba(255, 255, 253, ${(alpha * 1.15).toFixed(3)})`);
+          g.addColorStop(1, 'rgba(246, 246, 243, 0)');
+          ctxA.fillStyle = g;
+          ctxA.beginPath();
+          ctxA.arc(x, y, rad, 0, Math.PI * 2);
+          ctxA.fill();
+        }
+
+        // Ultra-faint organic mineral veil (barely perceptible gallery stone refinement)
+        for (let i = 0; i < 12; i++) {
+          ctxA.save();
+          ctxA.strokeStyle = 'rgba(206, 207, 201, 0.065)';
+          ctxA.lineWidth = 4 + rng() * 10;
+          ctxA.lineCap = 'round';
+          ctxA.beginPath();
+          let x = rng() * S;
+          let y = rng() * S;
+          ctxA.moveTo(x, y);
+          for (let k = 0; k < 5; k++) {
+            x += (rng() - 0.35) * 220;
+            y += (rng() - 0.5) * 140;
+            ctxA.quadraticCurveTo(x + (rng() - 0.5) * 80, y + (rng() - 0.5) * 80, x, y);
+          }
+          ctxA.stroke();
+          ctxA.restore();
+        }
+
+        // Subtle satin micro-grain
+        for (let i = 0; i < 2400; i++) {
+          const x = rng() * S;
+          const y = rng() * S;
+          ctxA.fillStyle = i % 2 === 0 ? 'rgba(210, 211, 206, 0.035)' : 'rgba(255, 255, 255, 0.045)';
+          ctxA.fillRect(x, y, 1.1, 1.1);
+          if (i % 4 === 0) {
+            ctxB.fillStyle = i % 2 === 0 ? 'rgba(116, 116, 116, 0.08)' : 'rgba(140, 140, 140, 0.08)';
+            ctxB.fillRect(x, y, 1.2, 1.2);
+          }
+        }
+
+        const map = new THREE.CanvasTexture(cA);
+        map.colorSpace = THREE.SRGBColorSpace;
+        map.anisotropy = 8;
+
+        const bump = new THREE.CanvasTexture(cB);
+        bump.anisotropy = 4;
+
+        return { map, bump };
+      }
+
+      // 3. Soft natural radial contact shadow for bottom of stone plinth
+      const plinthShadowTex = createSoftRadialTex(
+        'rgba(24, 30, 28, 0.42)',
+        'rgba(28, 34, 32, 0.16)',
+        'rgba(28, 34, 32, 0.0)',
+        0.58
+      );
+
+      return {
+        stoneMain: makeStoneTextures('#C3C7C3', false),
+        stoneBlueprint: makeStoneTextures('#CFD2CE', true),
+        whiteJade: makeWhiteJadeTextures(),
+        plinthShadowTex
+      };
+    })();
+
+    /* ---- Direction B · Architectural Stone & Recessed Light Plinth (3-Tier Minimalist Museum Base, y=0 Top) ---- */
+    function createMachinedPlinth(radius = 2.25, accentHex = BRASS_GOLD, isBlueprint = false) {
+      const plinth = new THREE.Group();
+      plinth.userData.isPlinthB = true;
+
+      // Vertical dimensions: Main exhibits (y = 0 to -0.42); Blueprint exhibits slimmer & lighter (y = 0 to -0.30)
+      const topH = isBlueprint ? 0.042 : 0.055;           // Top white jade tray: y = 0 to -0.055 (main) / -0.042 (bp)
+      const grooveH = isBlueprint ? 0.053 : 0.075;        // Middle recessed shadow gap: y = -0.055 to -0.130 (main) / -0.042 to -0.095 (bp)
+      const stoneBodyH = isBlueprint ? 0.185 : 0.265;     // Bottom stone cylinder body
+      const stoneBevelH = isBlueprint ? 0.020 : 0.025;    // Bottom subtle chamfer bevel -> total bottom y = -0.420 (main) / -0.300 (bp)
+
+      const yGrooveTop = -topH;
+      const yGrooveBot = -(topH + grooveH);
+      const yStoneBevelTop = yGrooveBot - stoneBodyH;
+      const yBottom = yStoneBevelTop - stoneBevelH;
+
+      const rTop = radius + (isBlueprint ? 0.015 : 0.020);
+      const rGroove = radius - (isBlueprint ? 0.095 : 0.110);
+      const rStone = radius;
+
+      // =========================================================================
+      // LAYER 3 (TOP): Matte Honed White Jade Tray + Ultra-Fine Brushed Brass Rim
+      // =========================================================================
+      const jadeMat = new THREE.MeshPhysicalMaterial({
+        map: PLINTH_B_TEX.whiteJade.map,
+        bumpMap: PLINTH_B_TEX.whiteJade.bump,
+        bumpScale: 0.0025,
+        color: isBlueprint ? 0xF3F4F1 : 0xFFFFFF,
+        roughness: isBlueprint ? 0.48 : 0.42,
+        metalness: 0.02,
+        clearcoat: 0.06,
+        clearcoatRoughness: 0.48
+      });
+      const topTray = new THREE.Mesh(
+        new THREE.CylinderGeometry(rTop, rTop - 0.005, topH, 84),
+        jadeMat
+      );
+      topTray.position.y = -topH * 0.5;
+      plinth.add(topTray);
+
+      // Ultra-fine brushed vintage brass (#B48332) chamfered rim wrapping top tray edge
+      const brassRimMat = new THREE.MeshPhysicalMaterial({
+        color: 0xB48332,
+        metalness: isBlueprint ? 0.72 : 0.84,
+        roughness: isBlueprint ? 0.34 : 0.27,
+        clearcoat: 0.22,
+        clearcoatRoughness: 0.32
+      });
+      const brassBand = new THREE.Mesh(
+        new THREE.CylinderGeometry(rTop + 0.005, rTop + 0.001, topH + 0.001, 84, 1, true),
+        brassRimMat
+      );
+      brassBand.position.y = -topH * 0.5;
+      plinth.add(brassBand);
+
+      const brassUpperChamfer = new THREE.Mesh(
+        new THREE.TorusGeometry(rTop + 0.001, isBlueprint ? 0.0055 : 0.0085, 14, 84),
+        brassRimMat
+      );
+      brassUpperChamfer.rotation.x = Math.PI / 2;
+      brassUpperChamfer.position.y = -0.0025;
+      plinth.add(brassUpperChamfer);
+
+      const brassLowerChamfer = new THREE.Mesh(
+        new THREE.TorusGeometry(rTop - 0.002, isBlueprint ? 0.0045 : 0.0065, 12, 84),
+        brassRimMat
+      );
+      brassLowerChamfer.rotation.x = Math.PI / 2;
+      brassLowerChamfer.position.y = yGrooveTop + 0.002;
+      plinth.add(brassLowerChamfer);
+
+      // =========================================================================
+      // LAYER 2 (MIDDLE): Recessed Shadow-Gap Groove with Subtle Turquoise Indirect Light
+      // =========================================================================
+      // Deep pine-teal dark architectural core (#0F5C4D) recessed at R - 0.11
+      const grooveCoreMat = new THREE.MeshStandardMaterial({
+        color: 0x0F5C4D,
+        emissive: 0x2B7A6B,
+        emissiveIntensity: isBlueprint ? 0.16 : 0.28,
+        roughness: 0.68,
+        metalness: 0.08
+      });
+      const grooveCore = new THREE.Mesh(
+        new THREE.CylinderGeometry(rGroove, rGroove, grooveH + 0.004, 72),
+        grooveCoreMat
+      );
+      grooveCore.position.y = yGrooveTop - grooveH * 0.5;
+      plinth.add(grooveCore);
+
+      // Restrained soft pale-teal (#9DE0D0) indirect diffuse light band nestled deep in the shadow gap
+      const baseGrooveEmissive = isBlueprint ? 0.28 : 0.52;
+      const grooveLightMat = new THREE.MeshStandardMaterial({
+        color: 0x9DE0D0,
+        emissive: 0x9DE0D0,
+        emissiveIntensity: baseGrooveEmissive,
+        roughness: 0.38,
+        metalness: 0.0,
+        side: THREE.DoubleSide
+      });
+      const grooveLightBand = new THREE.Mesh(
+        new THREE.CylinderGeometry(rGroove + 0.007, rGroove + 0.007, grooveH * 0.46, 72, 1, true),
+        grooveLightMat
+      );
+      grooveLightBand.position.y = yGrooveTop - grooveH * 0.5;
+      grooveLightBand.userData.noShadow = true;
+      plinth.add(grooveLightBand);
+
+      // Subtle architectural indirect light bounce on upper overhang underside & lower stone reveal ledge
+      const baseBounceOpacity = isBlueprint ? 0.11 : 0.20;
+      const grooveBounceMat = new THREE.MeshBasicMaterial({
+        color: 0x9DE0D0,
         transparent: true,
-        opacity: 0.42
-      })));
+        opacity: baseBounceOpacity,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      const upperBounceRing = new THREE.Mesh(
+        new THREE.RingGeometry(rGroove + 0.004, rTop - 0.012, 72),
+        grooveBounceMat
+      );
+      upperBounceRing.rotation.x = Math.PI / 2;
+      upperBounceRing.position.y = yGrooveTop - 0.002;
+      upperBounceRing.userData.noShadow = true;
+      plinth.add(upperBounceRing);
+
+      const lowerBounceRing = new THREE.Mesh(
+        new THREE.RingGeometry(rGroove + 0.004, rStone - 0.010, 72),
+        grooveBounceMat
+      );
+      lowerBounceRing.rotation.x = -Math.PI / 2;
+      lowerBounceRing.position.y = yGrooveBot + 0.002;
+      lowerBounceRing.userData.noShadow = true;
+      plinth.add(lowerBounceRing);
+
+      // =========================================================================
+      // LAYER 1 (BOTTOM): Matte Architectural Stone Circular Plinth + Subtle Bottom Bevel
+      // =========================================================================
+      const stonePack = isBlueprint ? PLINTH_B_TEX.stoneBlueprint : PLINTH_B_TEX.stoneMain;
+      const stoneMat = new THREE.MeshStandardMaterial({
+        map: stonePack.map,
+        bumpMap: stonePack.bump,
+        bumpScale: isBlueprint ? 0.008 : 0.012,
+        color: 0xFFFFFF,
+        roughness: isBlueprint ? 0.90 : 0.88,
+        metalness: 0.03
+      });
+
+      const stoneBody = new THREE.Mesh(
+        new THREE.CylinderGeometry(rStone, rStone, stoneBodyH, 84),
+        stoneMat
+      );
+      stoneBody.position.y = yGrooveBot - stoneBodyH * 0.5;
+      plinth.add(stoneBody);
+
+      // Subtle bottom chamfer bevel for refined architectural grounding
+      const stoneBevel = new THREE.Mesh(
+        new THREE.CylinderGeometry(rStone, rStone - (isBlueprint ? 0.024 : 0.034), stoneBevelH, 84),
+        stoneMat
+      );
+      stoneBevel.position.y = yStoneBevelTop - stoneBevelH * 0.5;
+      plinth.add(stoneBevel);
+
+      // Soft radial AO contact shadow directly beneath the stone plinth bottom (depthWrite: false)
+      const baseShadowPlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(rStone * 2.48, rStone * 2.48),
+        new THREE.MeshBasicMaterial({
+          map: PLINTH_B_TEX.plinthShadowTex,
+          transparent: true,
+          opacity: isBlueprint ? 0.28 : 0.44,
+          depthWrite: false
+        })
+      );
+      baseShadowPlane.rotation.x = -Math.PI / 2;
+      baseShadowPlane.position.y = yBottom - 0.004;
+      baseShadowPlane.renderOrder = 2;
+      baseShadowPlane.userData.noShadow = true;
+      plinth.add(baseShadowPlane);
+
+      plinth.userData.plinthBAnim = {
+        isBlueprint,
+        grooveCoreMat,
+        grooveLightMat,
+        grooveBounceMat,
+        baseCoreEmissive: isBlueprint ? 0.16 : 0.28,
+        baseGrooveEmissive,
+        baseBounceOpacity
+      };
 
       return plinth;
     }
@@ -4264,10 +4652,19 @@
       const root = new THREE.Group();
       root.scale.setScalar(1.22);
 
-      // Custom museum plinth + curved precision bronze/steel display rail bed
-      const plinth = createMachinedPlinth(2.55, 0xC89B54, false);
-      plinth.position.y = -0.10;
+      // V7 Plinth B Architectural Stone & Recessed Light Plinth (R=2.75 ensures full 4.45x0.92 rail bed sits strictly inside brass rim)
+      const plinth = createMachinedPlinth(2.75, 0xB48332, false);
+      plinth.position.y = 0.0;
       root.add(plinth);
+      root.userData.s2Plinth = plinth;
+
+      // Slim dark isolation bedplate connecting ballast (y=0.08) flush onto white-jade stone top (y=0.00)
+      const railBedPlate = new THREE.Mesh(
+        new THREE.BoxGeometry(4.52, 0.08, 0.98),
+        gunmetalMat
+      );
+      railBedPlate.position.y = 0.04;
+      root.add(railBedPlate);
 
       const ironMat = new THREE.MeshPhysicalMaterial({
         map: BIGBOY_TEX.boilerMap,
@@ -4712,16 +5109,22 @@
       const root = new THREE.Group();
       root.scale.setScalar(1.22);
 
-      // Machined Launch Pad Plinth + Fine Viridian Precision Ring + Articulated Umbilical Tower
-      const plinth = createMachinedPlinth(2.05, BRASS_GOLD, false);
-      plinth.position.y = -0.10;
+      // V7 Plinth B Architectural Stone & Recessed Light Plinth (R=2.25 encloses LUT mast & rocket cleanly inside brass rim)
+      const plinth = createMachinedPlinth(2.25, BRASS_GOLD, false);
+      plinth.position.y = 0.0;
       root.add(plinth);
+      root.userData.s2Plinth = plinth;
 
       const padRingMat = new THREE.MeshBasicMaterial({ color: VIRIDIAN_PRIMARY, transparent: true, opacity: 0.82 });
       const padRing = new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.010, 10, 64), padRingMat);
       padRing.rotation.x = Math.PI / 2;
-      padRing.position.y = 0.08;
+      padRing.position.y = 0.028;
       root.add(padRing);
+
+      // Precision dark launch pad base flange under LUT mast (y=0.00 to +0.08, flush on white-jade plinth)
+      const lutFootPad = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.08, 0.28), gunmetalMat);
+      lutFootPad.position.set(-1.12, 0.04, -1.05);
+      root.add(lutFootPad);
 
       // Miniature red-orange Launch Umbilical Tower (LUT) mast + breathing swing-arm
       const lutMat = new THREE.MeshPhysicalMaterial({ color: 0xD94518, metalness: 0.42, roughness: 0.38 });
@@ -4986,25 +5389,26 @@
       const root = new THREE.Group();
       root.scale.setScalar(1.22);
 
-      // Machined Orbital Catch Plinth + Miniature Mechazilla Chopsticks
-      const plinth = createMachinedPlinth(2.05, BRASS_GOLD, false);
-      plinth.position.y = -0.10;
+      // V7 Plinth B Architectural Stone & Recessed Light Plinth (R=2.25 encloses Stage 0 tower & OLM strictly inside brass rim)
+      const plinth = createMachinedPlinth(2.25, BRASS_GOLD, false);
+      plinth.position.y = 0.0;
       root.add(plinth);
+      root.userData.s2Plinth = plinth;
 
       // Orbital Launch Mount (OLM) ring + miniature Mechazilla tower mast & chopsticks
       const olmRing = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.08, 14, 40), gunmetalMat);
       olmRing.rotation.x = Math.PI / 2;
-      olmRing.position.y = 0.22;
+      olmRing.position.y = 0.24;
       root.add(olmRing);
       for (let i = 0; i < 6; i++) {
         const a = (i / 6) * Math.PI * 2;
-        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 0.26, 10), gunmetalMat);
-        leg.position.set(Math.cos(a) * 0.70, 0.11, Math.sin(a) * 0.70);
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 0.22, 10), gunmetalMat);
+        leg.position.set(Math.cos(a) * 0.70, 0.13, Math.sin(a) * 0.70);
         root.add(leg);
       }
-      // Stage 0 Mechazilla Launch & Catch Tower (Fully Connected Truss Mast + Guide Rails + Catch Carriage + Bolted Chopsticks)
+      // Stage 0 Mechazilla Launch & Catch Tower (Seated flush at y=0.00 on white-jade stone plinth)
       const stage0Tower = new THREE.Group();
-      stage0Tower.position.set(-1.12, 0.06, -0.96);
+      stage0Tower.position.set(-1.12, 0.0, -0.96);
       stage0Tower.rotation.y = -Math.atan2(0.96, 1.12); // local +X points dead-center at rocket (0, y, 0)
       root.add(stage0Tower);
 
@@ -5406,9 +5810,13 @@
     function buildConcordeSculpture() {
       const root = new THREE.Group();
       root.scale.setScalar(1.16);
-      const plinth = createMachinedPlinth(1.85, BLUEPRINT_EDGE_COLOR, true);
-      plinth.position.y = -0.10;
+      const plinth = createMachinedPlinth(1.95, BLUEPRINT_EDGE_COLOR, true);
+      plinth.position.y = 0.0;
       root.add(plinth);
+      root.userData.s2Plinth = plinth;
+      const concFlange = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.05, 24), titaniumMat);
+      concFlange.position.y = 0.025;
+      root.add(concFlange);
 
       const bpMat = buildBlueprintMat();
       const bodyGrp = new THREE.Group();
@@ -5492,8 +5900,8 @@
       addBrassAnchorPin(bodyGrp, -1.24, 0.03, -1.24, 0.024);
 
       // Architectural display pylon
-      const pylon = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.042, 0.87, 12), titaniumMat);
-      pylon.position.y = 0.43;
+      const pylon = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.042, 0.84, 12), titaniumMat);
+      pylon.position.y = 0.44;
       root.add(pylon);
 
       enableShadows(root);
@@ -5503,9 +5911,13 @@
     function buildISSSculpture() {
       const root = new THREE.Group();
       root.scale.setScalar(1.16);
-      const plinth = createMachinedPlinth(1.85, BLUEPRINT_EDGE_COLOR, true);
-      plinth.position.y = -0.10;
+      const plinth = createMachinedPlinth(1.95, BLUEPRINT_EDGE_COLOR, true);
+      plinth.position.y = 0.0;
       root.add(plinth);
+      root.userData.s2Plinth = plinth;
+      const issFlange = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.05, 24), titaniumMat);
+      issFlange.position.y = 0.025;
+      root.add(issFlange);
 
       const bpMat = buildBlueprintMat();
       const station = new THREE.Group();
@@ -5570,8 +5982,8 @@
       addBrassAnchorPin(station, 0, 0.15, 0, 0.032);
       addBrassAnchorPin(station, 0, 0, 0.78, 0.026);
 
-      const pylon = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.040, 1.05, 12), titaniumMat);
-      pylon.position.y = 0.52;
+      const pylon = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.040, 1.02, 12), titaniumMat);
+      pylon.position.y = 0.53;
       root.add(pylon);
 
       enableShadows(root);
@@ -5581,9 +5993,15 @@
     function buildCarrierSculpture() {
       const root = new THREE.Group();
       root.scale.setScalar(1.18);
-      const plinth = createMachinedPlinth(2.0, BLUEPRINT_EDGE_COLOR, true);
-      plinth.position.y = -0.10;
+      const plinth = createMachinedPlinth(2.12, BLUEPRINT_EDGE_COLOR, true);
+      plinth.position.y = 0.0;
       root.add(plinth);
+      root.userData.s2Plinth = plinth;
+      [-0.75, 0.75].forEach(kx => {
+        const cradlePost = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.24, 0.26), titaniumMat);
+        cradlePost.position.set(kx, 0.12, 0);
+        root.add(cradlePost);
+      });
 
       const bpMat = buildBlueprintMat();
       const ship = new THREE.Group();
@@ -5908,60 +6326,34 @@
         });
         const cradle = new THREE.Mesh(new THREE.TorusGeometry(1.56, 0.007, 8, 64), cradleMat);
         cradle.rotation.x = Math.PI / 2;
+        cradle.visible = false; // Replaced by V7 Plinth B Architectural Stone & Recessed Light Plinth
         anchorGroup.add(cradle);
 
-        // Hover mechanical ripple ring (Deep Viridian, ultra-fine)
+        // Hover mechanical ripple ring (Deep Viridian, expands outward from outside S2 pedestal)
         const rippleMat = new THREE.MeshBasicMaterial({
           color: VIRIDIAN_PRIMARY,
           transparent: true,
           opacity: 0.0,
           depthWrite: false
         });
-        const rippleRing = new THREE.Mesh(new THREE.TorusGeometry(1.56, 0.0085, 8, 64), rippleMat);
+        const rippleRing = new THREE.Mesh(new THREE.TorusGeometry(2.65, 0.010, 8, 64), rippleMat);
         rippleRing.rotation.x = Math.PI / 2;
+        rippleRing.position.y = -0.02;
         anchorGroup.add(rippleRing);
 
-        // Crisp vertical plumb projection line down to studio drafting table
+        // Direction B: No thin plumb stick — soft, natural radial studio floor contact shadow only
         const dropDepth = Math.abs(TABLE_Y);
-        const dropLineGeo = new THREE.BufferGeometry().setFromPoints([
-          new THREE.Vector3(0, -0.05, 0),
-          new THREE.Vector3(0, -dropDepth, 0)
-        ]);
-        const dropLineMat = new THREE.LineBasicMaterial({
-          color: isBlueprint ? GRAPHITE_MID : GRAPHITE_DARK,
-          transparent: true,
-          opacity: isBlueprint ? 0.32 : 0.28
-        });
-        const dropLine = new THREE.Line(dropLineGeo, dropLineMat);
-        anchorGroup.add(dropLine);
+        const dropLineMat = null;
+        const gridFootMat = null;
 
-        // Ground Concentric Target Ring on Drafting Table
-        const gridFootMat = new THREE.MeshBasicMaterial({
-          color: isBlueprint ? GRAPHITE_MID : GRAPHITE_DARK,
-          transparent: true,
-          opacity: isBlueprint ? 0.32 : 0.38
-        });
-        const gridFootRing = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.0075, 8, 48), gridFootMat);
-        gridFootRing.rotation.x = Math.PI / 2;
-        gridFootRing.position.y = -dropDepth + 0.01;
-        anchorGroup.add(gridFootRing);
-
-        const gridInnerRing = new THREE.Mesh(
-          new THREE.TorusGeometry(0.42, 0.0055, 8, 36),
-          new THREE.MeshBasicMaterial({ color: BRASS_GOLD, transparent: true, opacity: isBlueprint ? 0.28 : 0.72 })
-        );
-        gridInnerRing.rotation.x = Math.PI / 2;
-        gridInnerRing.position.y = -dropDepth + 0.012;
-        anchorGroup.add(gridInnerRing);
-
-        // Soft warm-gray studio contact shadow directly on the drafting table
+        const shadowSize = isBlueprint ? 6.0 : (exhibit.id === 'big-boy-4014' ? 8.8 : 7.4);
         const contactDisc = new THREE.Mesh(
-          new THREE.PlaneGeometry(5.6, 5.6),
+          new THREE.PlaneGeometry(shadowSize, shadowSize),
           new THREE.MeshBasicMaterial({
             map: contactShadowTex,
             transparent: true,
             depthWrite: false,
-            opacity: isBlueprint ? 0.36 : 0.68
+            opacity: isBlueprint ? 0.26 : 0.46
           })
         );
         contactDisc.rotation.x = -Math.PI / 2;
@@ -6144,7 +6536,7 @@
       const camPos = worldPos.clone()
         .addScaledVector(dir, dist * 0.84)
         .addScaledVector(tangent, dist * 0.46);
-      camPos.y = isTall ? 5.0 : 3.8;
+      camPos.y = isTall ? 4.2 : 2.9;
       return camPos;
     }
 
@@ -7317,6 +7709,19 @@
         rec.sculpture.rotation.y += dt * (isActiveHighlight ? 0.40 : 0.22);
         updateLivingDioramas(rec, dt, t);
 
+        // V7 Plinth B Architectural Stone Recessed Light subtle breathing on active selection/hover
+        const plinthB = rec.sculpture.userData && rec.sculpture.userData.s2Plinth;
+        if (plinthB && plinthB.userData && plinthB.userData.plinthBAnim) {
+          const pb = plinthB.userData.plinthBAnim;
+          const breath = prefersReducedMotion ? 0.5 : (0.5 + 0.5 * Math.sin(t * 1.85 + rec.exhibit.orbitRadius));
+          const targetLight = pb.baseGrooveEmissive * (isActiveHighlight ? 1.58 : 1.0) + (isActiveHighlight ? breath * 0.16 : breath * 0.04);
+          pb.grooveLightMat.emissiveIntensity += (targetLight - pb.grooveLightMat.emissiveIntensity) * Math.min(1, dt * 5);
+          const targetCore = pb.baseCoreEmissive * (isActiveHighlight ? 1.42 : 1.0) + (isActiveHighlight ? breath * 0.08 : 0);
+          pb.grooveCoreMat.emissiveIntensity += (targetCore - pb.grooveCoreMat.emissiveIntensity) * Math.min(1, dt * 5);
+          const targetBounce = Math.min(0.42, pb.baseBounceOpacity * (isActiveHighlight ? 1.55 : 1.0) + (isActiveHighlight ? breath * 0.05 : 0));
+          pb.grooveBounceMat.opacity += (targetBounce - pb.grooveBounceMat.opacity) * Math.min(1, dt * 5);
+        }
+
         if (rec.rippleProgress > 0) {
           rec.rippleProgress += dt * 1.45;
           if (rec.rippleProgress >= 1.0) {
@@ -7575,6 +7980,13 @@
     startOpeningSwoop();
     syncExternalExhibits();
     requestAnimationFrame(animate);
+      // V8.3: Collapse catalog drawer by default on mobile portrait (<=640px)
+    if (window.innerWidth <= 640) {
+      const ld = document.getElementById('left-drawer');
+      const leb = document.getElementById('left-expand-btn');
+      if (ld) ld.classList.add('is-collapsed');
+      if (leb) leb.classList.add('is-visible');
+    }
   </script>
 </body>
 </html>
