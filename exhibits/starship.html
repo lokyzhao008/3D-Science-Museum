@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>SpaceX 星舰 Block 2 · V7.0 Cinematic Starbase Edition — 给右右的科普 · 深空未来</title>
+  <title>SpaceX 星舰 Block 2 + Stage 0 · V7.2 统一交互版</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5C4D'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23B48332' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23F7F5EE'/%3E%3C/svg%3E" />
   <meta name="color-scheme" content="dark" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2080,6 +2080,235 @@
       outline: 2px solid #2EC4A6 !important;
       outline-offset: 2px !important;
     }
+  
+    /* ==================== V7.2 UNIFIED 3-ZONE ARCHITECTURE ==================== */
+    .panel-env-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px 8px;
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      flex-shrink: 0;
+    }
+    .panel-env-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+    #env-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    #env-switch button {
+      min-height: 32px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    #env-switch button:hover {
+      color: var(--ink-primary);
+      background: rgba(46, 196, 166, 0.14) !important;
+    }
+    #env-switch button.active {
+      color: var(--ink-primary);
+      background: rgba(15, 92, 77, 0.22) !important;
+      border-bottom: 2px solid var(--viridian-bright) !important;
+    }
+
+    #unified-detail-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 2px 0 6px;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .detail-context-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: none !important;
+      background: transparent !important;
+    }
+    .detail-context-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--viridian-bright);
+      letter-spacing: 0.02em;
+      border: none !important;
+      background: transparent !important;
+    }
+    .detail-prog-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: #D9A74A;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      border: none !important;
+      background: transparent !important;
+    }
+    .detail-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: 0.01em;
+    }
+    .detail-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-primary);
+      padding-left: 10px;
+      border: none !important;
+      border-left: 3px solid #B48332 !important;
+      background: transparent !important;
+    }
+    .detail-specs-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: none !important;
+      background: transparent !important;
+    }
+    .detail-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: none !important;
+      background: transparent !important;
+    }
+    .detail-highlight-item {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+      padding: 4px 0 4px 8px;
+      border: none !important;
+      background: transparent !important;
+    }
+    .detail-highlight-item strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+    .detail-diagram-wrap {
+      padding: 4px 0 0;
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    /* Unified Bottom Dock: 8 Part Focus Pills + Compact Explode Slider */
+    .cam-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      flex-wrap: nowrap;
+    }
+    .cam-bar .pill {
+      flex: 0 0 auto;
+      padding: 0 9px;
+      min-height: 36px;
+      font-size: 12px;
+      white-space: nowrap;
+      border-radius: 0 !important;
+    }
+    .dock-explode-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+      padding: 0 4px;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .dock-explode-lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+    .dock-explode-slider {
+      width: 74px;
+      height: 20px;
+      margin: 0;
+      accent-color: #2EC4A6;
+      cursor: pointer;
+    }
+    .dock-explode-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: #D9A74A;
+      min-width: 34px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .cam-bar .dock-btn {
+      flex: 0 0 auto;
+      min-height: 36px;
+      padding: 0 9px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    /* Zero residual borders across all containers (V8.5 Borderless Pure Optical Glass) */
+    .panel-env-header,
+    .panel-header,
+    .panel-body,
+    .card,
+    .kids-stage-box,
+    .kids-diagram-wrap,
+    .kids-diagram,
+    .kids-nav-row,
+    .dock-explode-group,
+    .dock-divider {
+      box-shadow: none !important;
+    }
+    .panel-env-header,
+    .panel-header,
+    .card,
+    .kids-stage-box,
+    .kids-diagram-wrap,
+    .kids-diagram,
+    .dock-explode-group {
+      border: none !important;
+    }
+
+    @media (max-width: 900px) {
+      .cam-bar .pill,
+      .cam-bar .dock-btn,
+      #env-switch button {
+        min-height: 44px;
+      }
+      .dock-explode-slider {
+        width: 82px;
+      }
+    }
+
   </style>
   <script type="importmap">
     {
@@ -2152,36 +2381,29 @@
         <span>星图</span>
       </a>
       <div class="brand">
-      <div class="brand-emblem" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-24 12 12)"/>
-          <path d="M12 3.5c1.8 2.1 2.4 5.2 2.4 8.5v4.5l-2.4 2.5-2.4-2.5V12c0-3.3.6-6.4 2.4-8.5Z"/>
-          <circle cx="12" cy="10.5" r="1.1"/>
-        </svg>
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-24 12 12)"/>
+            <path d="M12 3.5c1.8 2.1 2.4 5.2 2.4 8.5v4.5l-2.4 2.5-2.4-2.5V12c0-3.3.6-6.4 2.4-8.5Z"/>
+            <circle cx="12" cy="10.5" r="1.1"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-eyebrow">给右右的科普 · 深空未来</span>
+          <div class="brand-title">SpaceX 星舰 <span class="badge">V7.2</span></div>
+        </div>
       </div>
-      <div class="brand-copy">
-        <span class="brand-eyebrow">给右右的科普 · 深空未来</span>
-        <div class="brand-title">SpaceX 星舰 <span class="badge">V7.0</span></div>
-      </div>
-    </div>
     </div>
 
-    <nav class="top-stage-nav" id="top-stage-nav" aria-label="五大科普关卡导航">
-      <button class="top-stage-btn active" type="button" data-topstage="0" title="第 1 关：探秘火箭脑袋"><span class="top-stage-num">1</span><span class="top-stage-lbl">脑袋</span></button>
-      <button class="top-stage-btn" type="button" data-topstage="1" title="第 2 关：陶瓷隔热盾"><span class="top-stage-num">2</span><span class="top-stage-lbl">隔热盾</span></button>
-      <button class="top-stage-btn" type="button" data-topstage="2" title="第 3 关：冰火两重天"><span class="top-stage-num">3</span><span class="top-stage-lbl">心脏</span></button>
-      <button class="top-stage-btn" type="button" data-topstage="3" title="第 4 关：热分离与网格翼"><span class="top-stage-num">4</span><span class="top-stage-lbl">热分离</span></button>
-      <button class="top-stage-btn" type="button" data-topstage="4" title="第 5 关：点火发射与筷子回收"><span class="top-stage-num">5</span><span class="top-stage-lbl">发射</span></button>
+    <nav class="top-stage-nav" id="top-stage-nav" aria-label="五大探索关卡导航">
+      <button class="top-stage-btn active" type="button" data-topstage="0" aria-pressed="true" title="第 1 关：鼻锥与头部副储箱"><span class="top-stage-num">1</span><span class="top-stage-lbl">脑袋</span></button>
+      <button class="top-stage-btn" type="button" data-topstage="1" aria-pressed="false" title="第 2 关：陶瓷隔热盾"><span class="top-stage-num">2</span><span class="top-stage-lbl">隔热盾</span></button>
+      <button class="top-stage-btn" type="button" data-topstage="2" aria-pressed="false" title="第 3 关：低温双储箱心脏"><span class="top-stage-num">3</span><span class="top-stage-lbl">心脏</span></button>
+      <button class="top-stage-btn" type="button" data-topstage="3" aria-pressed="false" title="第 4 关：热分离与网格翼"><span class="top-stage-num">4</span><span class="top-stage-lbl">热分离</span></button>
+      <button class="top-stage-btn" type="button" data-topstage="4" aria-pressed="false" title="第 5 关：点火发射与筷子回收"><span class="top-stage-num">5</span><span class="top-stage-lbl">发射</span></button>
     </nav>
 
     <div class="top-right" role="toolbar" aria-label="视图与音效工具">
-      <button class="icon-btn active" id="btn-lighting" type="button" title="切换星舰基地时段光影（黄金日落 / 南德州晴空 / 发射前夜航）" aria-label="时段光影切换" aria-pressed="true">
-        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-        </svg>
-        <span class="btn-label" id="btn-lighting-lbl">日落</span>
-      </button>
       <button class="icon-btn active" id="btn-sound" type="button" title="纯太空音效（无人声旁白，可随时静音）" aria-label="太空音效开关" aria-pressed="true">
         <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
@@ -2204,7 +2426,7 @@
         </svg>
         <span class="btn-label">电影级</span>
       </button>
-      <button class="icon-btn active" id="btn-panel-toggle" type="button" aria-expanded="true" aria-pressed="true" title="折叠或展开右侧讲解卡" aria-label="折叠右侧讲解卡">
+      <button class="icon-btn active" id="btn-panel-toggle" type="button" aria-expanded="true" aria-pressed="true" title="折叠或展开右侧详情卡" aria-label="折叠右侧详情卡">
         <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="4" width="18" height="16" rx="2"/>
           <path d="M15 4v16"/>
@@ -2275,258 +2497,115 @@
       <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M19 12H5M12 19l-7-7 7-7"/>
       </svg>
-      <span>返回讲解面板</span>
+      <span>返回详情面板</span>
     </button>
   </div>
 
-  <!-- Launch Mode Extended Telemetry HUD (Engine Rings) -->
-  <div class="telemetry-hud" id="telemetry-hud">
-    <div class="hud-header">
-      <span class="hud-time" id="hud-time">T-00:10</span>
-      <span class="hud-phase" id="hud-phase">低温泄压准备</span>
-    </div>
-    <div class="hud-grid">
-      <div class="hud-stat"><span class="hud-label">海拔 ALT</span><span class="hud-val" id="hud-alt">0.0 km</span></div>
-      <div class="hud-stat"><span class="hud-label">速度 VEL</span><span class="hud-val" id="hud-vel">0 km/h</span></div>
-    </div>
-    <div class="engine-dots">
-      <div class="dot-ring-wrap">
-        <canvas id="booster-dots" width="46" height="46"></canvas>
-        <div class="dot-label">超重助推器<br><strong id="hud-b-eng" style="color:var(--ink-primary);font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;">0 / 33</strong></div>
-      </div>
-      <div class="dot-ring-wrap">
-        <canvas id="ship-dots" width="40" height="40"></canvas>
-        <div class="dot-label">星舰二级<br><strong id="hud-s-eng" style="color:var(--ink-primary);font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;">0 / 6</strong></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ZONE 3 & 4: Unified Anti-Collision Bottom HUD Bar -->
+  <!-- ZONE 3 & 4: Unified Anti-Collision Bottom HUD Bar (Telemetry + 8 Focus Shots + Single Explode Slider) -->
   <div class="bottom-hud-bar" id="bottom-hud-bar">
-  <div id="museum-telemetry-bar" aria-label="实时工程遥测">
-    <div class="mt-status">
-      <span class="mt-pulse-dot" id="mt-dot"></span>
-      <span class="mt-phase" id="mt-phase">展厅待命</span>
+    <div id="museum-telemetry-bar" aria-label="实时工程遥测">
+      <div class="mt-status">
+        <span class="mt-pulse-dot" id="mt-dot"></span>
+        <span class="mt-phase" id="mt-phase">展厅待命</span>
+      </div>
+      <div class="mt-metrics">
+        <div class="mt-item">
+          <span class="mt-label">飞行高度</span>
+          <span class="mt-val" id="mt-alt">0.0 km</span>
+        </div>
+        <div class="mt-item">
+          <span class="mt-label">燃料余量</span>
+          <span class="mt-val" id="mt-fuel">100%</span>
+        </div>
+        <div class="mt-item">
+          <span class="mt-label">猛禽推力</span>
+          <span class="mt-val" id="mt-thrust">0.0 MN</span>
+        </div>
+      </div>
     </div>
-    <div class="mt-metrics">
-      <div class="mt-item">
-        <span class="mt-label">飞行高度</span>
-        <span class="mt-val" id="mt-alt">0.0 km</span>
+
+    <div class="cam-bar" id="cam-bar" aria-label="电影机位、部位聚焦与爆炸透视控制栏">
+      <button class="pill active" type="button" data-part="overview" aria-pressed="true">全箭总览</button>
+      <button class="pill" type="button" data-part="nose" aria-pressed="false">鼻锥载荷舱</button>
+      <button class="pill" type="button" data-part="tiles" aria-pressed="false">陶瓷隔热瓦</button>
+      <button class="pill" type="button" data-part="flaps" aria-pressed="false">Block 2 襟翼</button>
+      <button class="pill" type="button" data-part="rvac" aria-pressed="false">二级 6 猛禽</button>
+      <button class="pill" type="button" data-part="hotstage" aria-pressed="false">热分离环</button>
+      <button class="pill" type="button" data-part="gridfins" aria-pressed="false">锻造网格翼</button>
+      <button class="pill" type="button" data-part="raptors33" aria-pressed="false">33 猛禽集群</button>
+      <div class="dock-divider" aria-hidden="true"></div>
+      <div class="dock-explode-group" aria-label="整箭爆炸透视滑块控制">
+        <span class="dock-explode-lbl">结构透视</span>
+        <input type="range" id="explode-slider" class="dock-explode-slider" min="0" max="100" value="0" aria-label="整箭结构爆炸透视比例" />
+        <span class="dock-explode-val" id="explode-val">0%</span>
+        <button class="dock-btn" id="dock-explode-btn" type="button" aria-pressed="false" title="一键展开或合拢整箭爆炸透视"><span>展开</span></button>
       </div>
-      <div class="mt-item">
-        <span class="mt-label">燃料余量</span>
-        <span class="mt-val" id="mt-fuel">100%</span>
-      </div>
-      <div class="mt-item">
-        <span class="mt-label">猛禽推力</span>
-        <span class="mt-val" id="mt-thrust">0.0 MN</span>
-      </div>
+      <div class="dock-divider" aria-hidden="true"></div>
+      <button class="dock-btn" id="btn-reset-cam" type="button" title="复位当前镜头">
+        <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>复位</span>
+      </button>
     </div>
   </div>
 
-  <!-- ZONE 4: Unified Camera + Explode + Reset Dock -->
-  <div class="cam-bar" id="cam-bar" aria-label="镜头与爆炸透视控制栏">
-    <button class="pill active" type="button" data-cam="full">全箭总览</button>
-    <button class="pill" type="button" data-cam="raptors33">33台猛禽</button>
-    <button class="pill" type="button" data-cam="tiles">隔热瓦</button>
-    <button class="pill" type="button" data-cam="hotstage">热分离环</button>
-    <button class="pill" type="button" data-cam="gridfins">网格翼</button>
-    <button class="pill" type="button" data-cam="onboard">机载视角</button>
-    <div class="dock-divider" aria-hidden="true"></div>
-    <button class="dock-btn" id="dock-explode-btn" type="button" aria-pressed="false" title="一键切换整箭爆炸透视（与爆炸滑块双向同步）">
-      <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-      <span>爆炸透视</span>
-    </button>
-    <button class="dock-btn" id="btn-reset-cam" type="button" title="复位当前镜头">
-      <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-      <span>复位</span>
-    </button>
-  </div>
-  </div>
-
-  <!-- ZONE 2: Right Collapsible Museum Guide Card -->
-  <aside class="panel" id="panel" aria-label="星舰博物馆讲解卡">
+  <!-- ZONE 2: Right Collapsible Panel (3-Preset Environment + Unified Engineering Details) -->
+  <aside class="panel" id="panel" aria-label="星舰工程参数与交互详情">
     <div class="sheet-handle" id="sheet-handle">
       <div class="handle-bar"></div>
       <div class="sheet-summary">
-        <span id="sheet-title">星舰 Block 2 全箭总览</span>
+        <span id="sheet-title">星舰 Block 2 + 超重助推器</span>
         <span class="sheet-hint">展开详情</span>
       </div>
     </div>
 
-    <div class="panel-mode-bar">
-      <div class="seg-group" id="main-mode-group">
-        <button class="seg-btn kids-btn active" type="button" data-mode="kids">
-          <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
-          </svg>
-          <span>亲子闯关</span>
-        </button>
-        <button class="seg-btn" type="button" data-mode="explode">
-          <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5L19 19M19 5l-3.5 3.5M8.5 15.5L5 19"/>
-          </svg>
-          <span>爆炸图</span>
-        </button>
-        <button class="seg-btn" type="button" data-mode="launch">
-          <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3c2 2.4 3 5.4 3 9v4l-3 2-3-2v-4c0-3.6 1-6.6 3-9z"/>
-            <path d="M9 16l-3 3M15 16l3 3"/>
-          </svg>
-          <span>发射模拟</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="panel-header">
-      <div class="mode-switch" id="audience-switch">
-        <button class="active" type="button" data-aud="eng">工程参数</button>
-        <button type="button" data-aud="kid">给孩子讲</button>
-      </div>
-      <div class="mode-switch" id="env-switch">
-        <button class="active" type="button" data-env="golden">日落</button>
-        <button type="button" data-env="day">晴空</button>
-        <button type="button" data-env="night">夜航</button>
+    <div class="panel-env-header">
+      <span class="panel-env-label">基地光影</span>
+      <div id="env-switch" role="group" aria-label="星舰基地三时段环境切换">
+        <button class="active" type="button" data-env="golden" aria-pressed="true">黄金日落</button>
+        <button type="button" data-env="day" aria-pressed="false">南德州晴空</button>
+        <button type="button" data-env="night" aria-pressed="false">发射前夜航</button>
       </div>
     </div>
 
     <div class="panel-body">
-      <!-- Mode-specific controls -->
-      <div id="ctrl-inspect" class="card" style="display:none;">
-        <div class="section-title">展厅交互控制</div>
-        <div class="control-row">
-          <div class="control-top"><span>液氧/甲烷低温结霜</span><span id="frost-val">35%</span></div>
-          <input type="range" id="frost-slider" min="0" max="100" value="35" />
+      <div id="unified-detail-card">
+        <div class="detail-context-row">
+          <span id="detail-context-badge" class="detail-context-badge">第 1 关 / 5 · 气动激波与头部平衡</span>
+          <span id="detail-prog-badge" class="detail-prog-badge">L1 / 5</span>
         </div>
-        <div class="btn-row" style="margin-top:10px;">
-          <button class="action-btn" id="btn-xray" type="button" aria-pressed="false">内部储箱透视</button>
-          <button class="action-btn" id="btn-scale" type="button" aria-pressed="false">尺度对比</button>
-        </div>
-      </div>
 
-      <div id="ctrl-explode" class="card" style="display:none;">
-        <div class="section-title">工程爆炸图拆解</div>
-        <div class="control-row">
-          <div class="control-top"><span>整箭结构展开度</span><span id="explode-val">75%</span></div>
-          <input type="range" id="explode-slider" min="0" max="100" value="75" />
-        </div>
-        <div class="btn-row" style="margin-top:10px;">
-          <button class="action-btn" id="btn-exp-0" type="button">合拢</button>
-          <button class="action-btn primary" id="btn-exp-100" type="button">完全拆解</button>
-        </div>
-      </div>
+        <h3 id="detail-title" class="detail-title">鼻锥、头部副储箱与载荷舱</h3>
 
-      <div id="ctrl-launch" class="card" style="display:none;">
-        <div class="section-title">发射与热分离时间轴</div>
-        <div class="control-row">
-          <div class="control-top"><span id="launch-stage-name">T-00:10 低温泄压</span><span id="launch-pct">0%</span></div>
-          <input type="range" id="launch-slider" min="0" max="100" value="0" step="0.1" />
-        </div>
-        <div class="btn-row" style="margin-top:10px;">
-          <button class="action-btn primary" id="btn-play-launch" type="button">播放发射</button>
-          <button class="action-btn" id="btn-reset-launch" type="button">重置</button>
-        </div>
-        <div class="part-chips" style="margin-top:10px;">
-          <button class="chip" type="button" data-t="0">T-10s 准备</button>
-          <button class="chip" type="button" data-t="12">T+00s 点火</button>
-          <button class="chip" type="button" data-t="36">Max-Q</button>
-          <button class="chip" type="button" data-t="56">热分离</button>
-          <button class="chip" type="button" data-t="74">助推器翻转</button>
-          <button class="chip" type="button" data-t="95">入轨地球</button>
-        </div>
-      </div>
+        <p id="detail-desc" class="detail-desc"></p>
 
-      <!-- Kids 5-Stage Guided Challenge Card -->
-      <div id="ctrl-kids" class="kids-card">
-        <div class="kids-top-row">
-          <span class="section-title" style="margin:0;color:var(--accent-secondary);">
+        <button id="btn-stage-action" class="kids-cta" type="button">聚焦透视鼻锥头部副储箱</button>
+
+        <div class="detail-specs-wrap">
+          <div class="section-title" style="margin:2px 0 4px;">
             <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+              <path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/>
             </svg>
-            5 关科普闯关
-          </span>
-          <span id="kids-prog-lbl" class="kids-prog-badge">第 1 / 5 关</span>
+            工程参数
+          </div>
+          <div id="detail-specs" class="spec-grid"></div>
         </div>
 
-        <!-- V8.2: Duplicate 1-5 stepper removed; top bar #top-stage-nav is the single authoritative 5-stage navigator -->
+        <div id="detail-highlights" class="detail-highlights"></div>
 
-        <div class="kids-stage-box">
-          <div id="kids-stage-badge" class="kids-badge">第 1 关 / 5 · 气动激波与头部平衡</div>
-          <h3 id="kids-stage-title" class="kids-title">探秘“火箭脑袋”</h3>
-
-          <div class="story-block">
-            <div class="story-block-label">
-              <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-              </svg>
-              给右右讲的故事
-            </div>
-            <p id="kids-stage-desc" class="kids-desc"></p>
-          </div>
-
-          <button id="btn-kids-effect" class="kids-cta" type="button">聚焦鼻锥头部副储箱</button>
-          <button id="btn-kids-explode" class="kids-explode-btn" type="button" aria-pressed="false">爆炸透视视图 + HUD 部件标签</button>
-
-          <div>
-            <div class="section-title" style="margin-top:4px;margin-bottom:4px;">
-              <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/>
-              </svg>
-              硬核工程参数
-            </div>
-            <div id="kids-stage-specs" class="spec-grid"></div>
-          </div>
-
-          <div id="kids-facts-list" class="kids-facts"></div>
-        </div>
-
-        <div class="kids-diagram-wrap">
+        <div id="detail-diagram-wrap" class="detail-diagram-wrap">
           <div class="section-title" style="margin-bottom:6px;">
             <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
             </svg>
-            原理参考小窗
+            工程剖面原理
           </div>
-          <div id="kids-diagram" class="kids-diagram"></div>
-        </div>
-
-        <div class="kids-dad-box">
-          <div class="kids-dad-title">
-            <svg class="svg-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>
-            </svg>
-            爸爸讲解提示
-          </div>
-          <div id="kids-dad-tip" class="kids-dad-tip"></div>
+          <div id="detail-diagram" class="kids-diagram"></div>
         </div>
 
         <div class="kids-nav-row">
-          <button id="btn-kids-prev" class="action-btn" type="button">上一关</button>
-          <button id="btn-kids-next" class="action-btn primary" type="button">下一关</button>
+          <button id="btn-stage-prev" class="action-btn" type="button">上一关</button>
+          <button id="btn-stage-next" class="action-btn primary" type="button">下一关</button>
         </div>
-      </div>
-
-      <!-- Focusable Parts -->
-      <div>
-        <div class="section-title">点击聚焦与局部微观拆解</div>
-        <div class="part-chips" id="part-chips">
-          <button class="chip active" type="button" data-part="overview">全箭总览</button>
-          <button class="chip" type="button" data-part="nose">鼻锥与载荷舱</button>
-          <button class="chip" type="button" data-part="tiles">陶瓷隔热瓦</button>
-          <button class="chip" type="button" data-part="flaps">Block 2 襟翼</button>
-          <button class="chip" type="button" data-part="rvac">二级 6 台猛禽</button>
-          <button class="chip" type="button" data-part="hotstage">镂空热分离环</button>
-          <button class="chip" type="button" data-part="gridfins">锻造网格翼</button>
-          <button class="chip" type="button" data-part="raptors33">33 台猛禽集群</button>
-        </div>
-      </div>
-
-      <!-- Dynamic Info Card -->
-      <div class="card" id="info-card">
-        <h3 id="info-title">星舰 Block 2 + 超重助推器</h3>
-        <p id="info-desc"></p>
-        <div class="spec-grid" id="info-specs"></div>
-        <div class="subparts-list" id="info-subparts"></div>
       </div>
     </div>
   </aside>
@@ -2542,132 +2621,145 @@
     // Framerate-independent exponential damping helper
     const damp = (a, b, lambda, dt) => THREE.MathUtils.lerp(a, b, 1 - Math.exp(-lambda * dt));
 
-    // ==================== 1. DATA & DUAL-MODE CONTENT ====================
+    // ==================== 1. UNIFIED ENGINEERING & PART FOCUS DATA (V7.2) ====================
     const PARTS_DATA = {
       overview: {
-        title: '星舰 Block 2 + 超重助推器',
+        badge: '部位聚焦 · 整箭总体架构 (1 / 8)',
+        prog: 'PART 1 / 8',
+        title: '星舰 Block 2 + 超重助推器总览',
         cam: { pos: [235, 36, 118], target: [12, 54, -22] },
-        eng: '人类历史上体量最大、推力最强的完全可重复使用两级入轨运载火箭。全箭采用 304L 航空级不锈钢卷板焊接而成，使用液氧（LOX）与液态甲烷（LCH4）作为推进剂。',
-        kid: '它是人类造出来最高、力气最大的超级火箭！足足有 40 层楼那么高，全身用亮晶晶的不锈钢打造，而且飞完还能像科幻电影里一样自己飞回来重复使用。',
+        desc: '人类历史上体量最大、推力最强的完全可重复使用两级入轨运载火箭，总高 123.1 米（相当于 40 层大楼）。全箭采用 304L 航空级不锈钢卷板激光焊接而成，使用液氧（LOX）与液态甲烷（LCH4）作为清洁推进剂，飞完可像航班一样完整返航复用。',
         specs: [
           ['全箭总高', '123.1 m'], ['箭体直径', '9.0 m'],
           ['起飞推力', '7,590 吨'], ['推进剂', '液氧 / 甲烷']
         ],
-        subparts: [
-          '① 上半部为 52 米高的星舰飞船（Ship Block 2），负责载人、送卫星甚至飞往火星。',
-          '② 下半部为 71 米高的超重助推器（Super Heavy），负责把星舰推向高空后返航被“筷子”接住。'
-        ]
+        highlights: [
+          '<strong>上段星舰二级（52 m）</strong>：搭载陶瓷隔热盾与 6 台猛禽发动机，负责载人、送星链卫星及深空飞往月球与火星。',
+          '<strong>下段超重助推器（71 m）</strong>：33 台猛禽全推力送入高空后返航，无需起落架直接由 Mechazilla“大筷子”夹臂捕获。'
+        ],
+        action: { type: 'launch', label: '3-2-1 点火发射 + 筷子捕抓', labelOn: '再发射一次' },
+        diagramIdx: 4
       },
       nose: {
+        badge: '部位聚焦 · 气动激波与头部平衡 (2 / 8)',
+        prog: 'PART 2 / 8',
         title: '鼻锥、头部副储箱与载荷舱',
         cam: { pos: [14, 114, 24], target: [0, 110, 0] },
-        eng: '顶部流线型不锈钢鼻锥内部藏有液氧/甲烷着陆副储箱（Header Tanks），用于在重返大气层和着陆翻转时维持重心稳定。下方为容积超 1,000 立方米的巨大载荷舱，侧面设有星链“吐司盒”释放槽门。',
-        kid: '火箭尖尖的“小脑袋”里藏着两个备用小油箱，降落时帮它保持平衡；脑袋下面是个超级大的“货箱”，能像吐司面包机一样一片片吐出星链卫星！',
+        desc: '6 层楼高的流线型 304L 不锈钢鼻锥在 20+ 倍音速再入大气层时可推开灼热空气形成保护性气动激波。最顶端密闭舱内藏有液氧/甲烷着陆副储箱（Header Tanks），如同杂技平衡杆在着陆翻转时稳住重心；下方容积超 1,000 m³ 的载荷舱配有“吐司盒”狭长侧门释放星链卫星。',
         specs: [
           ['载荷容积', '> 1,000 m³'], ['运载能力', '100–150 吨'],
-          ['壳体材料', '304L 不锈钢'], ['副储箱', 'LOX + LCH4']
+          ['再入速度', '20+ 倍音速'], ['副储箱配置', 'LOX + LCH4']
         ],
-        subparts: [
-          '① 头部液氧副储箱：位于鼻锥最顶端，配重抗俯仰。',
-          '② 星链卫星释放门：狭长侧向舱门，减少结构开孔削弱。'
-        ]
+        highlights: [
+          '<strong>头部副储箱配重</strong>：主储箱耗尽时，鼻锥顶端的独立低温小储箱为着陆“神龙摆尾”提供精准重心与纯净燃料。',
+          '<strong>星链“吐司盒”舱门</strong>：窄长侧向释放槽减少大开口对箭体强度的削弱，可逐片弹出扁平卫星。'
+        ],
+        action: { type: 'noseXray', label: '聚焦透视鼻锥头部副储箱', labelOn: '关闭鼻锥透视' },
+        diagramIdx: 0
       },
       tiles: {
+        badge: '部位聚焦 · 1,430°C 热防护系统 (3 / 8)',
+        prog: 'PART 3 / 8',
         title: '六边形陶瓷隔热瓦护盾',
         cam: { pos: [12.5, 96, 9.5], target: [1.2, 95, 1.0] },
-        eng: '迎风面铺设约 18,000 块六边形二氧化硅陶瓷隔热瓦，采用机械卡扣直接扣在不锈钢销钉上。底层铺设白色陶瓷纤维二次隔热毡，可抵御再入大气层时高达 1,430°C 的等离子体高温。',
-        kid: '火箭从太空冲回地球时会和空气摩擦变成大火球，所以它肚皮上贴了 18,000 块黑色的“魔法隔热砖”，就像穿了一件超级防火盔甲，里面还有一层白色的隔热棉被！',
+        desc: '星舰迎风面整齐铺设约 18,000 块黑色六边形二氧化硅陶瓷隔热瓦，抵御重返大气层时高达 1,430°C（超过火山岩浆）的等离子体灼烧。蜂巢状六边形布局彻底打断直线热流缝隙，每块瓦像乐高一样通过不锈钢销钉机械卡扣固定，底层另铺白色陶瓷纤维隔热毡作为双保险。',
         specs: [
-          ['瓦片数量', '~18,000 块'], ['耐温极限', '1,430 °C'],
-          ['安装方式', '机械销钉卡扣'], ['衬底材料', '白色陶瓷纤维毡']
+          ['瓦片总数', '~18,000 块'], ['耐温极限', '1,430 °C'],
+          ['固定方式', '机械销钉卡扣'], ['双层衬底', '白色陶瓷纤维毡']
         ],
-        subparts: [
-          '① 外层：低导热二氧化硅陶瓷瓦，每块留有热膨胀微缝。',
-          '② 中层：白色耐高温陶瓷纤维隔热毡，防止局部掉瓦烧穿。',
-          '③ 底层：304L 不锈钢焊接箭体与固定销钉阵列。'
-        ]
+        highlights: [
+          '<strong>蜂巢断缝原理</strong>：相比正方形砖块，六边形瓦片不存在贯通直线缝隙，阻断高温等离子体长驱直入并预留热膨胀微缝。',
+          '<strong>极速散热与快速换新</strong>：高孔隙率二氧化硅陶瓷热容极低，机械卡扣结构免去粘胶固化，支持航班级快速检修。'
+        ],
+        action: { type: 'reentry', label: '模拟再入大气层红热特效', labelOn: '退出再入红热特效' },
+        diagramIdx: 1
       },
       flaps: {
+        badge: '部位聚焦 · Block 2 气动升级 (4 / 8)',
+        prog: 'PART 4 / 8',
         title: 'Block 2 缩小后移前襟翼',
         cam: { pos: [18, 108, -16], target: [1.5, 107, -1] },
-        eng: 'Block 2 最显著的气动改进：将前襟翼面积缩小并向背风面后移，大幅降低再入大气层时铰链缝隙处遭受高温等离子体烧蚀的风险。由大功率特斯拉电动伺服电机直接驱动。',
-        kid: '这是星舰的“小翅膀”，但不是用来像飞机一样滑翔的，而是像跳伞运动员张开手臂一样控制姿势！新版把翅膀往背风面挪了一点，防止被火焰烤坏关节。',
+        desc: 'Block 2 最核心的气动演进：前襟翼并非像客机机翼用于滑翔，而是像跳伞运动员张开双臂实施高空“肚皮朝下”气动配平。新版将前襟翼面积缩小并向背风面后移，大幅降低再入时铰链缝隙遭 1,430°C 等离子体烧蚀的风险，由高扭矩特斯拉电动伺服电机直接驱动。',
         specs: [
           ['驱动方式', '电动伺服电机'], ['前翼改进', '缩小并背风后移'],
-          ['迎风面', '全覆盖隔热瓦'], ['控制模式', '跳伞式气动配平']
+          ['迎风面防护', '全覆盖陶瓷瓦'], ['控姿模式', '跳伞式气动配平']
         ],
-        subparts: [
-          '① 迎风面覆盖六边形陶瓷瓦，背风面为裸露不锈钢蒙皮。',
-          '② 铰链气动护罩：保护内部高扭矩电驱转轴免受热流冲击。'
-        ]
+        highlights: [
+          '<strong>背风后移防烧蚀</strong>：将转轴铰链藏入箭体背风尾流区，彻底改善早期版本再入时铰链缝隙烧穿隐患。',
+          '<strong>双面异构蒙皮</strong>：迎风面全覆盖六边形陶瓷瓦抗热流，背风面保持裸露 304L 不锈钢减轻翼面质量。'
+        ],
+        action: { type: 'reentry', label: '模拟再入热流检验襟翼防护', labelOn: '退出再入红热特效' },
+        diagramIdx: 1
       },
       rvac: {
+        badge: '部位聚焦 · 二级深空推进 (5 / 8)',
+        prog: 'PART 5 / 8',
         title: '二级 6 台猛禽发动机（3 海平面 + 3 真空）',
         cam: { pos: [16, 73, 18], target: [0, 74, 0] },
-        eng: '星舰二级尾部搭载 3 台中心可摆动海平面猛禽发动机（用于着陆翻转）和 3 台外圈固定式真空猛禽发动机（RVac）。RVac 拥有巨大的再生冷却延伸喷口，在真空中比冲高达 380 秒。',
-        kid: '星舰屁股下面有 6 台超强发动机：中间 3 台“小喇叭”可以左右摆动，负责降落时精准刹车；外面 3 台“大喇叭”专门在漆黑的太空里全速冲刺！',
+        desc: '星舰二级尾部紧凑集成 6 台猛禽发动机：内圈 3 台海平面猛禽如同灵活“小喇叭”，可大角度矢量摆动完成着陆翻转刹车；外圈 3 台真空猛禽（RVac）配备巨型再生冷却延伸“大喇叭”喷口，在近地轨道真空中比冲高达 380 秒，提供极致深空巡航效率。',
         specs: [
           ['发动机配置', '3 SL + 3 RVac'], ['真空比冲', '~380 s'],
-          ['单台推力', '~230–280 吨'], ['冷却方式', '甲烷再生冷却']
+          ['单台推力', '230–280 吨'], ['冷却方式', '甲烷再生冷却']
         ],
-        subparts: [
-          '① RVac 大喷口：外壁布满水平加强冷却环箍。',
-          '② 中心 3 台海平面猛禽：支持大角度矢量摆动（TVC）。'
-        ]
+        highlights: [
+          '<strong>RVac 延伸大喷口</strong>：外壁密布水平加强冷却环箍，通过超低温液态甲烷循环带走数千度喷管热量。',
+          '<strong>中心 3 台矢量控姿</strong>：支持大角度 TVC 推力矢量摆动，负责高空姿态微调与垂直软着陆。'
+        ],
+        action: { type: 'rvacTest', label: '点火测试二级 6 台猛禽', labelOn: '关闭二级猛禽试车' },
+        diagramIdx: 3
       },
       hotstage: {
+        badge: '部位聚焦 · 级间热分离结构 (6 / 8)',
+        prog: 'PART 6 / 8',
         title: '镂空桁架热分离环',
         cam: { pos: [14, 71, 16], target: [0, 71, 0] },
-        eng: '位于助推器顶部的加高环段。热分离时，超重助推器仅保留 3 台发动机低推力运行，星舰二级在未完全脱离前直接点火，高温燃气通过斜向人字桁架镂空窗口向四周泄压，内部设有耐高温导流穹顶保护助推器储箱。',
-        kid: '这是两节火箭之间的“透气脖子”！为了让火箭分离时不断电加速，上面的星舰还没分开就会直接点火，熊熊火焰会从这些斜着的窗户里向四周喷出来，超级震撼！',
+        desc: '装在两级之间的“透气脖子”：热分离时超重助推器仅保留 3 台中心猛禽低推力托举，星舰二级在未完全脱离前直接点火，避免失重断推，使有效载荷运力暴增约 10%。数千度高温燃气经斜向人字桁架镂空窗口向四周侧喷泄压，内部耐热钢导流穹顶严密保护下方储箱。',
         specs: [
           ['结构形式', '斜向桁架镂空'], ['内部防护', '耐高温导流穹顶'],
           ['运力增益', '+10% 有效载荷'], ['分离方式', '热分离 (Hot-Staging)']
         ],
-        subparts: [
-          '① 斜向人字加强桁架：承受数千吨轴向推力并允许燃气侧喷。',
-          '② 顶部耐热钢穹顶：将二级尾焰向四周均匀导流。'
-        ]
+        highlights: [
+          '<strong>斜向人字承力桁架</strong>：既承受起飞阶段数千吨轴向载荷，又为热分离瞬间二级猛禽燃气提供 360° 排焰通道。',
+          '<strong>顶部耐热钢导流穹顶</strong>：将向下喷射的超音速尾焰平滑折转向四周排出，隔绝助推器液氧储箱受热。'
+        ],
+        action: { type: 'hotstage', label: '演示热分离拆解与二级点火', labelOn: '合体复位（关闭热分离）' },
+        diagramIdx: 3
       },
       gridfins: {
+        badge: '部位聚焦 · 超音速返航气动舵 (7 / 8)',
+        prog: 'PART 7 / 8',
         title: '4 片华夫格锻造钢网格翼',
         cam: { pos: [18, 66, 18], target: [0, 65, 0] },
-        eng: '4 片重达数吨的整体锻造不锈钢华夫格网格翼，发射后不折叠，在助推器以超音速返航大气层时提供极强的气动舵效，精准引导 71 米高的箭体对准发射塔“筷子”捕获臂。',
-        kid: '助推器顶上长了 4 块像巨大烤华夫饼一样的钢铁网拍，降落时空气从格子里穿过去，它们微微转动就能像方向盘一样把火箭精准开回发射塔！',
+        desc: '助推器顶部长着 4 片重达 3 吨的整体锻造不锈钢华夫格网格翼（单片比家用轿车还重），全程不折叠。当 71 米高的助推器以超音速倒飞冲回大气层时，高速气流穿过华夫格网孔，微调舵角即可像方向盘一样把箭体精准引导至发射塔“大筷子”捕获臂之间。',
         specs: [
-          ['数量布局', '4 片非对称布局'], ['材料工艺', '整体锻造不锈钢'],
-          ['单片重量', '~3 吨'], ['下方结构', '筷子捕获销 (Pins)']
+          ['数量布局', '4 片非对称布局'], ['制造工艺', '整体锻造不锈钢'],
+          ['单片重量', '~3 吨'], ['下方结构', '钛合金筷子捕获销']
         ],
-        subparts: [
-          '① 华夫格镂空翼面：跨音速与超音速下气动效率极高。',
-          '② 捕获挂点（Lift Pins）：返航时直接搭在 Mechazilla 筷子臂上。'
-        ]
+        highlights: [
+          '<strong>跨/超音速高舵效</strong>：华夫格镂空翼面在稀薄高空与超音速来流下阻力可控且力矩响应极为敏捷。',
+          '<strong>一体化捕获挂点</strong>：网格翼正下方焊有高强度捕获销（Lift Pins），返航悬停时直接落入发射塔夹臂导轨。'
+        ],
+        action: { type: 'gridfinInspect', label: '展开透视网格翼与捕获挂点', labelOn: '合拢网格翼视图' },
+        diagramIdx: 4
       },
       raptors33: {
+        badge: '部位聚焦 · 全流量分级燃烧集群 (8 / 8)',
+        prog: 'PART 8 / 8',
         title: '超重助推器 33 台猛禽发动机集群',
         cam: { pos: [8.5, -13.5, 11.5], target: [0, 0.4, 0] },
-        eng: '采用全流量分级燃烧循环的 33 台猛禽发动机呈同心圆排列：外圈 20 台固定姿态发动机，中圈 10 台与中心 3 台共 13 台可矢量摆动发动机，中间以环形防热隔板隔离，起飞推力达 7,590 吨，是土星五号的两倍以上。',
-        kid: '从正下方往上看，足足有 33 台猛禽发动机排成三个大圆圈！外圈 20 台负责拼命往上推，里面 13 台能灵活扭动控制方向，一起点火的力量比历史上任何火箭都大！',
+        desc: '从正下方仰望，33 台全流量分级燃烧猛禽发动机排成三圈“向日葵”同心圆：外圈 20 台固定姿态负责极限推举，中圈 10 台与中心 3 台共 13 台可矢量摆动控姿与返航着陆。总起飞推力达 7,590 吨（超土星五号两倍），燃烧室压力突破 300 bar，自动隐藏底座支架以便无遮挡观测。',
         specs: [
-          ['总计数量', '33 台猛禽'], ['同心圆排布', '20 + 10 + 3'],
-          ['起飞推力', '7,590 吨'], ['室压', '> 300 bar']
+          ['总计数量', '33 台 (20+10+3)'], ['起飞总推力', '7,590 吨'],
+          ['燃烧室压力', '> 300 bar'], ['燃烧循环', '全流量分级燃烧']
         ],
-        subparts: [
-          '① 外圈 20 台固定猛禽：紧贴箭体边缘，最大化起飞推力。',
-          '② 环形防热隔板（Baffle）：隔离内外圈，防止尾焰回流串火。',
-          '③ 内圈 13 台矢量猛禽：配备液压/电动 TVC 作动杆精准控姿。'
-        ]
+        highlights: [
+          '<strong>外圈 20 台固定猛禽</strong>：紧贴箭体裙边布置，取消摆动机构以压缩间距并最大化起飞总推力。',
+          '<strong>防热隔板 + 内圈 13 台矢量猛禽</strong>：环形防热隔板隔绝尾焰回流串火，内圈配备高速作动杆精准稳姿。'
+        ],
+        action: { type: 'raptor33Test', label: '33 台猛禽全推力试车点火', labelOn: '关闭 33 台猛禽试车' },
+        diagramIdx: 3
       }
     };
-
-    const LAUNCH_STAGES = [
-      { t: 0,  time: 'T-00:10', phase: '低温泄压准备', alt: 0,   vel: 0,     bEng: 0,  sEng: 0, desc: '液氧与液态甲烷加注完成，箭体覆盖厚重白霜并持续泄压，发射台水冷喷淋系统即将启动。' },
-      { t: 12, time: 'T+00:00', phase: '33 台猛禽点火升空', alt: 0.1, vel: 120,   bEng: 33, sEng: 0, desc: '33 台猛禽发动机同时点火，爆发出超过 7,500 吨推力，星舰缓缓离开轨道发射台（OLM）。' },
-      { t: 36, time: 'T+01:02', phase: 'Max-Q 最大动压', alt: 14,  vel: 1650,  bEng: 33, sEng: 0, desc: '星舰突破音障并经历最大空气动压时刻，箭体表面形成可见的气动激波凝结云。' },
-      { t: 56, time: 'T+02:41', phase: '热分离点火', alt: 72,  vel: 5800,  bEng: 3,  sEng: 6, desc: '助推器关闭外圈 30 台发动机，星舰二级 6 台猛禽直接在镂空热分离环内点火，火焰向四周爆发！' },
-      { t: 74, time: 'T+02:48', phase: '助推器 180° 翻转', alt: 88,  vel: 6900,  bEng: 13, sEng: 6, desc: '星舰加速冲向轨道，超重助推器完成 180° 翻转并启动返航点火，准备飞回星际基地。' },
-      { t: 95, time: 'T+08:30', phase: 'SECO 入轨巡航', alt: 185, vel: 26800, bEng: 0,  sEng: 0, desc: '星舰二级发动机熄火，进入近地轨道滑行，下方呈现壮丽的蓝色地球弧线与稀薄大气辉光。' }
-    ];
 
     // ==================== 2. CINEMA PBR TEXTURES & TANGENT-SPACE NORMAL MAPS ====================
     function heightCanvasToNormalTex(hCanvas, strength = 2.6, repeatX = 1, repeatY = 1) {
@@ -5939,14 +6031,11 @@
     const mistPoints = new THREE.Points(mistGeo, mistMat);
     rocketRoot.add(mistPoints);
 
-    // ==================== 6. STATE & INTERACTION LOGIC ====================
-    let appMode = 'inspect'; // inspect | explode | launch | kids
-    let audience = 'eng';    // eng | kid
+    // ==================== 6. UNIFIED STATE & INTERACTION LOGIC (V7.2) ====================
     let activePart = 'overview';
+    let detailViewMode = 'stage'; // 'stage' | 'part'
     let explodeFactor = 0;
     let targetExplodeFactor = 0;
-    let launchProgress = 0;
-    let launchPlaying = false;
     let camTargetPos = new THREE.Vector3(...HERO_CAM_POS);
     let camTargetLook = new THREE.Vector3(...HERO_CAM_TARGET);
     let isCameraLerping = false;
@@ -5955,45 +6044,12 @@
     let olmOpacity = 1.0;
     let activeHudId = null;
     let kidsHotStaged = false;
+    let activeActionType = null;  // tracks active toggleable 3D effect (noseXray | reentry | frost | hotstage | rvacTest | gridfinInspect | raptor33Test)
 
     function flyTo(pos, target) {
       camTargetPos.set(...pos);
       camTargetLook.set(...target);
       isCameraLerping = true;
-    }
-
-    function updateInfoPanel() {
-      const d = PARTS_DATA[activePart];
-      document.getElementById('info-title').textContent = d.title;
-      document.getElementById('sheet-title').textContent = d.title;
-      document.getElementById('info-desc').textContent = audience === 'eng' ? d.eng : d.kid;
-      document.getElementById('info-specs').innerHTML = d.specs
-        .map(([k, v]) => `<div class="spec-item"><div class="spec-k">${k}</div><div class="spec-v">${v}</div></div>`)
-        .join('');
-      document.getElementById('info-subparts').innerHTML = d.subparts
-        .map(s => `<div class="subpart-item">${s}</div>`)
-        .join('');
-    }
-
-    function drawEngineDots(canvasId, count, activeCount, color) {
-      const c = document.getElementById(canvasId);
-      const ctx = c.getContext('2d');
-      ctx.clearRect(0, 0, c.width, c.height);
-      const cx = c.width / 2, cy = c.height / 2;
-      const rings = count === 33 ? [[20, 17], [10, 10], [3, 4]] : [[3, 13], [3, 5]];
-      let idx = 0;
-      rings.forEach(([n, r]) => {
-        for (let i = 0; i < n; i++) {
-          const a = (i / n) * Math.PI * 2;
-          const x = cx + Math.cos(a) * r;
-          const y = cy + Math.sin(a) * r;
-          ctx.beginPath();
-          ctx.arc(x, y, count === 33 ? 1.8 : 2.6, 0, Math.PI * 2);
-          ctx.fillStyle = idx < activeCount ? color : 'rgba(255,255,255,0.18)';
-          ctx.fill();
-          idx++;
-        }
-      });
     }
 
     function applyExplodeGeometry(e) {
@@ -6028,18 +6084,41 @@
       if (dockBtn) {
         dockBtn.classList.toggle('active', isOn);
         dockBtn.setAttribute('aria-pressed', String(isOn));
+        const span = dockBtn.querySelector('span');
+        if (span) span.textContent = isOn ? '合拢' : '展开';
       }
-      const kidsBtn = document.getElementById('btn-kids-explode');
-      if (kidsBtn) kidsBtn.setAttribute('aria-pressed', String(isOn));
+    }
+
+    function setReentryGlow(on) {
+      reentryPlasma.visible = on;
+      if (!on) {
+        reentryGlowMat.opacity = 0;
+        reentryLight.intensity = 0;
+      }
+      matTiles.emissive = new THREE.Color(on ? 0x9e1f08 : 0x000000);
+      matTiles.emissiveIntensity = on ? 0.34 : 0;
+      matTilesInstanced.emissive = new THREE.Color(on ? 0x9e1f08 : 0x000000);
+      matTilesInstanced.emissiveIntensity = on ? 0.38 : 0;
     }
 
     function applyExplode(val, instant = false) {
-      targetExplodeFactor = val;
-      if (instant) {
-        explodeFactor = val;
-        applyExplodeGeometry(val);
+      const clamped = Math.max(0, Math.min(1, val));
+      // Prevent conflict between reentry red-heat shader and exploded view
+      if (clamped > 0.05 && reentryPlasma.visible) {
+        setReentryGlow(false);
+        if (activeActionType === 'reentry') {
+          activeActionType = null;
+          kidsEffectOn = false;
+          if (typeof syncActionButton === 'function') syncActionButton();
+        }
       }
-      syncDockExplodeUI(val);
+      targetExplodeFactor = clamped;
+      kidsExplodeOn = clamped > 0.05;
+      if (instant) {
+        explodeFactor = clamped;
+        applyExplodeGeometry(clamped);
+      }
+      syncDockExplodeUI(clamped);
     }
 
     function setBoosterPlumes(activeCount, intensity = 0.72) {
@@ -6061,102 +6140,10 @@
       });
     }
 
-    function applyLaunchState(pct) {
-      launchProgress = pct;
-      let st = LAUNCH_STAGES[0];
-      for (let i = LAUNCH_STAGES.length - 1; i >= 0; i--) {
-        if (pct >= LAUNCH_STAGES[i].t) { st = LAUNCH_STAGES[i]; break; }
-      }
-      document.getElementById('hud-time').textContent = st.time;
-      document.getElementById('hud-phase').textContent = st.phase;
-      document.getElementById('launch-stage-name').textContent = `${st.time} ${st.phase}`;
-      document.getElementById('launch-pct').textContent = `${Math.round(pct)}%`;
-      document.getElementById('hud-alt').textContent = `${(st.alt * (0.85 + (pct % 15) * 0.01)).toFixed(1)} km`;
-      document.getElementById('hud-vel').textContent = `${Math.round(st.vel)} km/h`;
-      document.getElementById('hud-b-eng').textContent = `${st.bEng} / 33`;
-      document.getElementById('hud-s-eng').textContent = `${st.sEng} / 6`;
-
-      drawEngineDots('booster-dots', 33, st.bEng, '#ff7b3b');
-      drawEngineDots('ship-dots', 6, st.sEng, '#38bdf8');
-
-      // [SS-S4-3] Seamless Atmospheric Altitude Transition (Dawn -> Stratosphere -> Deep Space + Stars)
-      const spaceFactor = Math.max(0, Math.min(1, (pct - 12) / 58));
-      skyUniforms.uAltitude.value = spaceFactor;
-      starField.material.opacity = 0.22 + spaceFactor * 0.76;
-      scene.background = new THREE.Color().lerpColors(new THREE.Color(0x132036), new THREE.Color(0x020307), spaceFactor);
-      earthGroup.visible = pct > 28;
-      studioFloorGroup.visible = pct <= 25;
-      starbaseGroup.visible = pct <= 25;
-      olmClampTarget = pct > 4 ? 1 : 0;
-      sqdTargetAngle = pct > 2 ? -0.68 : 0;
-      // Dynamic fuel level drop in X-Ray tanks
-      updateFuelLevels(Math.max(0.08, 1 - Math.min(1, pct / 58) * 0.90), Math.max(0.18, 1 - Math.max(0, (pct - 56) / 44) * 0.78));
-
-      // Stage separation & booster flip
-      if (pct < 56) {
-        shipGroup.position.set(0, 71.5, 0);
-        boosterGroup.position.set(0, 0, 0);
-        boosterGroup.rotation.set(0, 0, 0);
-      } else {
-        const sep = Math.min(1, (pct - 56) / 28);
-        shipGroup.position.set(0, 71.5 + sep * 48, 0);
-        boosterGroup.position.set(sep * -12, -sep * 24, 0);
-        boosterGroup.rotation.z = sep * Math.PI;
-      }
-
-      setBoosterPlumes(st.bEng, 0.72);
-      setShipPlumes(st.sEng, 0.78);
-    }
-
-    function setAppMode(mode, isInitialBoot = false) {
-      if (typeof clearKidsState === 'function') clearKidsState();
-      appMode = mode;
-      document.querySelectorAll('#main-mode-group .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
-      const ci = document.getElementById('ctrl-inspect'); if (ci) ci.style.display = 'none';
-      document.getElementById('ctrl-explode').style.display = mode === 'explode' ? 'block' : 'none';
-      document.getElementById('ctrl-launch').style.display = mode === 'launch' ? 'block' : 'none';
-      document.getElementById('ctrl-kids').classList.toggle('visible', mode === 'kids');
-      document.getElementById('part-chips').parentElement.style.display = mode === 'kids' ? 'none' : 'block';
-      document.getElementById('info-card').style.display = mode === 'kids' ? 'none' : 'block';
-      document.getElementById('cam-bar').style.display = 'flex';
-      document.getElementById('telemetry-hud').classList.toggle('visible', mode === 'launch');
-
-      if (mode === 'explode') {
-        launchPlaying = false;
-        applyLaunchState(0);
-        const v = Number(document.getElementById('explode-slider').value) / 100;
-        applyExplode(v);
-        earthGroup.visible = false;
-        starbaseGroup.visible = true;
-        applyStarbaseLighting(currentLightingMode);
-        flyTo([56, 74, 122], [0, 64, 0]);
-      } else if (mode === 'launch') {
-        applyExplode(0, true);
-        applyLaunchState(Number(document.getElementById('launch-slider').value));
-        flyTo([58, 55, 118], [-6, 56, 0]);
-      } else if (mode === 'kids') {
-        launchPlaying = false;
-        if (typeof loadKidsStage === 'function') loadKidsStage(kidsStage, isInitialBoot);
-      }
-    }
-
-    // ==================== 7. UI EVENT LISTENERS ====================
-    document.querySelectorAll('#main-mode-group .seg-btn').forEach(btn => {
-      btn.addEventListener('click', () => setAppMode(btn.dataset.mode));
-    });
-
-    document.querySelectorAll('#audience-switch button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        audience = btn.dataset.aud;
-        document.querySelectorAll('#audience-switch button').forEach(b => b.classList.toggle('active', b === btn));
-        updateInfoPanel();
-      });
-    });
-
-    // [V7.0] Unified 3-Preset Cinematic Starbase Lighting & Atmospheric Controller (Golden Hour / South Texas Daylight / Pre-Launch Night Floodlights)
+    // ==================== 7. UI EVENT LISTENERS & LIGHTING ====================
     const LIGHTING_PRESETS = {
       golden: {
-        label: '日落',
+        label: '黄金日落',
         bg: 0x1b2438, fogColor: 0xd8935c, fogDensity: 0.00040,
         sunDir: [-0.76, 0.16, -0.52],
         topColor: 0x13264c, midColor: 0x7c4c5e, horColor: 0xf49b52,
@@ -6171,7 +6158,7 @@
         seaDeep: 0x0b1c30, seaShal: 0x1a4458, seaSpec: 1.55
       },
       day: {
-        label: '晴空',
+        label: '南德州晴空',
         bg: 0x7ab4e6, fogColor: 0xc2e2f8, fogDensity: 0.00030,
         sunDir: [0.64, 0.68, 0.56],
         topColor: 0x1556a6, midColor: 0x60a3dc, horColor: 0xd6edfc,
@@ -6186,7 +6173,7 @@
         seaDeep: 0x0a3456, seaShal: 0x1d687e, seaSpec: 1.25
       },
       night: {
-        label: '夜航',
+        label: '发射前夜航',
         bg: 0x040915, fogColor: 0x152c4a, fogDensity: 0.00048,
         sunDir: [-0.48, 0.56, -0.64],
         topColor: 0x040a18, midColor: 0x0b1d38, horColor: 0x1a3354,
@@ -6257,15 +6244,12 @@
       megaBayGlassMat.color.setRGB(...p.bayGlass);
       starField.material.opacity = mode === 'night' ? 0.85 : (mode === 'golden' ? 0.14 : 0.0);
 
-      // Sync UI buttons (side panel + topbar cycle button)
-      document.querySelectorAll('#env-switch button').forEach(b => b.classList.toggle('active', b.dataset.env === mode));
-      const topLbl = document.getElementById('btn-lighting-lbl');
-      if (topLbl) topLbl.textContent = p.label;
-      const topBtn = document.getElementById('btn-lighting');
-      if (topBtn) {
-        topBtn.classList.toggle('active', mode !== 'day');
-        topBtn.setAttribute('aria-pressed', String(mode !== 'day'));
-      }
+      // Sync right-panel 3-preset environment switch
+      document.querySelectorAll('#env-switch button').forEach(b => {
+        const isAct = b.dataset.env === mode;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-pressed', String(isAct));
+      });
     }
 
     document.querySelectorAll('#env-switch button').forEach(btn => {
@@ -6275,15 +6259,6 @@
       });
     });
 
-    const btnLighting = document.getElementById('btn-lighting');
-    if (btnLighting) {
-      const cycleOrder = ['golden', 'day', 'night'];
-      btnLighting.addEventListener('click', () => {
-        const next = cycleOrder[(cycleOrder.indexOf(currentLightingMode) + 1) % cycleOrder.length];
-        starbaseGroup.visible = true;
-        applyStarbaseLighting(next);
-      });
-    }
     window.__applyStarbaseLighting = applyStarbaseLighting;
     window.__starshipV7 = {
       setCam: (pos, target) => {
@@ -6320,98 +6295,24 @@
       renderer.shadowMap.enabled = cinematicQuality;
     });
 
-    document.getElementById('frost-slider').addEventListener('input', (e) => {
-      const v = Number(e.target.value);
-      document.getElementById('frost-val').textContent = `${v}%`;
-      matFrost.opacity = (v / 100) * 0.72;
-      mistMat.opacity = (v / 100) * 0.22;
-    });
-
-    document.getElementById('btn-xray').addEventListener('click', (e) => {
-      const on = !xrayGroup.visible;
+    function toggleTankXray(forceState) {
+      const on = typeof forceState === 'boolean' ? forceState : !xrayGroup.visible;
       xrayGroup.visible = shipXray.visible = pezBayGroup.visible = on;
       pezDoorTarget = on ? 1.15 : 0;
       matSteel.transparent = on;
       matSteel.opacity = on ? 0.22 : 1.0;
       matSteel.depthWrite = !on;
       matSteel.needsUpdate = true;
-      e.currentTarget.classList.toggle('active', on);
-      e.currentTarget.setAttribute('aria-pressed', String(on));
       const topXray = document.getElementById('btn-top-xray');
       if (topXray) {
         topXray.classList.toggle('active', on);
         topXray.setAttribute('aria-pressed', String(on));
       }
-    });
-
-    document.getElementById('btn-scale').addEventListener('click', (e) => {
-      scaleGroup.visible = !scaleGroup.visible;
-      e.currentTarget.classList.toggle('active', scaleGroup.visible);
-      e.currentTarget.setAttribute('aria-pressed', String(scaleGroup.visible));
-    });
+    }
 
     document.getElementById('explode-slider').addEventListener('input', (e) => {
       const v = Number(e.target.value);
-      document.getElementById('explode-val').textContent = `${v}%`;
       applyExplode(v / 100);
-    });
-    document.getElementById('btn-exp-0').addEventListener('click', () => {
-      document.getElementById('explode-slider').value = 0;
-      document.getElementById('explode-val').textContent = '0%';
-      applyExplode(0);
-    });
-    document.getElementById('btn-exp-100').addEventListener('click', () => {
-      document.getElementById('explode-slider').value = 100;
-      document.getElementById('explode-val').textContent = '100%';
-      applyExplode(1);
-    });
-
-    document.getElementById('launch-slider').addEventListener('input', (e) => {
-      applyLaunchState(Number(e.target.value));
-    });
-    document.getElementById('btn-play-launch').addEventListener('click', (e) => {
-      launchPlaying = !launchPlaying;
-      e.currentTarget.textContent = launchPlaying ? '暂停播放' : '播放发射';
-    });
-    document.getElementById('btn-reset-launch').addEventListener('click', () => {
-      launchPlaying = false;
-      document.getElementById('btn-play-launch').textContent = '播放发射';
-      document.getElementById('launch-slider').value = 0;
-      applyLaunchState(0);
-    });
-    document.querySelectorAll('#ctrl-launch .chip').forEach(c => {
-      c.addEventListener('click', () => {
-        const t = Number(c.dataset.t);
-        document.getElementById('launch-slider').value = t;
-        applyLaunchState(t);
-      });
-    });
-
-    // Part selection
-    document.querySelectorAll('#part-chips .chip').forEach(c => {
-      c.addEventListener('click', () => {
-        activePart = c.dataset.part;
-        document.querySelectorAll('#part-chips .chip').forEach(x => x.classList.toggle('active', x === c));
-        updateInfoPanel();
-        const cam = PARTS_DATA[activePart].cam;
-        flyTo(cam.pos, cam.target);
-      });
-    });
-
-    // Bottom Camera Pills
-    document.querySelectorAll('#cam-bar .pill').forEach(p => {
-      p.addEventListener('click', () => {
-        document.querySelectorAll('#cam-bar .pill').forEach(x => x.classList.toggle('active', x === p));
-        const k = p.dataset.cam;
-        activePart = (k === 'raptors33') ? 'raptors33' : (k === 'full' ? 'overview' : (PARTS_DATA[k] ? k : 'overview'));
-        controls.autoRotate = false;
-        if (k === 'full') flyTo(HERO_CAM_POS, HERO_CAM_TARGET);
-        else if (k === 'raptors33') flyTo([8.5, -13.5, 11.5], [0, 0.4, 0]);
-        else if (k === 'tiles') flyTo([12.5, 96, 9.5], [1.2, 95, 1.0]);
-        else if (k === 'hotstage') flyTo([14, 71, 15], [0, 71, 0]);
-        else if (k === 'gridfins') flyTo([18, 66, 18], [0, 65, 0]);
-        else if (k === 'onboard') flyTo([6.8, 116, 6.8], [0, 52, -14]);
-      });
     });
 
     // Mobile Bottom Sheet Toggle
@@ -6445,7 +6346,7 @@
       }
     }
 
-    // Raycaster for 3D clicking
+    // Raycaster for 3D clicking (syncs bottom dock + right panel details)
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
     let downPos = { x: 0, y: 0 };
@@ -6463,11 +6364,7 @@
         let obj = hits[0].object;
         while (obj && !obj.userData.part) obj = obj.parent;
         if (obj && obj.userData.part && PARTS_DATA[obj.userData.part]) {
-          activePart = obj.userData.part;
-          document.querySelectorAll('#part-chips .chip').forEach(x => x.classList.toggle('active', x.dataset.part === activePart));
-          updateInfoPanel();
-          const cam = PARTS_DATA[activePart].cam;
-          flyTo(cam.pos, cam.target);
+          if (typeof selectPart === 'function') selectPart(obj.userData.part);
         }
       }
     });
@@ -6874,91 +6771,96 @@
     const KIDS_STAGES = [
       {
         badge: '第 1 关 / 5 · 气动激波与头部平衡',
-        title: '探秘“火箭脑袋”',
-        desc: '这是星舰最顶端的流线型“不锈钢尖脑袋”，足足有 6 层楼那么高！当它以超过 20 倍音速冲回地球大气层时，圆润的鼻锥能把炽热的空气推开形成保护性“气动激波”。脑袋里面藏着超级巨大的星链“吐司盒”货舱，最尖端还秘密藏着两个着陆专用小油箱（Header Tanks）！',
-        cta: '聚焦鼻锥头部副储箱', ctaOn: '恢复鼻锥环绕视角',
+        prog: 'L1 / 5',
+        partKey: 'nose',
+        title: '鼻锥、头部副储箱与载荷舱',
+        desc: '6 层楼高的流线型 304L 不锈钢鼻锥在 20+ 倍音速冲回大气层时，能推开灼热空气形成保护性气动激波。内部藏有容积超 1,000 m³ 的“吐司盒”星链载荷舱，最尖端更密闭安置着两枚液氧/甲烷着陆副储箱（Header Tanks），如同杂技平衡杆在降落翻转时稳住全箭重心。',
+        action: { type: 'noseXray', label: '聚焦透视鼻锥头部副储箱', labelOn: '关闭鼻锥透视' },
         specs: [
           ['载荷舱容积', '> 1,000 m³'], ['单次运载力', '100–150 吨'],
           ['再入速度', '20+ 倍音速'], ['外壳材质', '304L 航空不锈钢']
         ],
-        facts: [
-          '<strong>太空吐司面包机</strong>：星舰侧面的窄长舱门打开后，能像吐司面包机一样，把一颗颗扁平的星链卫星排着队“吐”进太空。',
-          '<strong>尖端里的隐形平衡杆</strong>：快落地时大油箱几乎空了，全靠鼻锥最顶端的两个小副储箱压住重心，火箭才不会在空中“翻跟头”。',
-          '<strong>比大客机还宽敞</strong>：这颗“火箭脑袋”内部空间比一整栋三层小别墅还要大，未来能装下 100 名宇航员飞往月球和火星！'
+        highlights: [
+          '<strong>太空“吐司盒”释放门</strong>：侧面窄长舱门可像吐司面包机一样逐片释放扁平星链卫星，同时最小化壳体开孔削弱。',
+          '<strong>头部副储箱配重</strong>：主储箱接近耗尽时，鼻锥顶端的独立低温副储箱前移重心并供给着陆推力，防止箭体失稳。',
+          '<strong>深空载人空间</strong>：内部加压容积超过一栋三层小别墅，规划面向月球轨道与火星多行星客运任务。'
         ],
-        dadTip: '先指着鼻锥问宝贝：“你猜这么大一艘飞船，为什么还要在头顶藏两个迷你小油箱？”再点下方「爆炸透视视图」，带他亲眼看到鼻锥里面发蓝光的小球（头部副储箱）——就像杂技演员手里用来保持平衡的杆子！',
         camPos: [30, 114, 48], camTarget: [2, 104, 0], explodeCam: [[48, 108, 84], [2, 100, 0]], orbitSpeed: 0.1,
         svg: '<svg viewBox="0 0 320 92" style="width:100%;height:84px;"><path d="M 24 46 Q 50 10 120 8" fill="none" stroke="#2EC4A6" stroke-width="2" stroke-dasharray="4 3"/><path d="M 24 46 Q 50 82 120 84" fill="none" stroke="#2EC4A6" stroke-width="2" stroke-dasharray="4 3"/><path d="M 48 46 Q 95 16 190 18 L 300 18 L 300 74 L 190 74 Q 95 76 48 46 Z" fill="rgba(243,244,242,0.08)" stroke="rgba(243,244,242,0.42)" stroke-width="1.5"/><circle cx="98" cy="46" r="13" fill="#2EC4A6" fill-opacity="0.55" stroke="#2EC4A6"/><text x="74" y="72" fill="#2EC4A6" font-size="12" font-weight="600">头部副储箱</text><rect x="142" y="28" width="84" height="36" fill="#D9A74A" fill-opacity="0.16" stroke="#D9A74A" stroke-dasharray="3 2"/><text x="152" y="50" fill="#D9A74A" font-size="12" font-weight="600">星链载荷舱</text><text x="10" y="16" fill="#2EC4A6" font-size="12">20+倍音速激波</text></svg>'
       },
       {
         badge: '第 2 关 / 5 · 1,430°C 隔热黑科技',
-        title: '战甲隔热盾：六边形陶瓷瓦',
-        desc: '星舰从太空冲回地球时，机身会和空气剧烈摩擦变成一颗耀眼的“大火球”，温度高达 1,430°C（比火山岩浆还要烫）！所以星舰肚皮上整齐贴了约 18,000 块黑色六边形二氧化硅陶瓷瓦，给火箭穿上一层刀枪不入的超级防火战甲。',
-        cta: '模拟再入大气层红热特效', ctaOn: '退出再入红热特效',
+        prog: 'L2 / 5',
+        partKey: 'tiles',
+        title: '陶瓷隔热盾：18,000 块六边形瓦',
+        desc: '星舰从轨道重返地球时与大气剧烈摩擦化作炽热火球，迎风面承受高达 1,430°C（高于火山岩浆）的等离子体热流。全箭迎风面机械卡扣约 18,000 块黑色六边形二氧化硅陶瓷隔热瓦，蜂巢结构彻底打断直线砖缝，底层另铺白色陶瓷纤维隔热毡作为二次防烧穿屏障。',
+        action: { type: 'reentry', label: '模拟再入大气层红热特效', labelOn: '退出再入红热特效' },
         specs: [
           ['隔热瓦总数', '~18,000 块'], ['最高耐温', '1,430 °C'],
           ['固定方式', '机械销钉卡扣'], ['双层防护', '陶瓷瓦 + 隔热毡']
         ],
-        facts: [
-          '<strong>为什么是六边形？</strong>：如果用正方形砖块，砖缝会连成一条直线，高温火焰就会顺着直线缝隙钻进去；六边形蜂巢结构把每条缝都拐弯打断了！',
-          '<strong>像乐高一样咔哒扣上</strong>：以前的航天飞机需要用胶水一块块粘瓦片，星舰改成了金属小销钉，机器人咔哒一声就能扣上去，而且留有热胀冷缩微缝。',
-          '<strong>摸起来神奇的超轻砖</strong>：这种特种陶瓷瓦散热极快，刚从火炉里拿出来几秒钟，用手捏住边角竟然不会烫伤，底下还有一层白色陶瓷纤维“防火棉被”！'
+        highlights: [
+          '<strong>六边形蜂巢断缝</strong>：相比正方形砖块，六边形让每条接缝都拐弯折断，阻止高温等离子体顺直缝钻入钢壳。',
+          '<strong>机械销钉秒级换新</strong>：摒弃传统胶水粘贴，机器人可直接将隔热瓦咔哒扣在不锈钢销钉上并预留热膨胀微缝。',
+          '<strong>超低导热陶瓷基体</strong>：特种二氧化硅瓦散热极快，配合底层白色耐高温纤维毡构成航班级可复用防热体系。'
         ],
-        dadTip: '问问宝贝：“如果用正方形磁砖拼墙，缝隙是不是直的？那换成六边形蜂巢呢？”点击上方红热按钮看星舰冲入大气层的火焰，再点「爆炸透视视图」把整片黑色隔热盾掀开给孩子看！',
         camPos: [30, 96, 48], camTarget: [2, 92, 0], explodeCam: [[48, 98, 86], [2, 92, 0]], orbitSpeed: 0.08,
         svg: '<svg viewBox="0 0 320 92" style="width:100%;height:84px;"><path d="M 16 14 L 304 14" stroke="#D9A74A" stroke-width="2.5" stroke-dasharray="8 5"/><text x="74" y="10" fill="#D9A74A" font-size="12" font-weight="600">1,430°C 再入等离子体热流</text><rect x="24" y="24" width="82" height="20" fill="rgba(243,244,242,0.08)" stroke="#D9A74A"/><rect x="118" y="24" width="82" height="20" fill="rgba(243,244,242,0.08)" stroke="#D9A74A"/><rect x="212" y="24" width="82" height="20" fill="rgba(243,244,242,0.08)" stroke="#D9A74A"/><text x="42" y="37" fill="#F3F4F2" font-size="12">六边形陶瓷瓦</text><text x="136" y="37" fill="#F3F4F2" font-size="12">六边形陶瓷瓦</text><text x="230" y="37" fill="#F3F4F2" font-size="12">六边形陶瓷瓦</text><line x1="65" y1="44" x2="65" y2="64" stroke="#2EC4A6" stroke-width="2"/><line x1="159" y1="44" x2="159" y2="64" stroke="#2EC4A6" stroke-width="2"/><line x1="253" y1="44" x2="253" y2="64" stroke="#2EC4A6" stroke-width="2"/><rect x="16" y="64" width="288" height="18" fill="rgba(46,196,166,0.16)" stroke="#2EC4A6"/><text x="82" y="76" fill="#F3F4F2" font-size="12" font-weight="600">304L 不锈钢箭体 + 机械销钉</text></svg>'
       },
       {
         badge: '第 3 关 / 5 · 超低温推进剂心脏',
-        title: '钢铁巨人的心脏：双储箱与白霜',
-        desc: '星舰全身 90% 的重量都是燃料！它没有单独在里面套油桶，而是直接把 304L 不锈钢箭体焊接成巨大的低温储箱——蓝色的是零下 183°C 液氧，橙色的是零下 161°C 液态甲烷。加满燃料时，冰冷的钢铁外壳会瞬间结出一层雪白的冰霜！',
-        cta: '一键加满低温白霜', ctaOn: '退去白霜（查看金属外壳）',
+        prog: 'L3 / 5',
+        partKey: 'overview',
+        title: '低温双储箱与液氧/甲烷白霜',
+        desc: '星舰起飞质量中约 90% 是超低温液体推进剂（总计约 4,900 吨，相当于 800 多头成年非洲象）。304L 不锈钢箭体本身即是共底焊接承力储箱，内部封装 -183°C 液氧与 -161°C 液态甲烷，加注瞬间空气水汽在钢壳外凝结出厚重白霜并伴随持续低温泄压白雾。',
+        action: { type: 'frost', label: '一键加满低温白霜（-183°C）', labelOn: '退去白霜（查看金属外壳）' },
         specs: [
           ['液氧温度', '-183 °C'], ['液态甲烷', '-161 °C'],
           ['全箭推进剂', '~4,900 吨'], ['共底隔舱', '双储箱一体焊接']
         ],
-        facts: [
-          '<strong>比冰箱冷冻室冷 10 倍</strong>：家里冷冻室大概 -18°C，星舰肚子里的液氧冷到 -183°C，空气里的水蒸气一碰到箭体就立刻冻成“大雪糕”！',
-          '<strong>为什么要烧甲烷？</strong>：以前火箭常用煤油，烧完会留下黑烟堵住发动机；甲烷烧完超级干净，而且以后飞到火星，还能用火星空气和冰水自己造甲烷回家！',
-          '<strong>装满 800 头大象的燃料</strong>：全箭加注接近 4,900 吨超低温液体推进剂，相当于 800 多头成年非洲象的重量，但几分钟内就能全部燃烧完把火箭送入太空。'
+        highlights: [
+          '<strong>深冷结霜物理现象</strong>：液氧温度比家用冷冻室低 10 倍，低温通过 4 mm 钢壁传导令箭体瞬间披上雪白冰霜。',
+          '<strong>清洁甲烷与火星原位制取</strong>：甲烷燃烧几乎不产生积碳结焦，便于猛禽发动机反复复用，更可利用火星水冰与二氧化碳就地合成返程燃料。',
+          '<strong>点击顶栏「透视」</strong>：可随时将不锈钢蒙皮转为半透明，直观查看上下两级蓝色液氧箱与橙色甲烷箱。'
         ],
-        dadTip: '点下方「爆炸透视视图」立刻透视看蓝色的液氧箱和橙色的甲烷箱，再问宝贝：“如果以后我们飞去火星没油了怎么办？”告诉他：星舰喝的甲烷可以在火星上就地生产，是个能自己“找油喝”的火箭！',
         camPos: [56, 64, 112], camTarget: [4, 58, 0], explodeCam: [[66, 72, 132], [4, 64, 0]], orbitSpeed: 0.09,
         svg: '<svg viewBox="0 0 320 92" style="width:100%;height:84px;"><rect x="14" y="18" width="112" height="46" fill="#2EC4A6" fill-opacity="0.18" stroke="#2EC4A6"/><text x="32" y="40" fill="#2EC4A6" font-size="12" font-weight="600">助推液氧箱</text><text x="40" y="54" fill="#C8D0CD" font-size="12">-183°C LOX</text><rect x="132" y="18" width="78" height="46" fill="#D9A74A" fill-opacity="0.18" stroke="#D9A74A"/><text x="142" y="40" fill="#D9A74A" font-size="12" font-weight="600">助推甲烷箱</text><text x="144" y="54" fill="#F3F4F2" font-size="12">-161°C CH4</text><rect x="216" y="22" width="44" height="38" fill="#D9A74A" fill-opacity="0.16" stroke="#D9A74A"/><text x="222" y="44" fill="#D9A74A" font-size="12">二级CH4</text><rect x="264" y="22" width="44" height="38" fill="#2EC4A6" fill-opacity="0.16" stroke="#2EC4A6"/><text x="270" y="44" fill="#2EC4A6" font-size="12">二级LOX</text><text x="68" y="82" fill="#8E9A96" font-size="12">304L 不锈钢冷轧焊接储箱 · 加注瞬间结白霜</text></svg>'
       },
       {
         badge: '第 4 关 / 5 · 33 台猛禽与热分离',
-        title: '引擎集群与热分离大戏',
-        desc: '超重助推器底部密密麻麻排了 33 台猛禽发动机（外圈 20 台 + 中圈 10 台 + 中心 3 台），总推力高达 7,590 吨！两节火箭中间还装了一圈“镂空透气脖子”（热分离环）：分开时，上面的星舰不等完全脱离就直接点火，火焰会从镂空窗口向四周狂喷！',
-        cta: '演示热分离拆解与二级点火', ctaOn: '合体复位（关闭热分离）',
+        prog: 'L4 / 5',
+        partKey: 'hotstage',
+        title: '33 猛禽集群、热分离环与网格翼',
+        desc: '超重助推器底部密排 33 台全流量分级燃烧猛禽发动机（外圈 20 台固定 + 内圈 13 台矢量），总推力高达 7,590 吨。两级之间装有斜向人字桁架镂空热分离环：分离瞬间二级 6 台猛禽直接点火，高温尾焰经镂空窗口向四周泄压，避免断推并带来约 10% 运力增益。',
+        action: { type: 'hotstage', label: '演示热分离拆解与二级点火', labelOn: '合体复位（关闭热分离）' },
         specs: [
           ['助推器猛禽', '33 台 (20+10+3)'], ['起飞总推力', '7,590 吨'],
           ['二级猛禽', '3 海平面 + 3 真空'], ['热分离增益', '+10% 运载能力']
         ],
-        facts: [
-          '<strong>33 台发动机排成三圈向日葵</strong>：外圈 20 台固定不动负责拼命往上推；内圈 13 台像灵活的脚踝一样可以左右摆动，负责控制方向和降落刹车！',
-          '<strong>为什么中间要做镂空窗户？</strong>：二级火箭在还没分开时直接点火叫“热分离”，能一直保持加速不掉速，斜着的镂空桁架正好让喷出来的火焰向四周排走。',
-          '<strong>4 片 3 吨重的“大华夫饼”</strong>：热分离环正下方是 4 片整体锻造的不锈钢网格翼，助推器超音速冲回地球时，空气穿过格子就能精准掌控方向！'
+        highlights: [
+          '<strong>同心圆引擎集群</strong>：外圈 20 台猛禽专注极限推举，内圈 13 台像灵活脚踝一样矢量摆动控姿与反推着陆。',
+          '<strong>镂空桁架侧喷排焰</strong>：顶部耐热钢穹顶保护助推器储箱，斜向桁架在承受数千吨推力的同时允许二级火焰 360° 喷出。',
+          '<strong>4 片 3 吨锻造网格翼</strong>：紧邻热分离环下方，返航超音速下落时像方向盘一样将 71 米箭体精准对准发射塔。'
         ],
-        dadTip: '点击下方「爆炸透视视图」或上方「演示热分离」，画面会浮现每个部件的 HUD 标签！可以考考孩子：“你能找到 33 台猛禽集群、镂空热分离环和大华夫饼网格翼吗？”点一下标签镜头就会自动飞过去！',
         camPos: [38, 66, 68], camTarget: [3, 62, 0], explodeCam: [[56, 70, 108], [4, 66, 0]], orbitSpeed: 0.1,
         svg: '<svg viewBox="0 0 320 92" style="width:100%;height:84px;"><circle cx="66" cy="44" r="34" fill="rgba(243,244,242,0.05)" stroke="rgba(243,244,242,0.35)" stroke-width="1.4"/><circle cx="66" cy="44" r="26" fill="none" stroke="#2EC4A6" stroke-width="4.5" stroke-dasharray="3.5 4.7"/><circle cx="66" cy="44" r="15" fill="none" stroke="#D9A74A" stroke-width="4.5" stroke-dasharray="4 5.4"/><circle cx="66" cy="40" r="3" fill="#D9A74A"/><circle cx="62" cy="48" r="3" fill="#D9A74A"/><circle cx="70" cy="48" r="3" fill="#D9A74A"/><text x="28" y="88" fill="#C8D0CD" font-size="12">33台猛禽(20+10+3)</text><rect x="190" y="8" width="54" height="24" fill="rgba(243,244,242,0.12)" stroke="rgba(243,244,242,0.42)"/><text x="199" y="23" fill="#F3F4F2" font-size="12">星舰二级</text><path d="M 217 32 L 217 48 M 217 44 L 165 50 M 217 44 L 269 50" stroke="#D9A74A" stroke-width="3" stroke-linecap="round"/><rect x="190" y="38" width="54" height="14" fill="none" stroke="#D9A74A" stroke-dasharray="3 2"/><rect x="190" y="54" width="54" height="24" fill="rgba(243,244,242,0.08)" stroke="rgba(243,244,242,0.3)"/><text x="194" y="69" fill="#C8D0CD" font-size="12">超重助推器</text><text x="162" y="88" fill="#D9A74A" font-size="12">火焰经镂空环侧喷</text></svg>'
       },
       {
         badge: '第 5 关 / 5 · 终极任务 + 双屏大结局',
-        title: '火箭发射大冒险 + 双屏大结局',
-        desc: '终极发射时刻到啦！让孩子亲手按下「3-2-1 点火发射」，右侧面板会自动收起进入全屏影院模式！高空分离后画面自动切为无遮挡左右双屏——左侧星舰在蓝色地球上方巡航，右侧超重助推器反推降落并被“大筷子”稳稳接住！',
-        cta: '3-2-1 点火发射', ctaOn: '再发射一次',
+        prog: 'L5 / 5',
+        partKey: 'overview',
+        title: '全流程点火发射与筷子捕抓回收',
+        desc: '按下「3-2-1 点火发射」启动全流程飞行仿真：右侧面板自动隐身进入全屏影院视角，33 台猛禽伴随水冷喷淋蒸汽腾空而起，高空完成热分离后切为左右双屏——左侧星舰在蓝色地球上方入轨巡航，右侧 71 米超重助推器反推悬停并被发射塔“大筷子”夹臂稳稳接住。',
+        action: { type: 'launch', label: '3-2-1 点火发射 + 筷子捕抓', labelOn: '再发射一次' },
         specs: [
-          ['全箭总高', '123.1 米 (40层楼)'], ['回收方式', '发射塔“大筷子”捕获'],
-          ['助推器高', '71 米 (20层楼)'], ['目标航程', '近地轨道 · 月球 · 火星']
+          ['全箭总高', '123.1 m (40层楼)'], ['回收方式', '发射塔“大筷子”捕获'],
+          ['助推器高', '71.0 m (20层楼)'], ['目标航程', '近地轨道 · 月球 · 火星']
         ],
-        facts: [
-          '<strong>用“大筷子”夹住 20 层楼！</strong>：超重助推器没有起落架，返航时靠发动机精准悬停，把身体两侧的两个小挂钩稳稳搭在发射塔的巨型机械臂上！',
-          '<strong>像坐飞机一样坐火箭</strong>：以前的火箭飞完就掉进海里报废了，星舰和助推器都能 100% 回收，加完燃料很快就能再次起飞，去太空的成本大大降低！',
-          '<strong>在太空看蓝色地球</strong>：入轨后星舰的发动机全部熄火，在寂静的深空里无声滑行，窗外就是散发着幽蓝大气辉光的美丽地球！'
+        highlights: [
+          '<strong>“筷子夹火箭”免着陆腿</strong>：超重助推器取消沉重起落架，返航精准悬停将两侧钛合金挂钩落入 Mechazilla 夹臂。',
+          '<strong>两级 100% 快速复用</strong>：助推器捕获后可直接重新堆叠加注，将航天发射向航班化频率与极低成本推进。',
+          '<strong>双屏轨道与着陆同步</strong>：分屏直观呈现二级近地轨道地球弧线巡航与一级星际基地塔架回收的完整闭环。'
         ],
-        dadTip: '让孩子伸出手指和你一起大声倒数“3——2——1”按下点火按钮！面板会自动隐身留出全屏，分屏出现后指着左右两边告诉他：“左边哥哥飞去太空看蓝色地球，右边弟弟倒着飞回家，正要被大筷子稳稳夹住啦！”',
         camPos: [68, 58, 138], camTarget: [0, 56, 0], explodeCam: [[72, 72, 146], [4, 64, 0]], orbitSpeed: 0.05,
         svg: '<svg viewBox="0 0 320 92" style="width:100%;height:84px;"><path d="M 8 82 Q 160 58 312 82" fill="none" stroke="#2EC4A6" stroke-width="2"/><rect x="36" y="42" width="10" height="34" fill="rgba(243,244,242,0.18)" stroke="rgba(243,244,242,0.45)"/><line x1="46" y1="50" x2="58" y2="50" stroke="#D9A74A" stroke-width="2.5"/><text x="18" y="90" fill="#D9A74A" font-size="12">大筷子捕获</text><path d="M 52 74 Q 100 14 158 18" fill="none" stroke="#D9A74A" stroke-width="2" stroke-dasharray="4 2"/><path d="M 145 24 Q 104 38 56 50" fill="none" stroke="#B48332" stroke-width="1.8" stroke-dasharray="3 2"/><path d="M 158 18 Q 225 14 295 34" fill="none" stroke="#2EC4A6" stroke-width="2"/><text x="196" y="16" fill="#2EC4A6" font-size="12" font-weight="600">星舰入轨巡航 →</text></svg>'
       }
@@ -7050,8 +6952,7 @@
 
     function openHudDetail(def) {
       activeHudId = def.id;
-      if (PARTS_DATA[def.id]) activePart = def.id;
-      else if (def.id === 'raptors33') activePart = 'raptors33';
+      if (PARTS_DATA[def.id]) selectPart(def.id, { fly: false });
       hudNodes.forEach(n => n.el.classList.toggle('active', n.def.id === def.id));
       document.getElementById('hud-detail-badge').textContent = def.badge;
       document.getElementById('hud-detail-title').textContent = def.name;
@@ -7088,7 +6989,7 @@
     });
 
     function updateHudLabels() {
-      const show = ((appMode === 'kids' && kidsExplodeOn && kidsLaunchPhase === 'idle') || (appMode === 'explode' && explodeFactor > 0.15));
+      const show = (explodeFactor > 0.15 && kidsLaunchPhase === 'idle');
       hudLayer.style.display = show ? 'block' : 'none';
       if (!show) {
         if (activeHudId) closeHudDetail();
@@ -7107,7 +7008,6 @@
         if (x < 10 || x > rightLimit || y < 64 || y > H - 24) {
           el.style.opacity = '0'; el.style.pointerEvents = 'none'; return;
         }
-        // Zero-occlusion vertical separation for tags on the same side
         const bucket = def.side === 'left' ? placedLeft : placedRight;
         for (let tries = 0; tries < 6; tries++) {
           const hit = bucket.find(py => Math.abs(py - y) < 46);
@@ -7127,12 +7027,6 @@
     let kidsStage = 0, kidsMaxReached = 0, kidsEffectOn = false, kidsExplodeOn = false;
     let kidsLaunchPhase = 'idle', kidsLaunchT = 0, kidsTimers = [];
 
-    function syncKidsTools() {
-      const be = document.getElementById('btn-kids-explode');
-      be.classList.toggle('active', kidsExplodeOn);
-      be.textContent = kidsExplodeOn ? '收起爆炸图与透视' : '爆炸透视视图 + HUD 部件标签';
-    }
-
     function updateFuelLevels(boosterFrac, shipFrac) {
       const bf = Math.max(0.05, Math.min(1.0, boosterFrac));
       const sf = Math.max(0.05, Math.min(1.0, shipFrac));
@@ -7146,31 +7040,70 @@
       sCh4Liquid.position.y = 17.9 + 5.1 * sf;
     }
 
-    function setKidsExplode(on) {
-      kidsExplodeOn = on;
-      applyExplode(on ? 0.78 : 0);
-      xrayGroup.visible = shipXray.visible = pezBayGroup.visible = on;
-      pezDoorTarget = on ? 1.15 : 0;
-      matSteel.transparent = on;
-      matSteel.opacity = on ? 0.22 : 1.0;
-      matSteel.depthWrite = !on;
-      matSteel.needsUpdate = true;
+    function getCurrentActionSpec() {
+      if (detailViewMode === 'part' && PARTS_DATA[activePart]) {
+        return PARTS_DATA[activePart].action;
+      }
+      return KIDS_STAGES[kidsStage].action;
+    }
 
-      const st = KIDS_STAGES[kidsStage];
-      if (on) {
+    function syncActionButton() {
+      const btn = document.getElementById('btn-stage-action');
+      if (!btn) return;
+      const act = getCurrentActionSpec();
+      const isOn = activeActionType === act.type && kidsEffectOn;
+      btn.textContent = isOn ? act.labelOn : act.label;
+      btn.className = 'kids-cta' + (act.type === 'launch' ? ' launch' : (isOn ? ' on' : ''));
+      btn.setAttribute('aria-pressed', String(isOn));
+    }
+
+    function renderUnifiedDetail() {
+      const isPart = detailViewMode === 'part' && PARTS_DATA[activePart];
+      const item = isPart ? PARTS_DATA[activePart] : KIDS_STAGES[kidsStage];
+      const diagramSvg = isPart ? KIDS_STAGES[item.diagramIdx ?? 0].svg : item.svg;
+
+      document.getElementById('detail-context-badge').textContent = item.badge;
+      document.getElementById('detail-prog-badge').textContent = item.prog;
+      document.getElementById('detail-title').textContent = item.title;
+      document.getElementById('detail-desc').textContent = item.desc;
+      document.getElementById('detail-specs').innerHTML = item.specs
+        .map(([k, v]) => `<div class="spec-item"><div class="spec-k">${k}</div><div class="spec-v">${v}</div></div>`)
+        .join('');
+      document.getElementById('detail-highlights').innerHTML = item.highlights
+        .map(h => `<div class="detail-highlight-item">${h}</div>`)
+        .join('');
+      document.getElementById('detail-diagram').innerHTML = diagramSvg;
+      document.getElementById('sheet-title').textContent = item.title;
+
+      const prevBtn = document.getElementById('btn-stage-prev');
+      const nextBtn = document.getElementById('btn-stage-next');
+      if (prevBtn) prevBtn.disabled = kidsStage === 0;
+      if (nextBtn) nextBtn.textContent = kidsStage === 4 ? '回到第 1 关' : '下一关';
+
+      syncActionButton();
+    }
+
+    function syncBottomDockPills(partKey) {
+      document.querySelectorAll('#cam-bar .pill[data-part]').forEach(p => {
+        const isAct = p.dataset.part === partKey;
+        p.classList.toggle('active', isAct);
+        p.setAttribute('aria-pressed', String(isAct));
+      });
+    }
+
+    function selectPart(partKey, { fly = true } = {}) {
+      if (!PARTS_DATA[partKey]) return;
+      if (kidsLaunchPhase !== 'idle') clearKidsState();
+      activePart = partKey;
+      detailViewMode = 'part';
+      syncBottomDockPills(partKey);
+      renderUnifiedDetail();
+      if (fly) {
         controls.autoRotate = false;
-        flyTo(st.explodeCam[0], st.explodeCam[1]);
-      } else {
-        controls.autoRotate = true;
-        controls.autoRotateSpeed = st.orbitSpeed * 2.5;
-        flyTo(st.camPos, st.camTarget);
+        const cam = PARTS_DATA[partKey].cam;
+        flyTo(cam.pos, cam.target);
       }
-      if (kidsStage === 3 && !on) {
-        kidsEffectOn = false;
-        setShipPlumes(0, 0);
-        syncKidsBtn();
-      }
-      syncKidsTools();
+      SoundFX.chime(520);
     }
 
     // Deep-Space Orbital Speed-Mote Streaks (visible around Ship during split-screen cruise)
@@ -7196,6 +7129,7 @@
     function clearKidsState() {
       kidsTimers.forEach(clearTimeout); kidsTimers = [];
       kidsLaunchPhase = 'idle'; kidsLaunchT = 0; kidsHotStaged = false; kidsEffectOn = false; kidsExplodeOn = false;
+      activeActionType = null;
       chopstickTargetAngle = 0; sqdTargetAngle = 0;
       orbitalMotes.visible = false;
       closeHudDetail();
@@ -7204,12 +7138,13 @@
       document.getElementById('kids-launch-dock').classList.remove('visible');
       document.getElementById('kids-split-overlay').classList.remove('visible');
       document.getElementById('kids-countdown').classList.remove('visible');
-      reentryPlasma.visible = false; reentryGlowMat.opacity = 0; reentryLight.intensity = 0; reentryUniforms.uExplodeFade.value = 1.0;
-      matTiles.emissive = new THREE.Color(0x000000); matTiles.emissiveIntensity = 0; matTilesInstanced.emissive = new THREE.Color(0x000000); matTilesInstanced.emissiveIntensity = 0;
+      document.getElementById('cam-bar').style.display = 'flex';
+      setReentryGlow(false);
+      reentryUniforms.uExplodeFade.value = 1.0;
       shipGroup.rotation.set(0, 0, 0); boosterGroup.rotation.set(0, 0, 0);
       shipGroup.position.set(0, 71.5, 0); boosterGroup.position.set(0, 0, 0);
       earthGroup.position.set(0, -185, -180); earthGroup.rotation.set(0, 0, 0);
-      xrayGroup.visible = shipXray.visible = pezBayGroup.visible = false; matSteel.transparent = false; matSteel.opacity = 1.0; matSteel.depthWrite = true; matSteel.needsUpdate = true; document.getElementById('btn-xray')?.classList.remove('active'); document.getElementById('btn-top-xray')?.classList.remove('active');
+      toggleTankXray(false);
       pezDoorTarget = 0; olmClampTarget = 0; catchDampT = -1; hotStageBurstT = -1;
       hotStageBurstGroup.visible = false; delugeSteamPoints.visible = false; delugeSteamMat.opacity = 0; heatWavePoints.visible = false; heatWaveMat.opacity = 0; launchFlameLight.intensity = 0;
       carriageTargetY = carriageBaseY;
@@ -7218,43 +7153,34 @@
       updateFuelLevels(1.0, 1.0);
       setBoosterPlumes(0, 0); setShipPlumes(0, 0);
       controls.autoRotate = false;
-      syncKidsTools();
+      syncActionButton();
     }
 
     function loadKidsStage(idx, isInitialBoot = false) {
-      clearKidsState(); kidsStage = idx; kidsMaxReached = Math.max(kidsMaxReached, idx);
+      clearKidsState();
+      kidsStage = idx;
+      kidsMaxReached = Math.max(kidsMaxReached, idx);
+      detailViewMode = 'stage';
       const st = KIDS_STAGES[idx];
-      document.getElementById('kids-prog-lbl').textContent = `第 ${idx + 1} / 5 关`;
-      document.getElementById('kids-stage-badge').textContent = st.badge;
-      document.getElementById('kids-stage-title').textContent = st.title;
-      document.getElementById('kids-stage-desc').textContent = st.desc;
-      document.getElementById('kids-diagram').innerHTML = st.svg;
-      document.getElementById('kids-dad-tip').textContent = st.dadTip;
-      document.getElementById('kids-stage-specs').innerHTML = st.specs.map(([k, v]) => `<div class="spec-item"><div class="spec-k">${k}</div><div class="spec-v">${v}</div></div>`).join('');
-      document.getElementById('kids-facts-list').innerHTML = st.facts.map(f => `<div class="kids-fact-item">${f}</div>`).join('');
-      document.getElementById('sheet-title').textContent = `第 ${idx + 1} 关 · ${st.title}`;
-      document.querySelectorAll('#kids-stepper .kids-step-btn').forEach(b => {
-        const s = Number(b.dataset.kstage);
-        b.classList.toggle('active', s === idx);
-        b.classList.toggle('done', s <= kidsMaxReached && s !== idx);
-      });
+      activePart = st.partKey || 'overview';
+
       document.querySelectorAll('#top-stage-nav .top-stage-btn').forEach(b => {
         const s = Number(b.dataset.topstage);
-        b.classList.toggle('active', s === idx);
-        b.classList.toggle('done', s <= kidsMaxReached && s !== idx);
+        const isAct = s === idx;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-pressed', String(isAct));
+        b.classList.toggle('done', s <= kidsMaxReached && !isAct);
       });
-      document.getElementById('cam-bar').style.display = 'flex';
-      document.getElementById('btn-kids-prev').disabled = idx === 0;
-      document.getElementById('btn-kids-next').textContent = idx === 4 ? '回到第 1 关' : '下一关';
-      syncKidsBtn();
+      syncBottomDockPills(isInitialBoot ? 'overview' : activePart);
+      renderUnifiedDetail();
 
       earthGroup.visible = false;
       starbaseGroup.visible = true;
       applyStarbaseLighting(currentLightingMode);
-
       matFrost.opacity = 0.28;
-      syncKidsTools();
+
       if (isInitialBoot) {
+        activePart = 'overview';
         camera.position.set(...HERO_CAM_POS);
         controls.target.set(...HERO_CAM_TARGET);
         camTargetPos.set(...HERO_CAM_POS);
@@ -7263,75 +7189,130 @@
         controls.autoRotate = false;
       } else {
         flyTo(st.camPos, st.camTarget);
-        controls.autoRotate = true; controls.autoRotateSpeed = st.orbitSpeed * 2.5;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = st.orbitSpeed * 2.5;
       }
-      SoundFX.chime(440 + idx * 75);
+      if (!isInitialBoot) SoundFX.chime(440 + idx * 75);
     }
 
-    function syncKidsBtn() {
-      const st = KIDS_STAGES[kidsStage], btn = document.getElementById('btn-kids-effect');
-      btn.textContent = kidsEffectOn ? st.ctaOn : st.cta;
-      btn.className = 'kids-cta' + (kidsStage === 4 ? ' launch' : (kidsEffectOn ? ' on' : ''));
-    }
-
-    document.getElementById('btn-kids-explode').addEventListener('click', () => {
+    function runUnifiedAction() {
       SoundFX.init();
-      setKidsExplode(!kidsExplodeOn);
-      SoundFX.explode(kidsExplodeOn);
-    });
+      const act = getCurrentActionSpec();
+      if (act.type === 'launch') {
+        startKidsLaunch();
+        return;
+      }
+      const turningOn = !(activeActionType === act.type && kidsEffectOn);
 
-    document.getElementById('btn-kids-effect').addEventListener('click', () => {
-      SoundFX.init();
-      if (kidsStage === 0) {
-        kidsEffectOn = !kidsEffectOn;
-        pezBayGroup.visible = kidsEffectOn;
-        shipXray.visible = kidsEffectOn;
-        pezDoorTarget = kidsEffectOn ? 1.25 : 0;
-        if (kidsEffectOn) { controls.autoRotate = false; flyTo([22, 114, 28], [2, 110, 0]); SoundFX.chime(659); }
-        else { controls.autoRotate = true; flyTo(KIDS_STAGES[0].camPos, KIDS_STAGES[0].camTarget); SoundFX.chime(440); }
-      } else if (kidsStage === 1) {
-        kidsEffectOn = !kidsEffectOn;
-        if (kidsEffectOn && kidsExplodeOn) setKidsExplode(false);
-        reentryPlasma.visible = kidsEffectOn;
-        if (!kidsEffectOn) {
-          reentryGlowMat.opacity = 0;
-          reentryLight.intensity = 0;
+      // Clean up any previous non-matching transient effect before toggling
+      if (activeActionType && activeActionType !== act.type) {
+        setReentryGlow(false);
+        setShipPlumes(0, 0);
+        setBoosterPlumes(0, 0);
+        hotStageBurstT = -1;
+        hotStageBurstGroup.visible = false;
+        delugeSteamPoints.visible = false;
+        heatWavePoints.visible = false;
+        launchFlameLight.intensity = 0;
+      }
+
+      activeActionType = turningOn ? act.type : null;
+      kidsEffectOn = turningOn;
+
+      if (act.type === 'noseXray') {
+        pezBayGroup.visible = turningOn;
+        shipXray.visible = turningOn;
+        pezDoorTarget = turningOn ? 1.25 : 0;
+        if (turningOn) {
+          controls.autoRotate = false;
+          flyTo([22, 114, 28], [2, 110, 0]);
+          SoundFX.chime(659);
+        } else {
+          flyTo(PARTS_DATA.nose.cam.pos, PARTS_DATA.nose.cam.target);
+          SoundFX.chime(440);
         }
-        matTiles.emissive = new THREE.Color(kidsEffectOn ? 0x9e1f08 : 0x000000);
-        matTiles.emissiveIntensity = kidsEffectOn ? 0.34 : 0;
-        matTilesInstanced.emissive = new THREE.Color(kidsEffectOn ? 0x9e1f08 : 0x000000);
-        matTilesInstanced.emissiveIntensity = kidsEffectOn ? 0.38 : 0;
-        if (kidsEffectOn) { controls.autoRotate = false; flyTo([26, 98, 60], [0, 95, 0]); SoundFX.roar(1.5); }
-        else { controls.autoRotate = true; flyTo(KIDS_STAGES[1].camPos, KIDS_STAGES[1].camTarget); }
-      } else if (kidsStage === 2) {
-        kidsEffectOn = !kidsEffectOn;
-        if (kidsEffectOn) { matFrost.opacity = 0.82; mistMat.opacity = 0.34; SoundFX.cryoHiss(1.8); }
-        else { matFrost.opacity = 0.24; mistMat.opacity = 0.12; SoundFX.chime(523); }
-      } else if (kidsStage === 3) {
-        kidsEffectOn = !kidsEffectOn;
-        setKidsExplode(kidsEffectOn);
-        setShipPlumes(kidsEffectOn ? 6 : 0, 0.85);
-        if (kidsEffectOn) {
-          hotStageBurstT = 0; hotStageBurstGroup.visible = true;
+      } else if (act.type === 'reentry') {
+        if (turningOn && targetExplodeFactor > 0.05) applyExplode(0);
+        setReentryGlow(turningOn);
+        if (turningOn) {
+          controls.autoRotate = false;
+          flyTo([26, 98, 60], [0, 95, 0]);
+          SoundFX.roar(1.5);
+        } else {
+          flyTo(PARTS_DATA.tiles.cam.pos, PARTS_DATA.tiles.cam.target);
+        }
+      } else if (act.type === 'frost') {
+        if (turningOn) {
+          matFrost.opacity = 0.82;
+          mistMat.opacity = 0.34;
+          SoundFX.cryoHiss(1.8);
+        } else {
+          matFrost.opacity = 0.24;
+          mistMat.opacity = 0.12;
+          SoundFX.chime(523);
+        }
+      } else if (act.type === 'hotstage') {
+        applyExplode(turningOn ? 0.72 : 0);
+        setShipPlumes(turningOn ? 6 : 0, 0.85);
+        if (turningOn) {
+          hotStageBurstT = 0;
+          hotStageBurstGroup.visible = true;
+          controls.autoRotate = false;
+          flyTo([42, 74, 82], [2, 70, 0]);
           SoundFX.sep();
         } else {
-          hotStageBurstT = -1; hotStageBurstGroup.visible = false;
+          hotStageBurstT = -1;
+          hotStageBurstGroup.visible = false;
           SoundFX.explode(false);
         }
-      } else if (kidsStage === 4) {
-        startKidsLaunch(); return;
+      } else if (act.type === 'rvacTest') {
+        applyExplode(turningOn ? 0.55 : 0);
+        setShipPlumes(turningOn ? 6 : 0, 0.86);
+        if (turningOn) {
+          controls.autoRotate = false;
+          flyTo([18, 72, 22], [0, 74, 0]);
+          SoundFX.roar(1.3);
+        } else {
+          SoundFX.chime(440);
+        }
+      } else if (act.type === 'gridfinInspect') {
+        applyExplode(turningOn ? 0.72 : 0);
+        if (turningOn) {
+          controls.autoRotate = false;
+          flyTo([22, 68, 22], [0, 65, 0]);
+          SoundFX.explode(true);
+        } else {
+          SoundFX.explode(false);
+        }
+      } else if (act.type === 'raptor33Test') {
+        setBoosterPlumes(turningOn ? 33 : 0, 0.92);
+        delugeSteamPoints.visible = turningOn;
+        heatWavePoints.visible = turningOn;
+        launchFlameLight.intensity = turningOn ? 320 : 0;
+        if (turningOn) {
+          controls.autoRotate = false;
+          flyTo([14, -12, 18], [0, 1, 0]);
+          SoundFX.roar(2.2);
+        } else {
+          SoundFX.chime(440);
+        }
       }
-      syncKidsBtn();
-    });
+      syncActionButton();
+    }
+
+    document.getElementById('btn-stage-action').addEventListener('click', runUnifiedAction);
 
     function startKidsLaunch() {
-      clearKidsState(); kidsEffectOn = true; syncKidsBtn();
+      clearKidsState();
+      activeActionType = 'launch';
+      kidsEffectOn = true;
+      syncActionButton();
       panel.classList.add('launch-hidden');
       document.getElementById('kids-launch-dock').classList.add('visible');
       document.getElementById('cam-bar').style.display = 'none';
       starbaseGroup.visible = true; earthGroup.visible = false;
-      chopstickTargetAngle = -0.16; // Open arms wide for launch clearance
-      sqdTargetAngle = -0.68;       // Retract SQD arm cleanly away from Ship
+      chopstickTargetAngle = -0.16;
+      sqdTargetAngle = -0.68;
       flyTo([68, 56, 142], [-6, 54, 0]);
       const cd = document.getElementById('kids-countdown'); cd.classList.add('visible');
       kidsLaunchPhase = 'countdown';
@@ -7350,16 +7331,13 @@
         SoundFX.roar(4.8);
       }, 2800));
       kidsTimers.push(setTimeout(() => { cd.classList.remove('visible'); }, 3700));
-      // Transition into Dual Split-Screen after 4.8s tracking liftoff + in-flight hot-staging
       kidsTimers.push(setTimeout(() => {
         kidsLaunchPhase = 'split'; kidsLaunchT = 0;
         earthGroup.visible = true; starbaseGroup.visible = true;
         orbitalMotes.visible = true;
-        // Left Screen: Ship Block 2 cruising in orbital flight above curved blue Earth
         shipGroup.position.set(0, 145, -80); shipGroup.rotation.set(0, 0, -1.22);
         earthGroup.position.set(-40, -140, -165);
         setShipPlumes(6, 0.72);
-        // Right Screen: Super Heavy Booster returning from high altitude for extended slow-mo catch
         boosterGroup.position.set(12, 148, 0); boosterGroup.rotation.set(0, 0, -0.09);
         chopstickTargetAngle = -0.14;
         enginePlumesB.forEach(p => {
@@ -7378,32 +7356,32 @@
 
     document.getElementById('btn-launch-replay').addEventListener('click', () => startKidsLaunch());
     document.getElementById('btn-launch-back').addEventListener('click', () => loadKidsStage(4));
+    document.getElementById('btn-stage-prev').addEventListener('click', () => { if (kidsStage > 0) loadKidsStage(kidsStage - 1); });
+    document.getElementById('btn-stage-next').addEventListener('click', () => loadKidsStage((kidsStage + 1) % 5));
 
-    document.querySelectorAll('#kids-stepper .kids-step-btn').forEach(b => b.addEventListener('click', () => loadKidsStage(Number(b.dataset.kstage))));
-    document.getElementById('btn-kids-prev').addEventListener('click', () => { if (kidsStage > 0) loadKidsStage(kidsStage - 1); });
-    document.getElementById('btn-kids-next').addEventListener('click', () => loadKidsStage((kidsStage + 1) % 5));
-
-    // ==================== V6.1 MUSEUM EDITION UI CONTROLLERS & SAFE BOOTSTRAP ====================
+    // ==================== V7.2 UNIFIED 3-ZONE UI CONTROLLERS & SAFE BOOTSTRAP ====================
     const btnTopXray = document.getElementById('btn-top-xray');
     const btnPanelToggle = document.getElementById('btn-panel-toggle');
 
     try {
       document.querySelectorAll('#top-stage-nav .top-stage-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const idx = Number(btn.dataset.topstage);
-          if (appMode !== 'kids') {
-            kidsStage = idx;
-            setAppMode('kids');
-          } else {
-            loadKidsStage(idx);
-          }
+          loadKidsStage(Number(btn.dataset.topstage));
+        });
+      });
+
+      document.querySelectorAll('#cam-bar .pill[data-part]').forEach(p => {
+        p.addEventListener('click', () => {
+          SoundFX.init();
+          selectPart(p.dataset.part);
         });
       });
 
       if (btnTopXray) {
         btnTopXray.addEventListener('click', () => {
-          const bx = document.getElementById('btn-xray');
-          if (bx) bx.click();
+          SoundFX.init();
+          toggleTankXray();
+          SoundFX.chime(xrayGroup.visible ? 620 : 460);
         });
       }
 
@@ -7422,14 +7400,9 @@
       if (dockExplodeBtn) {
         dockExplodeBtn.addEventListener('click', () => {
           SoundFX.init();
-          if (appMode === 'kids') {
-            setKidsExplode(!kidsExplodeOn);
-            SoundFX.explode(kidsExplodeOn);
-          } else {
-            const nextVal = targetExplodeFactor > 0.05 ? 0 : 0.78;
-            applyExplode(nextVal);
-            SoundFX.explode(nextVal > 0.05);
-          }
+          const nextVal = targetExplodeFactor > 0.05 ? 0 : 1.0;
+          applyExplode(nextVal);
+          SoundFX.explode(nextVal > 0.05);
         });
       }
 
@@ -7438,24 +7411,20 @@
         btnResetCam.addEventListener('click', () => {
           SoundFX.init();
           controls.autoRotate = false;
-          document.querySelectorAll('#cam-bar .pill').forEach(x => x.classList.toggle('active', x.dataset.cam === 'full'));
+          selectPart('overview');
           flyTo(HERO_CAM_POS, HERO_CAM_TARGET);
           SoundFX.chime(560);
         });
       }
     } catch (uiErr) {
-      console.warn('[Starship V6.1] Non-critical UI binding warning:', uiErr);
+      console.warn('[Starship V7.2] Non-critical UI binding warning:', uiErr);
     }
 
     // ==================== 8. SILKY FRAMERATE-INDEPENDENT ANIMATION LOOP ====================
     try {
-      updateInfoPanel();
-      drawEngineDots('booster-dots', 33, 0, '#ff7b3b');
-      drawEngineDots('ship-dots', 6, 0, '#38bdf8');
-      setAppMode('kids', true);
-      if (btnPanelToggle) btnPanelToggle.classList.add('active');
+      loadKidsStage(0, true);
     } catch (bootErr) {
-      console.warn('[Starship V6.1] Initial UI state warning:', bootErr);
+      console.warn('[Starship V7.2] Non-critical boot warning:', bootErr);
     }
 
     function setCinemaMode(on) {
@@ -7499,63 +7468,41 @@
       let phaseText = '展厅待命';
       let isHot = false;
 
-      if (appMode === 'launch') {
-        const p = launchProgress;
-        if (p < 12) {
-          altKm = 0.0; fuelPct = 100; thrustMN = 0.0; phaseText = '低温泄压';
-        } else if (p < 54) {
-          const frac = (p - 12) / 42;
-          altKm = frac * 68.0;
-          fuelPct = Math.max(12, Math.round(100 - frac * 78));
-          thrustMN = 74.4;
-          phaseText = p > 30 && p < 44 ? 'Max-Q 动压峰' : '33 猛禽爬升';
-          isHot = true;
-        } else if (p < 68) {
-          altKm = 68.0 + ((p - 54) / 14) * 28.0;
-          fuelPct = 28;
-          thrustMN = 21.8;
-          phaseText = '高空热分离';
-          isHot = true;
-        } else {
-          altKm = 96.0 + ((p - 68) / 32) * 104.0;
-          fuelPct = Math.max(18, Math.round(62 - ((p - 68) / 32) * 40));
-          thrustMN = p > 90 ? 0.0 : 14.7;
-          phaseText = p > 90 ? '近地轨道巡航' : '二级入轨推进';
-          isHot = p <= 90;
-        }
-      } else if (appMode === 'explode') {
+      if (kidsLaunchPhase === 'liftoff') {
+        const altNorm = Math.min(1, Math.max(0, boosterGroup.position.y) / 420);
+        altKm = altNorm * 72.0;
+        fuelPct = Math.round(Math.max(12, 100 - altNorm * 82));
+        thrustMN = kidsHotStaged ? 21.8 : 74.4;
+        phaseText = kidsHotStaged ? '高空热分离' : '33 猛禽满推';
+        isHot = true;
+      } else if (kidsLaunchPhase === 'split') {
+        altKm = 185.0;
+        fuelPct = 14;
+        thrustMN = 29.4;
+        phaseText = '双屏返航回收';
+        isHot = true;
+      } else if (kidsLaunchPhase === 'caught') {
+        altKm = 210.0;
+        fuelPct = 6;
+        thrustMN = 0.0;
+        phaseText = '筷子夹持完成';
+      } else if (explodeFactor > 0.15) {
         altKm = 0.0;
         fuelPct = 100;
-        thrustMN = 0.0;
-        phaseText = '工程拆解视图';
+        thrustMN = activeActionType === 'hotstage' || activeActionType === 'rvacTest' ? 14.7 : 0.0;
+        phaseText = activeActionType === 'hotstage' ? '热分离拆解演示' : '工程爆炸透视';
+        isHot = activeActionType === 'hotstage' || activeActionType === 'rvacTest';
       } else {
-        // Kids 5-stage mode
-        if (kidsLaunchPhase === 'liftoff') {
-          const altNorm = Math.min(1, Math.max(0, boosterGroup.position.y) / 420);
-          altKm = altNorm * 72.0;
-          fuelPct = Math.round(Math.max(12, 100 - altNorm * 82));
-          thrustMN = kidsHotStaged ? 21.8 : 74.4;
-          phaseText = kidsHotStaged ? '高空热分离' : '33 猛禽满推';
-          isHot = true;
-        } else if (kidsLaunchPhase === 'split') {
-          altKm = 185.0;
-          fuelPct = 14;
-          thrustMN = 29.4;
-          phaseText = '双屏返航回收';
-          isHot = true;
-        } else if (kidsLaunchPhase === 'caught') {
-          altKm = 210.0;
-          fuelPct = 6;
-          thrustMN = 0.0;
-          phaseText = '筷子夹持完成';
-        } else {
-          const stageNames = ['鼻锥观测', '隔热瓦检视', '低温储箱', '热分离结构', '发射倒计时就绪'];
-          phaseText = stageNames[kidsStage] || '展厅待命';
-          if (kidsStage === 1 && kidsEffectOn) {
-            altKm = 65.0; thrustMN = 0.0; phaseText = '再入等离子测试'; isHot = true;
-          } else if (kidsStage === 3 && kidsEffectOn) {
-            altKm = 70.0; thrustMN = 21.8; phaseText = '热分离点火演示'; isHot = true;
-          }
+        const stageNames = ['鼻锥观测', '隔热瓦检视', '低温储箱', '热分离结构', '发射倒计时就绪'];
+        phaseText = stageNames[kidsStage] || '展厅待命';
+        if (activeActionType === 'reentry' && kidsEffectOn) {
+          altKm = 65.0; thrustMN = 0.0; phaseText = '再入等离子测试'; isHot = true;
+        } else if (activeActionType === 'hotstage' && kidsEffectOn) {
+          altKm = 70.0; thrustMN = 21.8; phaseText = '热分离点火演示'; isHot = true;
+        } else if (activeActionType === 'raptor33Test' && kidsEffectOn) {
+          altKm = 0.0; thrustMN = 74.4; phaseText = '33 猛禽静态试车'; isHot = true;
+        } else if (activeActionType === 'rvacTest' && kidsEffectOn) {
+          altKm = 0.0; thrustMN = 14.7; phaseText = '二级 6 猛禽试车'; isHot = true;
         }
       }
 
@@ -7692,7 +7639,7 @@
       }
 
       // Smooth OLM base transparency dissolve when inspecting 33 Raptors from below or in Exploded View
-      const wantHideOlm = (kidsLaunchPhase === 'idle' && appMode !== 'launch') && (
+      const wantHideOlm = (kidsLaunchPhase === 'idle') && (
         activePart === 'raptors33' || activeHudId === 'raptors33' || explodeFactor > 0.15 ||
         (camera.position.y < 14 && Math.hypot(camera.position.x, camera.position.z) < 48)
       );
@@ -7726,14 +7673,7 @@
       });
       updateTvcActuators(shipGimbalPivots);
 
-      if (appMode === 'launch' && launchPlaying) {
-        launchProgress += dt * 4.2;
-        if (launchProgress >= 100) { launchProgress = 100; launchPlaying = false; document.getElementById('btn-play-launch').textContent = '重播发射'; }
-        document.getElementById('launch-slider').value = launchProgress;
-        applyLaunchState(launchProgress);
-      }
-
-      if (appMode === 'kids') {
+      if (true) {
         if (reentryPlasma.visible) {
           const rePulse = 0.82 + Math.sin(elapsed * 9.5) * 0.10 + Math.sin(elapsed * 19.0) * 0.05;
           reentryGlowMat.opacity = rePulse;
@@ -7940,7 +7880,7 @@
 
       controls.update();
       updateHudLabels();
-      if (appMode === 'kids' && (kidsLaunchPhase === 'split' || kidsLaunchPhase === 'caught')) {
+      if (kidsLaunchPhase === 'split' || kidsLaunchPhase === 'caught') {
         const W = window.innerWidth, H = window.innerHeight, halfW = Math.floor(W / 2);
         renderer.setScissorTest(true);
         kidsOrbitCam.aspect = halfW / H; kidsOrbitCam.updateProjectionMatrix();

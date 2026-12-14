@@ -4453,7 +4453,11 @@
         <div class="shot-dad-q">${s.dadQ}</div>
       `;
       if (pillId) {
-        document.querySelectorAll('.shot-pill').forEach(p => p.classList.toggle('active', p.id === pillId));
+        document.querySelectorAll('.shot-pill').forEach(p => {
+          const isAct = p.id === pillId;
+          p.classList.toggle('active', isAct);
+          p.setAttribute('aria-pressed', String(isAct));
+        });
       }
     }
 
@@ -4514,7 +4518,11 @@
       resetRocketState();
       setExplode(0);
       document.getElementById('explode-label').textContent = LEVEL_EXPLODE_LABELS[lvl];
-      document.querySelectorAll('.level-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.level) === lvl));
+      document.querySelectorAll('.level-btn').forEach(b => {
+        const isAct = Number(b.dataset.level) === lvl;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-pressed', String(isAct));
+      });
 
       if (lvl === 1) {
         padGroup.visible = true;
@@ -4602,8 +4610,7 @@
             </div>
           </div>
           <div class="action-group">
-            <button class="action-btn warm" id="btn-ignite" type="button">${SVG_ICONS.flame}<span>3-2-1 慢动作点火（摆臂退开）</span></button>
-            <button class="action-btn secondary" id="btn-s1-explode" type="button">${SVG_ICONS.layers}<span>切换 S-IC 100% 深度爆炸图</span></button>
+            <button class="action-btn warm" id="btn-ignite" type="button" aria-pressed="false">${SVG_ICONS.flame}<span>3-2-1 慢动作点火（摆臂退开）</span></button>
           </div>
         `;
         renderShotCard('l2_tanks', 's2-p1');
@@ -4623,12 +4630,12 @@
           steamWallGroup.visible = isFiring;
           f1Plumes.forEach(p => { p.visible = isFiring; });
           sfx.setRumble(isFiring);
-          document.getElementById('btn-ignite').innerHTML = isFiring
+          const igniteBtn = document.getElementById('btn-ignite');
+          igniteBtn.classList.toggle('active-toggle', isFiring);
+          igniteBtn.setAttribute('aria-pressed', String(isFiring));
+          igniteBtn.innerHTML = isFiring
             ? `${SVG_ICONS.stop}<span>暂停 F-1 发动机</span>`
             : `${SVG_ICONS.flame}<span>3-2-1 慢动作点火（9摆臂退开）</span>`;
-        };
-        document.getElementById('btn-s1-explode').onclick = () => {
-          sfx.playClick(680); setExplode(explodeAmount > 0.7 ? 0 : 1.0);
         };
       }
 
@@ -4725,21 +4732,26 @@
             <button class="action-btn" id="dock-1" type="button">${SVG_ICONS.layers}<span>第一步：展开 4 瓣花苞 (SLA)</span></button>
             <button class="action-btn warm" id="dock-2" type="button">${SVG_ICONS.orbit}<span>第二步：指令舱掉头 180° 对接</span></button>
             <button class="action-btn green" id="dock-3" type="button">${SVG_ICONS.spark}<span>第三步：牵手拉出金色登月舱</span></button>
-            <div class="action-row">
-              <button class="action-btn secondary" id="dock-exp" type="button">${SVG_ICONS.layers}<span>透视内部</span></button>
-              <button class="action-btn secondary" id="dock-0" type="button">${SVG_ICONS.reset}<span>重播芭蕾</span></button>
-            </div>
+            <button class="action-btn secondary" id="dock-0" type="button">${SVG_ICONS.reset}<span>重播芭蕾</span></button>
           </div>
         `;
         renderShotCard('l4_sla', 's4-p1');
         document.getElementById('s4-p1').onclick = () => { sfx.playClick(660); focusCamera([24, 99, 30], [0, 94.5, 0], 2.0); renderShotCard('l4_sla', 's4-p1'); };
         document.getElementById('s4-p2').onclick = () => { sfx.playClick(700); dockStep = Math.max(dockStep, 2); dockBeam.visible = true; focusCamera([18, 99, 22], [0, 97, 0], 2.1); renderShotCard('l4_dock', 's4-p2'); };
         document.getElementById('s4-p3').onclick = () => { sfx.playClick(720); setExplode(0.92); focusCamera([19, 105, 22], [0, 102, 0], 2.1); renderShotCard('l4_csm_inside', 's4-p3'); };
-        document.getElementById('dock-1').onclick = () => { sfx.playStageSep(); dockStep = 1; dockBeam.visible = false; renderShotCard('l4_sla', 's4-p1'); };
-        document.getElementById('dock-2').onclick = () => { sfx.playDockChime(); dockStep = 2; dockBeam.visible = true; focusCamera([18, 99, 22], [0, 97, 0], 2.2); renderShotCard('l4_dock', 's4-p2'); };
-        document.getElementById('dock-3').onclick = () => { sfx.playDockChime(); dockStep = 3; dockBeam.visible = false; focusCamera([26, 108, 32], [0, 102, 0], 2.2); renderShotCard('l4_dock', 's4-p2'); };
-        document.getElementById('dock-exp').onclick = () => { sfx.playClick(680); const next = explodeAmount > 0.5 ? 0 : 0.92; setExplode(next); if (next > 0) renderShotCard('l4_csm_inside', 's4-p3'); };
-        document.getElementById('dock-0').onclick = () => { sfx.playClick(580); dockStep = 0; dockBeam.visible = false; setExplode(0); focusCamera([24, 99, 30], [0, 94.5, 0], 2.0); renderShotCard('l4_sla', 's4-p1'); };
+        const syncDockBtns = (step) => {
+          ['dock-1', 'dock-2', 'dock-3'].forEach((bid, idx) => {
+            const el = document.getElementById(bid);
+            if (!el) return;
+            const isAct = (idx + 1) === step;
+            el.classList.toggle('active-toggle', isAct);
+            el.setAttribute('aria-pressed', String(isAct));
+          });
+        };
+        document.getElementById('dock-1').onclick = () => { sfx.playStageSep(); dockStep = 1; dockBeam.visible = false; syncDockBtns(1); renderShotCard('l4_sla', 's4-p1'); };
+        document.getElementById('dock-2').onclick = () => { sfx.playDockChime(); dockStep = 2; dockBeam.visible = true; syncDockBtns(2); focusCamera([18, 99, 22], [0, 97, 0], 2.2); renderShotCard('l4_dock', 's4-p2'); };
+        document.getElementById('dock-3').onclick = () => { sfx.playDockChime(); dockStep = 3; dockBeam.visible = false; syncDockBtns(3); focusCamera([26, 108, 32], [0, 102, 0], 2.2); renderShotCard('l4_dock', 's4-p2'); };
+        document.getElementById('dock-0').onclick = () => { sfx.playClick(580); dockStep = 0; dockBeam.visible = false; syncDockBtns(0); setExplode(0); focusCamera([24, 99, 30], [0, 94.5, 0], 2.0); renderShotCard('l4_sla', 's4-p1'); };
       }
 
       else if (lvl === 5) {
@@ -4787,10 +4799,7 @@
           </div>
           <div class="action-group">
             <button class="action-btn" id="moon-descent" type="button">${SVG_ICONS.arrowDown}<span>模拟静海降落（月尘与触月缓冲）</span></button>
-            <div class="action-row">
-              <button class="action-btn secondary" id="lm-exp" type="button">${SVG_ICONS.layers}<span>拆解登月舱</span></button>
-              <button class="action-btn warm" id="moon-liftoff" type="button">${SVG_ICONS.arrowUp}<span>上升级起飞</span></button>
-            </div>
+            <button class="action-btn warm" id="moon-liftoff" type="button">${SVG_ICONS.arrowUp}<span>上升级起飞</span></button>
             <button class="action-btn green" id="moon-splash" type="button">${SVG_ICONS.target}<span>切换：36倍音速再入与落海</span></button>
           </div>
         `;
@@ -4841,13 +4850,6 @@
         document.getElementById('moon-liftoff').onclick = goMoonLiftoff;
         document.getElementById('moon-splash').onclick = goSplashdown;
         contactLightMat.emissiveIntensity = 1.65;
-
-        document.getElementById('lm-exp').onclick = () => {
-          sfx.playClick(680); goMoonLanding();
-          setExplode(explodeAmount > 0.5 ? 0 : 0.95);
-          focusCamera([13.2, 92.6, 15.0], [0, 90.5, 0], 1.9);
-          renderShotCard('l5_eagle', 's5-p1');
-        };
         document.getElementById('btn-jump').onclick = () => {
           sfx.playClick(780);
           const je = document.getElementById('jump-earth'), jm = document.getElementById('jump-moon');

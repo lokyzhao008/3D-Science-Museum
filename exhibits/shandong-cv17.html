@@ -4753,6 +4753,51 @@
       { id: 'top',    name: '高空俯瞰', pos: [30, 380, 22],    target: [30, 18, 0] }
     ];
 
+    const SHANDONG_SHOT_SCRIPTS = {
+      hero: {
+        badge: '全舰星港 · 002 型国产航母全景',
+        metric: '305 m 全长 · 6.5 万吨级',
+        story: '山东舰（舷号 17）是我国首艘完全自主设计建造的常规动力航空母舰，全长约 305 米、飞行甲板宽 75 米，宛如一座在南海破浪前行的海上钢铁浮动机场。',
+        fun: '全舰内部共有超过 3,000 个舱室，如果每个舱室住一晚，要连续住上 8 年多才能全部住完！',
+        dadQ: '问问右右：把整艘山东舰竖起来，它差不多有 100 层摩天大楼那么高，你能想象吗？'
+      },
+      bow: {
+        badge: '12° 滑跃首 · 船首上翘起飞甲板',
+        metric: '12° 最佳仰角 · 1 号/2 号起飞位',
+        story: '山东舰前甲板采用经过优化的 12° 滑跃上翘弧面，歼-15 战机开启双发加力沿弧面冲刺，在离舰瞬间获得向上的跃升速度，无需弹射器也能满载升空。',
+        fun: '相比辽宁舰的 14° 滑跃角，山东舰优化为 12° 后既降低机身过载，又让机库与甲板停机空间更加充裕！',
+        dadQ: '问问右右：这个向上翘起的起飞甲板，是不是像游乐场里加速冲向天空的超级大滑梯？'
+      },
+      island: {
+        badge: '舰岛塔台 · 双层航海航空双舰桥',
+        metric: '4 面 346A 相控阵 · 双层指挥室',
+        story: '右舷紧凑型舰岛把航海驾驶室和航空飞行指挥室分为上下两层互不干扰，四面斜置的 346A 型有源相控阵雷达实现 360° 全向海空警戒。',
+        fun: '山东舰舰岛比辽宁舰整体缩短了约 10%，在寸土寸金的甲板上宝贵地多腾出了停放舰载机的空间！',
+        dadQ: '问问右右：你找到舰岛墙壁上那 4 块像盾牌一样的平面大雷达了吗？'
+      },
+      wing: {
+        badge: '飞行甲板 · 歼-15 机群与升降机调运',
+        metric: '36 架舰载机 · 2 部舷侧大型升降机',
+        story: '宽阔的飞行甲板划分了起飞区、停机整备区与斜角着舰区，歼-15 通过可折叠机翼节省停放宽度，右舷两部巨型升降机负责在机库与甲板间快速转运战机。',
+        fun: '甲板调度员按职责穿着 7 种不同颜色的马甲，被称为航母甲板上的“彩虹人”！',
+        dadQ: '问问右右：为什么停在甲板上的歼-15 都要把翅膀像小鸟一样往上折起来？'
+      },
+      stern: {
+        badge: '舰尾着舰 · 4 道液压阻拦索与光学助降',
+        metric: '2.5 秒刹停 · 100 米极限滑跑',
+        story: '战机以约 250 km/h 高速对准斜角甲板俯冲着舰，尾钩精准钩住 4 道高强度钢缆中的第 2 或第 3 道，借助甲板下液压阻拦机在百米内稳稳拉停。',
+        fun: '飞行员触舰瞬间必须把油门推到最大！万一尾钩没钩住钢缆，立刻就能依靠满推力复飞重来！',
+        dadQ: '问问右右：着舰的时候为什么反而要加大油门，而不是立刻踩刹车？'
+      },
+      top: {
+        badge: '高空俯瞰 · 斜角甲板与双跑道布局',
+        metric: '195 m 远点跑道 · 105 m 近点跑道',
+        story: '从正上方俯瞰，山东舰的起飞区与斜角着舰区呈错位夹角布局，让前甲板起飞整备与后甲板降落回收互不干涉，大幅提升舰载机出动效率。',
+        fun: '两条起飞跑道中，短跑道适合轻载快速截击，长跑道则能让重载满挂导弹的歼-15 充分加速！',
+        dadQ: '问问右右：从高空往下看，甲板上的白色跑道线是不是像一个巨大的英文字母“Y”？'
+      }
+    };
+
     // 5 Level-Exclusive V8.4 Dual-Color Inline Engineering Principle SVGs
     // Strictly #2EC4A6 (Viridian Bright) + #D9A74A (Brass Bright), all text >= 12.5px
     const PRINCIPLE_SVGS = {
@@ -4955,6 +5000,22 @@
       btn.addEventListener('click', () => {
         audio.playClick(540 + idx * 35);
         flyToShot(idx);
+        const sc = SHANDONG_SHOT_SCRIPTS[s.id];
+        const box = document.getElementById('shot-spotlight');
+        if (sc && box) {
+          box.innerHTML = `
+            <div class="section-kicker">
+              <span>${sc.badge}</span>
+              <span class="shot-metric">${sc.metric}</span>
+            </div>
+            <p class="shot-text">${sc.story}</p>
+            <div class="shot-fun">${sc.fun}</div>
+            <div class="shot-dad-q">
+              <svg class="ui-ico-sm" style="margin-top:2px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>${sc.dadQ}</span>
+            </div>
+          `;
+        }
       });
       shotDock.appendChild(btn);
     });
@@ -5069,17 +5130,16 @@
       arrestSeq.phaseText = '着舰回收就绪';
     }
 
+    let bowSweepActive = false;
+
     // Master Triggers for All 5 Levels
     function triggerLevel1Action() {
       stopDynamicFlightSequences();
-      if (explodeTarget < 0.45) {
-        setExplodeUI(0.82);
-        audio.playHydraulics();
-        // Low-angle bow ski-jump dramatic upward dolly + exploded overview
-        flyToCamera([222, 42, -138], [26, 28, 4], 1.25);
+      bowSweepActive = !bowSweepActive;
+      audio.playHydraulics();
+      if (bowSweepActive) {
+        flyToCamera([198, 28, -94], [66, 23, 12], 1.25);
       } else {
-        setExplodeUI(0.0);
-        audio.playHydraulics();
         flyToShot(0);
       }
       renderLevelCard(currentLevel);
@@ -5152,11 +5212,10 @@
       const host = document.getElementById('side-panel-content');
       let actionHtml = '';
       if (L.actionType === 'explode') {
-        const opened = explodeTarget >= 0.45;
         actionHtml = `
           <div class="action-group">
-            <button class="action-btn primary" type="button" id="btn-act-1" aria-pressed="${opened ? 'true' : 'false'}">
-              <span>${opened ? '复位全舰完整形态' : '舰体结构透视与滑跃仰拍'}</span>
+            <button class="action-btn primary" type="button" id="btn-act-1" aria-pressed="${bowSweepActive ? 'true' : 'false'}">
+              <span>${bowSweepActive ? '复位全舰星港视角' : '12° 滑跃甲板巡航仰拍'}</span>
             </button>
           </div>`;
       } else if (L.actionType === 'island') {
@@ -5194,7 +5253,7 @@
           <div class="mission-tag">${L.tag}</div>
           <h1 class="mission-title">${L.title}</h1>
         </div>
-        <div class="museum-section story-section">
+        <div class="museum-section story-section" id="shot-spotlight">
           <div class="section-kicker">
             <span>爸爸讲给右右听</span>
             <span class="shot-metric">${L.metric}</span>
@@ -5252,7 +5311,8 @@
       if (speedEl) speedEl.textContent = currentLevel === 5 ? '26 kn' : '30 kn';
       if (windEl) windEl.textContent = currentLevel === 5 ? '25 kt' : '28 kt';
       if (airEl) {
-        if (currentLevel === 1 && explodeTarget >= 0.45) airEl.textContent = '5 层结构透视';
+        if (currentLevel === 1 && bowSweepActive) airEl.textContent = '12° 滑跃巡检';
+        else if (explodeTarget >= 0.45) airEl.textContent = '5 层结构透视';
         else if (currentLevel === 2 && radarElevSeq.active) airEl.textContent = '346A 扫描 · 升降机';
         else if (currentLevel === 3) airEl.textContent = wingsFolded ? 'J-15 翼折叠' : 'J-15 翼展开 · 满转';
         else if (currentLevel === 4) airEl.textContent = 'J-15 就绪 · 1 号位';
@@ -5265,6 +5325,7 @@
       if (launchSeq.active || arrestSeq.active || radarElevSeq.active || jbdRaised) {
         stopDynamicFlightSequences();
       }
+      bowSweepActive = false;
       currentLevel = lvlId;
       document.querySelectorAll('.level-btn').forEach((b) => {
         const active = Number(b.dataset.level) === lvlId;

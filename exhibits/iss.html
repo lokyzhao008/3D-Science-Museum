@@ -566,6 +566,26 @@
 
     /* 3 档轨道光影切换条 */
     .lighting-section { display: flex; flex-direction: column; gap: 8px; }
+    .panel-env-header {
+      flex: 0 0 auto;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--glass-border);
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: -18px -18px 0 -18px;
+    }
+    .panel-env-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--brass-bright);
+      text-transform: uppercase;
+    }
+    @media (max-width: 900px) {
+      .panel-env-header { margin: 0 0 6px 0; padding: 8px 4px 10px; }
+    }
     .env-switch {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1152,10 +1172,6 @@
     </nav>
 
     <div class="top-tools" role="toolbar" aria-label="视图、光影与音效开关">
-      <button class="tool-btn active" id="btn-light-cycle" type="button" title="切换轨道光影（轨道日出 / 深空极昼 / 地球阴影）" aria-label="切换轨道光影" aria-pressed="true">
-        <svg class="ui-icon" id="light-cycle-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg>
-        <span class="tool-kbd" id="light-cycle-lbl">日出</span>
-      </button>
       <button class="tool-btn bgm-btn active" id="btn-bgm" type="button" title="开关轨道氛围背景音乐" aria-label="开关背景音乐" aria-pressed="true">
         <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         <span class="tool-kbd">BGM</span>
@@ -1179,6 +1195,14 @@
       <span class="drawer-handle-label">轨道档案</span>
       <span class="drawer-handle-bar"></span>
       <span class="drawer-handle-label">收起</span>
+    </div>
+    <div class="panel-env-header" id="panel-env-header">
+      <div class="panel-env-label">轨道光影环境</div>
+      <div class="env-switch" id="env-switch-top" role="group" aria-label="轨道光影模式">
+        <button class="env-btn active" data-env="sunrise" type="button" aria-pressed="true">轨道日出</button>
+        <button class="env-btn" data-env="daylight" type="button" aria-pressed="false">深空极昼</button>
+        <button class="env-btn" data-env="eclipse" type="button" aria-pressed="false">地球阴影</button>
+      </div>
     </div>
     <div id="side-panel-content" style="display:flex;flex-direction:column;gap:14px;"></div>
   </aside>
@@ -1687,6 +1711,51 @@
       { id: 'cupola', label: '穹顶观地球', pos: [-10.8, -6.2, 12.0], target: [-4.4, -2.8, 6.34] },
       { id: 'eva', label: '太空行走', pos: [11.6, 1.9, 13.4], target: [8.2, 0.35, 7.8] }
     ];
+
+    const ISS_SHOT_SCRIPTS = {
+      hero: {
+        badge: '全景巡航 · 408 公里低地球轨道',
+        metric: '109 m 翼展 · 7.66 km/s',
+        story: '以 109 米桁架为主骨、420 吨总重在距地面约 408 公里的轨道上高速巡航，每 92 分钟就能环绕蓝色地球一整圈。',
+        fun: '冷知识：在晴朗的夜晚抬头看，国际空间站是夜空中仅次于月亮和金星的第三亮天体！',
+        dadQ: '问问右右：仔细看看整个空间站，它是不是像一只张开金色大翅膀的太空巨鹰？'
+      },
+      spine: {
+        badge: '核心舱轴 · 国际加压舱段群',
+        metric: '916 m³ 容积 · 1 atm 舱压',
+        story: '沿着中轴串联着曙光号、星辰号、团结号、命运号、和谐号、哥伦布号与希望号实验舱，所有舱门贯通，宇航员可以在微重力下自由漂浮穿行。',
+        fun: '每个加压舱外都包覆着惠普尔防微陨石盾与多层铝箔隔热毯，能抵御 -120°C 到 +120°C 的极端温差！',
+        dadQ: '问问右右：你数数中轴两侧连着几个像积木一样的圆柱体太空实验室？'
+      },
+      truss: {
+        badge: '金色翼阵 · 8 对巨型太阳能太阳翼',
+        metric: '2,500 m² 电池 · 120 kW 功率',
+        story: '主桁架两端伸出 8 对 35 米长的琥珀金色太阳能翼，通过 α 与 β 双轴旋转接头实时追随太阳，为全站生命维持与科学实验提供稳定电力。',
+        fun: '紧挨着金色电翼的银白色折板不是发电板，而是氨循环散热器，负责把舱内多余的热量排向深空！',
+        dadQ: '问问右右：为什么金色大翅膀要分成左右对称的两边，还要不停地跟着太阳慢慢转动？'
+      },
+      docking: {
+        badge: '龙飞船对接 · 和谐号节点舱前向口',
+        metric: 'IDA 国际标准接口 · 毫米级对准',
+        story: '载人龙飞船正停泊在和谐号前向国际对接适配器（IDA）上，旁边 17.6 米长的加拿大机械臂 2 号可以像尺蠖一样在主桁架导轨上行走抓取货运飞船。',
+        fun: '对接时两艘飞船都以每秒 7.66 公里的速度飞行，相对速度却必须控制在每秒几厘米，比穿针引线还精细！',
+        dadQ: '问问右右：如果太空飞船开太快轻轻撞一下，在没有摩擦力的太空里会发生什么？'
+      },
+      cupola: {
+        badge: '穹顶观地球 · 宁静号节点舱 7 扇全景窗',
+        metric: '360° 视野 · 4 层熔融石英玻璃',
+        story: '朝向地球一侧的穹顶舱由 1 扇直径 80 厘米圆形主窗和 6 扇梯形侧窗组成，宇航员既能在这里遥控机械臂，也能俯瞰蔚蓝弧线与璀璨极光。',
+        fun: '不用的时候，7 扇窗户外面都会合上厚重的铝合金防护百叶盖，防止微小的太空碎片划伤玻璃！',
+        dadQ: '问问右右：如果你趴在这扇面向地球的大窗户前，你最想先找到地球上的哪一片海洋？'
+      },
+      eva: {
+        badge: '太空行走 · 寻的号气闸舱外作业',
+        metric: '0.3 atm 纯氧舱外服 · 双安全绳',
+        story: '两名宇航员身穿自带生命维持背包的 EMU 舱外航天服，借助防漂移安全挂钩与主桁架扶手在真空中开展桁架维护与设备安装。',
+        fun: '宇航员出舱前要在气闸舱里先吸纯氧排氮，就像深海潜水员防止减压病一样严谨！',
+        dadQ: '问问右右：在没有任何空气的太空里，宇航员身上那根细细的安全绳为什么这么重要？'
+      }
+    };
 
     // V8.4 专属双色工程原理 SVG（#2EC4A6 维里迪安绿 + #D9A74A 复古黄铜，全部字号 >= 12px）
     const LEVEL_DIAGRAMS = {
@@ -5206,11 +5275,13 @@
       });
     }
 
-    document.getElementById('btn-light-cycle').addEventListener('click', () => {
-      audio.unlockAndStart();
-      audio.playClick(740);
-      const nextIdx = (LIGHT_ORDER.indexOf(currentLightMode) + 1) % LIGHT_ORDER.length;
-      applyLightingMode(LIGHT_ORDER[nextIdx], false);
+    document.querySelectorAll('#env-switch-top .env-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        audio.unlockAndStart();
+        audio.playClick(740);
+        if (activeStageAction === 5) stopStageAction(false);
+        applyLightingMode(btn.dataset.env, false);
+      });
     });
 
     function renderSidePanel(levelId) {
@@ -5230,7 +5301,7 @@
           <h1 class="mission-title">${lv.title}</h1>
         </div>
 
-        <div class="shot-spotlight">
+        <div class="shot-spotlight" id="shot-spotlight">
           <div class="shot-badge">
             <span>爸爸讲给右右听</span>
             <span class="shot-metric">${lv.metric}</span>
@@ -5250,38 +5321,15 @@
           <div class="stats-grid">${statsHtml}</div>
         </div>
 
-        <div class="lighting-section">
-          <div class="section-label">轨道光影切换</div>
-          <div class="env-switch" role="group" aria-label="轨道光影模式">
-            <button class="env-btn ${currentLightMode === 'sunrise' ? 'active' : ''}" data-env="sunrise" type="button" aria-pressed="${currentLightMode === 'sunrise'}">轨道日出</button>
-            <button class="env-btn ${currentLightMode === 'daylight' ? 'active' : ''}" data-env="daylight" type="button" aria-pressed="${currentLightMode === 'daylight'}">深空极昼</button>
-            <button class="env-btn ${currentLightMode === 'eclipse' ? 'active' : ''}" data-env="eclipse" type="button" aria-pressed="${currentLightMode === 'eclipse'}">地球阴影</button>
-          </div>
-        </div>
-
         <div class="action-group">
           <button class="action-btn primary" id="btn-stage-action" type="button" aria-pressed="${activeStageAction === levelId}">
             ${activeStageAction === levelId ? lv.actionStopLabel : lv.actionLabel}
           </button>
-          <div class="action-row">
-            <button class="action-btn ${explodeTarget > 0.1 ? 'active-toggle' : ''}" id="btn-panel-explode" type="button" aria-pressed="${explodeTarget > 0.1}">
-              ${explodeTarget > 0.1 ? '收合舱段骨架' : '结构透视'}
-            </button>
-            <button class="action-btn ${sunTrackingDemo ? 'active-toggle' : ''}" id="btn-panel-track" type="button" aria-pressed="${sunTrackingDemo}">
-              金翼追光
-            </button>
-          </div>
+          <button class="action-btn ${sunTrackingDemo ? 'active-toggle' : ''}" id="btn-panel-track" type="button" aria-pressed="${sunTrackingDemo}">
+            ${sunTrackingDemo ? '金翼追光：已开启' : '开启金翼追光'}
+          </button>
         </div>
       `;
-
-      host.querySelectorAll('.env-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          audio.unlockAndStart();
-          audio.playClick(740);
-          if (activeStageAction === 5) stopStageAction(false);
-          applyLightingMode(btn.dataset.env);
-        });
-      });
 
       const stageBtn = document.getElementById('btn-stage-action');
       stageBtn.addEventListener('click', () => {
@@ -5294,22 +5342,12 @@
         }
       });
 
-      const expBtn = document.getElementById('btn-panel-explode');
-      expBtn.addEventListener('click', () => {
-        audio.unlockAndStart();
-        audio.playClick(620);
-        const next = explodeTarget > 0.1 ? 0 : 80;
-        setExplodePercent(next);
-        expBtn.textContent = next > 10 ? '收合舱段骨架' : '结构透视';
-        expBtn.classList.toggle('active-toggle', next > 10);
-        expBtn.setAttribute('aria-pressed', String(next > 10));
-      });
-
       const trackBtn = document.getElementById('btn-panel-track');
       trackBtn.addEventListener('click', () => {
         audio.unlockAndStart();
         audio.playClick(680);
         sunTrackingDemo = !sunTrackingDemo;
+        trackBtn.textContent = sunTrackingDemo ? '金翼追光：已开启' : '开启金翼追光';
         trackBtn.classList.toggle('active-toggle', sunTrackingDemo);
         trackBtn.setAttribute('aria-pressed', String(sunTrackingDemo));
       });
@@ -5346,6 +5384,19 @@
         audio.unlockAndStart();
         audio.playClick(700 + i * 25);
         flyToShot(shot.id);
+        const sc = ISS_SHOT_SCRIPTS[shot.id];
+        const box = document.getElementById('shot-spotlight');
+        if (sc && box) {
+          box.innerHTML = `
+            <div class="shot-badge">
+              <span>${sc.badge}</span>
+              <span class="shot-metric">${sc.metric}</span>
+            </div>
+            <p class="shot-text">${sc.story}</p>
+            <div class="shot-fun">${sc.fun}</div>
+            <div class="shot-dad-q">${sc.dadQ}</div>
+          `;
+        }
       });
       shotDock.appendChild(btn);
     });

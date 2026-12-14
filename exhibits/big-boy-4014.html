@@ -2071,10 +2071,22 @@
         dadQ: '问问右右：你摸摸自己的手肘和肩膀关节，是不是和这根会转弯的金属大管子很像？'
       },
       l5_drive: {
-        badge: '终极驾驶：翻越落基山脉谢尔曼山！', metric: '1.14% 坡道 · 极速 130 km/h',
+        badge: '影院追焦：翻越落基山脉谢尔曼山！', metric: '1.14% 坡道 · 极速 130 km/h',
         text: '欢迎登上 4014 号驾驶室！推起下方<strong>节流阀滑块</strong>加速，感受 16 个巨轮与连杆随车速越转越快、双烟囱白烟翻涌，按下<strong>「拉响三和弦汽笛」</strong>，听那声穿透落基山谷的传奇蒸汽船汽笛回荡吧！',
         fun: '历史上 Big Boy 4014 在 1941–1959 年间累计奔跑超过 166 万公里（绕地球 41 圈），2019 年奇迹般复活，至今仍在全美巡游！',
         dadQ: '问问右右：准备好了吗？推满节流阀，拉响三和弦汽笛，带着我们冲上落基山顶！'
+      },
+      l5_cab: {
+        badge: '驾驶室第一视角：眺望 16 米巨型锅炉', metric: '双人值守 · 300 PSI 锅炉气压',
+        text: '你现在正站在司机右侧的钢制驾驶室窗前！前方超过 16 米长的巨型黑色锅炉几乎占满半边视野，司机只能靠侧窗紧盯前方弯道信号灯，同时右手微调节流阀、左手控制制动阀。',
+        fun: '爬坡时锅炉每分钟要烧掉上百升燃油与数吨水，司炉需要紧盯水位玻璃管，确保锅炉水位始终安全！',
+        dadQ: '问问右右：从司机视角往前看，巨型锅炉像不像一条横在眼前的黑色巨龙？'
+      },
+      l5_aerial: {
+        badge: '高空航拍：40.48 米钢铁列车与双烟囱汽羽', metric: '6,290 HP 持续功率 · 553 吨整备重',
+        text: '拉高镜头俯瞰整列 4014 号机车与十四轴巨型煤水车！在 1.14% 的谢尔曼山长坡上，单台 Big Boy 就能独自牵引 3,600 吨以上的重载货列，滚滚白汽沿着车身向后绵延数十米。',
+        fun: '煤水车满载 95,000 升水与 28 吨燃料，相当于给这头钢铁巨兽背着一座移动水塔与能源仓！',
+        dadQ: '问问右右：从高空看，车头后面的煤水车是不是快跟前面的车头一样长了？'
       }
     };
 
@@ -4897,13 +4909,21 @@
           </div>
         </div>
       `;
-      if (pillId) document.querySelectorAll('.shot-pill').forEach(p => p.classList.toggle('active', p.id === pillId));
+      if (pillId) document.querySelectorAll('.shot-pill').forEach(p => {
+        const isAct = p.id === pillId;
+        p.classList.toggle('active', isAct);
+        p.setAttribute('aria-pressed', String(isAct));
+      });
     }
 
     function loadLevel(lvl) {
       currentLevel = lvl;
       sfx.click(540 + lvl * 55);
-      document.querySelectorAll('.level-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.level) === lvl));
+      document.querySelectorAll('.level-btn').forEach(b => {
+        const isAct = Number(b.dataset.level) === lvl;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-pressed', String(isAct));
+      });
 
       slowMo = false; sandOn = false; sandPoints.visible = false;
       isHeating = false; targetCurveDeg = 0; curveGuideGroup.visible = false;
@@ -4965,8 +4985,7 @@
           </div>
           <div class="diagram-box"><div class="diagram-title">${SVG_ICONS.ruler}<span>火管与过热器循环</span></div>${LEVEL_SVGS[2]}</div>
           <div class="action-group">
-            <button class="action-btn warm" type="button" id="btn-fire-up">${SVG_ICONS.flame}<span>点火加燃料：冲向 300 psi 满压</span></button>
-            <button class="action-btn secondary" type="button" id="btn-b-exp">${SVG_ICONS.layers}<span>切换 100% 锅炉爆炸拆解</span></button>
+            <button class="action-btn warm" type="button" id="btn-fire-up" aria-pressed="false">${SVG_ICONS.flame}<span>点火加燃料：冲向 300 psi 满压</span></button>
           </div>
         `;
         renderShot('l2_firebox', 's2-p1');
@@ -4975,6 +4994,8 @@
         document.getElementById('s2-p3').onclick = () => { sfx.click(660); setExplode(0.0); focusCamera([-10.95, 3.74, 0.42], [-8.82, 3.54, -0.02]); renderShot('l2_cab', 's2-p3'); };
         document.getElementById('btn-fire-up').onclick = (e) => {
           isHeating = !isHeating;
+          e.currentTarget.classList.toggle('active-toggle', isHeating);
+          e.currentTarget.setAttribute('aria-pressed', String(isHeating));
           if (isHeating) {
             targetPsi = 300; sfx.hiss(1.2, 0.14, 1400);
             e.currentTarget.innerHTML = `${SVG_ICONS.flame}<span>炉火全开升温中（满压自动泄压）</span>`;
@@ -4983,7 +5004,6 @@
             e.currentTarget.innerHTML = `${SVG_ICONS.flame}<span>点火加燃料：冲向 300 psi 满压</span>`;
           }
         };
-        document.getElementById('btn-b-exp').onclick = () => { sfx.click(660); setExplode(explodeAmount > 0.7 ? 0 : 1.0); };
       } else if (lvl === 3) {
         setExplode(0.28); simSpeedMph = 18; targetPsi = 280;
         focusCamera([5.5, 2.1, 8.2], [1.2, 1.15, 0.8], 1.9);
@@ -5006,7 +5026,12 @@
         renderShot('l3_rods', 's3-p1');
         document.getElementById('s3-p1').onclick = () => { sfx.click(640); setExplode(0.22); focusCamera([5.5, 2.1, 8.2], [1.2, 1.15, 0.8]); renderShot('l3_rods', 's3-p1'); };
         document.getElementById('s3-p2').onclick = () => { sfx.click(680); setExplode(0.88); focusCamera([6.5, 1.8, 5.2], [3.4, 1.0, 1.0]); renderShot('l3_piston', 's3-p2'); };
-        document.getElementById('s3-p3').onclick = () => { sfx.click(680); sandOn = true; sandPoints.visible = true; focusCamera([9.5, 1.6, 5.8], [6.2, 0.6, 0.7]); renderShot('l3_sand', 's3-p3'); };
+        document.getElementById('s3-p3').onclick = () => {
+          sfx.click(680); sandOn = true; sandPoints.visible = true;
+          const sb = document.getElementById('btn-sand');
+          if (sb) { sb.classList.add('active-toggle'); sb.setAttribute('aria-pressed', 'true'); sb.innerHTML = `${SVG_ICONS.stop}<span>停止撒砂</span>`; }
+          focusCamera([9.5, 1.6, 5.8], [6.2, 0.6, 0.7]); renderShot('l3_sand', 's3-p3');
+        };
         document.getElementById('btn-slowmo').onclick = (e) => {
           sfx.click(720); slowMo = !slowMo; e.currentTarget.classList.toggle('active-toggle', slowMo);
           e.currentTarget.innerHTML = slowMo ? `${SVG_ICONS.play}<span>恢复正常转速</span>` : `${SVG_ICONS.clock}<span>0.2x 慢动作</span>`;
@@ -5015,6 +5040,7 @@
         document.getElementById('btn-sand').onclick = (e) => {
           sfx.hiss(0.7, 0.12, 2800); sandOn = !sandOn; sandPoints.visible = sandOn;
           e.currentTarget.classList.toggle('active-toggle', sandOn);
+          e.currentTarget.setAttribute('aria-pressed', String(sandOn));
           e.currentTarget.innerHTML = sandOn ? `${SVG_ICONS.stop}<span>停止撒砂</span>` : `${SVG_ICONS.spark}<span>开启防滑撒砂</span>`;
           if (sandOn) renderShot('l3_sand', 's3-p3');
         };
@@ -5065,8 +5091,8 @@
         `;
         renderShot('l5_drive', 's5-p1');
         document.getElementById('s5-p1').onclick = () => { sfx.click(640); focusCamera([24, 5.2, 16], [2, 2.4, 0], 1.6); renderShot('l5_drive', 's5-p1'); };
-        document.getElementById('s5-p2').onclick = () => { sfx.click(660); focusCamera([-10.35, 3.98, 1.32], [18.0, 3.10, 1.65], 1.4); renderShot('l5_drive', 's5-p2'); };
-        document.getElementById('s5-p3').onclick = () => { sfx.click(660); focusCamera([18, 12.5, 24], [-2, 2.2, 0], 1.6); renderShot('l5_drive', 's5-p3'); };
+        document.getElementById('s5-p2').onclick = () => { sfx.click(660); focusCamera([-10.35, 3.98, 1.32], [18.0, 3.10, 1.65], 1.4); renderShot('l5_cab', 's5-p2'); };
+        document.getElementById('s5-p3').onclick = () => { sfx.click(660); focusCamera([18, 12.5, 24], [-2, 2.2, 0], 1.6); renderShot('l5_aerial', 's5-p3'); };
         document.getElementById('btn-hide-panel').onclick = () => { sfx.click(620); sidePanel.classList.add('cinema-hidden'); syncPanelToggleBtn(); };
         sfx.whistle(1.6);
       }
