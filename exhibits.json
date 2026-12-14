@@ -2,9 +2,9 @@
   "museum": {
     "title": "给右右的科普",
     "subtitle": "3D 工程星图观测台",
-    "version": "7.0.0",
-    "edition": "V9.0 / V5.0 Full-Museum Edition",
-    "updated": "2026-12-12"
+    "version": "12.0.0",
+    "edition": "V12.0 Full-Museum Edition",
+    "updated": "2026-12-14"
   },
   "exhibits": [
     {
@@ -72,7 +72,8 @@
       "highlights": "看它像巨龙一样分节转弯的铰接底盘，16 个巨大动轮同时发力翻越落基山脉。",
       "url": "./exhibits/big-boy-4014.html",
       "status": "live",
-      "iconType": "big-boy"
+      "iconType": "big-boy",
+      "timelineShort": "大男孩"
     },
     {
       "id": "saturn-v",
@@ -139,7 +140,144 @@
       "highlights": "5 台 F-1 巨型发动机同时点火，每秒吞掉 13 吨推进剂，把宇航员送上 38 万公里外的月球。",
       "url": "./exhibits/saturn-v.html",
       "status": "live",
-      "iconType": "saturn-v"
+      "iconType": "saturn-v",
+      "timelineShort": "土星五号"
+    },
+    {
+      "id": "iss",
+      "year": 1998,
+      "eraLabel": "1998 轨道家园",
+      "title": "国际空间站 ISS",
+      "subtitle": "近地轨道人类常驻太空实验室",
+      "category": "space",
+      "categoryLabel": "航天探索",
+      "themeColor": "#2EC4A6",
+      "secondaryColor": "#D9A74A",
+      "orbitRadius": 28.8,
+      "orbitSpeed": 0.042,
+      "initialAngle": 3.55,
+      "specs": [
+        {
+          "label": "桁架翼展",
+          "value": "109.0",
+          "unit": "m"
+        },
+        {
+          "label": "轨道速度",
+          "value": "7.66",
+          "unit": "km/s"
+        },
+        {
+          "label": "日出次数",
+          "value": "16",
+          "unit": "次/日"
+        }
+      ],
+      "annotations": [
+        {
+          "label": "琥珀金太阳能帆板",
+          "detail": "8 组双面 Kapton 供电翼",
+          "anchor": [
+            1.22,
+            1.24,
+            0.45
+          ],
+          "side": "right"
+        },
+        {
+          "label": "中心加压实验舱群",
+          "detail": "916 立方米微重力空间",
+          "anchor": [
+            0.0,
+            1.28,
+            0.15
+          ],
+          "side": "left"
+        },
+        {
+          "label": "对接龙飞船与穹顶舱",
+          "detail": "360 度俯瞰蔚蓝地球",
+          "anchor": [
+            0.0,
+            1.15,
+            0.95
+          ],
+          "side": "right"
+        }
+      ],
+      "highlights": "像太空乐高一样在轨拼接而成的足球场大小空间站，每 90 分钟环绕地球一整圈，在穹顶舱俯瞰蔚蓝地球。",
+      "url": "./exhibits/iss.html",
+      "status": "live",
+      "iconType": "iss",
+      "timelineShort": "国际空间站"
+    },
+    {
+      "id": "shandong-cv17",
+      "year": 2019,
+      "eraLabel": "2019 深蓝航母",
+      "title": "山东舰航母 CV-17",
+      "subtitle": "中国首艘国产滑跃起飞常规动力航母",
+      "category": "ocean",
+      "categoryLabel": "深蓝海洋",
+      "themeColor": "#0F5C4D",
+      "secondaryColor": "#D9A74A",
+      "orbitRadius": 36.2,
+      "orbitSpeed": 0.026,
+      "initialAngle": 5.55,
+      "specs": [
+        {
+          "label": "舰体全长",
+          "value": "305.0",
+          "unit": "m"
+        },
+        {
+          "label": "满载排水",
+          "value": "65,000",
+          "unit": "t"
+        },
+        {
+          "label": "滑跃倾角",
+          "value": "12",
+          "unit": "°"
+        }
+      ],
+      "annotations": [
+        {
+          "label": "12° 上翘滑跃甲板",
+          "detail": "舰艏 17 舷号 · 歼-15 跃飞",
+          "anchor": [
+            1.18,
+            0.62,
+            0.0
+          ],
+          "side": "right"
+        },
+        {
+          "label": "双层舰桥舰岛",
+          "detail": "346A 相控阵雷达 · 航海舰桥",
+          "anchor": [
+            -0.36,
+            1.02,
+            -0.24
+          ],
+          "side": "left"
+        },
+        {
+          "label": "斜角甲板与舰载机",
+          "detail": "歼-15 飞鲨 · 直-18 编队",
+          "anchor": [
+            -0.68,
+            0.66,
+            0.18
+          ],
+          "side": "left"
+        }
+      ],
+      "highlights": "看歼-15 飞鲨舰载机冲上 12° 上翘滑跃甲板腾空而起，探索双层舰岛 346A 相控阵雷达与斜角阻拦甲板的精妙配合。",
+      "url": "./exhibits/shandong-cv17.html",
+      "status": "live",
+      "iconType": "carrier",
+      "timelineShort": "山东舰"
     },
     {
       "id": "starship",
@@ -151,8 +289,8 @@
       "categoryLabel": "航天探索",
       "themeColor": "#0A84FF",
       "secondaryColor": "#64D2FF",
-      "orbitRadius": 28.8,
-      "orbitSpeed": 0.042,
+      "orbitRadius": 42.6,
+      "orbitSpeed": 0.019,
       "initialAngle": 4.55,
       "specs": [
         {
@@ -206,7 +344,8 @@
       "highlights": "观察发射塔“筷子”机械臂如何凌空夹住 71 米高的助推器，以及 18,000 块黑色六边形隔热瓦。",
       "url": "./exhibits/starship.html",
       "status": "live",
-      "iconType": "starship"
+      "iconType": "starship",
+      "timelineShort": "星舰"
     },
     {
       "id": "concorde",
@@ -218,8 +357,8 @@
       "categoryLabel": "筹备蓝图",
       "themeColor": "#38BDF8",
       "secondaryColor": "#7DD3FC",
-      "orbitRadius": 36.2,
-      "orbitSpeed": 0.026,
+      "orbitRadius": 49.0,
+      "orbitSpeed": 0.014,
       "initialAngle": 1.35,
       "specs": [
         {
@@ -273,141 +412,8 @@
       "highlights": "筹备中：探索可下垂 12.5 度的机头如何帮助飞行员看清跑道，以及超音速飞行时热胀伸长的机身。",
       "url": "./exhibits/concorde.html",
       "status": "blueprint",
-      "iconType": "concorde"
-    },
-    {
-      "id": "iss",
-      "year": 1998,
-      "eraLabel": "1998 轨道家园",
-      "title": "国际空间站 ISS",
-      "subtitle": "近地轨道人类常驻太空实验室",
-      "category": "space",
-      "categoryLabel": "航天探索",
-      "themeColor": "#2EC4A6",
-      "secondaryColor": "#D9A74A",
-      "orbitRadius": 42.6,
-      "orbitSpeed": 0.019,
-      "initialAngle": 3.55,
-      "specs": [
-        {
-          "label": "桁架翼展",
-          "value": "109.0",
-          "unit": "m"
-        },
-        {
-          "label": "轨道速度",
-          "value": "7.66",
-          "unit": "km/s"
-        },
-        {
-          "label": "日出次数",
-          "value": "16",
-          "unit": "次/日"
-        }
-      ],
-      "annotations": [
-        {
-          "label": "琥珀金太阳能帆板",
-          "detail": "8 组双面 Kapton 供电翼",
-          "anchor": [
-            1.22,
-            1.24,
-            0.45
-          ],
-          "side": "right"
-        },
-        {
-          "label": "中心加压实验舱群",
-          "detail": "916 立方米微重力空间",
-          "anchor": [
-            0.0,
-            1.28,
-            0.15
-          ],
-          "side": "left"
-        },
-        {
-          "label": "对接龙飞船与穹顶舱",
-          "detail": "360 度俯瞰蔚蓝地球",
-          "anchor": [
-            0.0,
-            1.15,
-            0.95
-          ],
-          "side": "right"
-        }
-      ],
-      "highlights": "像太空乐高一样在轨拼接而成的足球场大小空间站，每 90 分钟环绕地球一整圈，在穹顶舱俯瞰蔚蓝地球。",
-      "url": "exhibits/iss.html",
-      "status": "live",
-      "iconType": "iss"
-    },
-    {
-      "id": "shandong-cv17",
-      "year": 2019,
-      "eraLabel": "2019 深蓝航母",
-      "title": "山东舰航母 CV-17",
-      "subtitle": "中国首艘国产滑跃起飞常规动力航母",
-      "category": "ocean",
-      "categoryLabel": "深蓝海洋",
-      "themeColor": "#0F5C4D",
-      "secondaryColor": "#D9A74A",
-      "orbitRadius": 49.0,
-      "orbitSpeed": 0.014,
-      "initialAngle": 5.55,
-      "specs": [
-        {
-          "label": "舰体全长",
-          "value": "305.0",
-          "unit": "m"
-        },
-        {
-          "label": "满载排水",
-          "value": "65,000",
-          "unit": "t"
-        },
-        {
-          "label": "滑跃倾角",
-          "value": "12",
-          "unit": "°"
-        }
-      ],
-      "annotations": [
-        {
-          "label": "12° 上翘滑跃甲板",
-          "detail": "舰艏 17 舷号 · 歼-15 跃飞",
-          "anchor": [
-            1.18,
-            0.62,
-            0.0
-          ],
-          "side": "right"
-        },
-        {
-          "label": "双层舰桥舰岛",
-          "detail": "346A 相控阵雷达 · 航海舰桥",
-          "anchor": [
-            -0.36,
-            1.02,
-            -0.24
-          ],
-          "side": "left"
-        },
-        {
-          "label": "斜角甲板与舰载机",
-          "detail": "歼-15 飞鲨 · 直-18 编队",
-          "anchor": [
-            -0.68,
-            0.66,
-            0.18
-          ],
-          "side": "left"
-        }
-      ],
-      "highlights": "看歼-15 飞鲨舰载机冲上 12° 上翘滑跃甲板腾空而起，探索双层舰岛 346A 相控阵雷达与斜角阻拦甲板的精妙配合。",
-      "url": "exhibits/shandong-cv17.html",
-      "status": "live",
-      "iconType": "carrier"
+      "iconType": "concorde",
+      "timelineShort": "协和号"
     }
   ]
 }

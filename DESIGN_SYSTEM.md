@@ -191,3 +191,26 @@
 - **首页双展品转正**：原「核动力航母」蓝图槽位正式替换为 **山东舰航母 CV-17（2019 · 深蓝海洋）**，**国际空间站 ISS（1998 · 航天探索）** 同步转正；两座微缩展台全面升级为高精细全彩 PBR 材质 + Direction B 悬浮石材台基 + 首页「结构透视（Exploded View）」轴向/垂直分层拆解动画 + 翠绿 Primary CTA「进入 3D 互动展厅」。
 - **分类筛选扩展**：主馆左侧名录采用 5 标签单行等宽筛选（`全部 / 航天 / 轨道 / 海洋 / 蓝图`），满足 `≥44×44px` 触控热区且零换行溢出。
 - **端到端质量门禁**：全站 6 页 × 4 视口（`1440×900`、`1024×768`、`768×1024`、`390×844`，共 24 组）通过本地 HTTP + Headless Chromium 真实渲染验证与人工视觉复审。
+
+---
+## 附录 · 山东舰 CV-17 V6.0 Cinematic 模型与视觉管线基准
+- **严格遵循 V8.4 Cardless Pure Optical Glass 铁律**：所有外层 HUD 保持 `alpha = 0.01`（`<=900px` 展开抽屉 `0.16`）、`backdrop-filter: blur(18px) saturate(1.15)`、`0px` 直角几何、`Chakra Petch` + `JetBrains Mono`、`>=12px` 字号、`0` Emoji、`0` TTS、`0` `continuousDrones`。
+- **3D 材质与光照基准**：使用 `PMREMGenerator` 程序化海天 HDR 环境贴图驱动舰体金属、烧蚀钛合金尾喷口、气泡座舱与双层舰桥玻璃反射；舰载机与航母本体全面采用多截面放样、`LatheGeometry` 与 `ExtrudeGeometry` 雕塑化几何，杜绝粗糙方块拼装。
+
+---
+## 附录二 · V9.0 电影级三连升级里程碑（星舰 V7.0 + 山东舰 V6.0 + 国际空间站 V6.0 · 2026-12）
+- **三展厅电影级视觉管线全面齐平**：
+  - **SpaceX 星舰（`exhibits/starship.html` · V7.0）**：程序化海滨 HDR 天空 + `PMREMGenerator`、Boca Chica 海岸地形与海面 Shader、4 座塔架探照灯体积光锥、双层水幕降噪特效。
+  - **山东舰航母 CV-17（`exhibits/shandong-cv17.html` · V6.0）**：雕塑级歼-15 与航母放样船体、4096 PBR 飞行甲板、海天 HDR `PMREMGenerator` 反射与舰艏劈浪水雾。
+  - **国际空间站 ISS（`exhibits/iss.html` · V6.0）**：镂空主桁架、黄铜 SARJ、8 翼琥珀金帆板、6 组折扇散热器、七窗穹顶舱、`LatheGeometry` 龙飞船与电影级近地轨道大气辉光。
+- **首页 `index.html` 微缩展台同步升级**：山东舰 CV-17 与国际空间站 ISS 两大微缩雕塑均升级至 V6.0 高精度标准，与土星五号、星舰、大男孩 4014 及协和蓝图共同维持 V8.4 Direction B 悬浮石材台基与结构透视动画统一体验。
+- **V8.4 铁律零退化**：全站 6 页 × 4 视口（24/24）持续满足 `alpha = 0.01`（`<=900px` 展开抽屉 `0.16`）、`0px` 直角几何、`>=12px` 字号、`0` Emoji、`0` TTS、`0` `continuousDrones` 与 `0px` HUD 重叠。
+
+---
+
+## V11 首页专项升级规范（2026-12-13）
+
+- **纯光学毛玻璃铁律（首页同步零白底）**：首页 `#left-drawer`、`#right-card`、`.highlight-box`、`.part-callout`、`#callout-badge` 与底栏 `.operation-console` 严禁出现实体白/米色底色、圆角或阴影；统一采用 `background: rgba(243, 244, 242, 0.01)`、`backdrop-filter: blur(20px) saturate(1.12)`、`border-radius: 0`、`box-shadow: none` 与 `text-shadow: 0 1px 10px rgba(243, 244, 242, 0.92), 0 0 2px rgba(243, 244, 242, 0.98)`。
+- **容器安全区与 3D 标牌钳制**：桌面端侧栏统一 `padding: 20px 22px`、`top: 84px`、`bottom: 110px`、`left/right: 24px`（与顶栏、底栏保持 `0px` 重叠）；3D 工程标牌投影按真实 `getBoundingClientRect()` 动态避让展开侧栏与视口边缘（`>=24px` 安全边距）。
+- **五层雕塑级建筑石材金属台基**：所有展品台基由（1）玄武岩内收底脚 + 暗藏翡翠绿阴影缝灯带、（2）2048px 洞石/石灰岩多层倒角鼓身、（3）360° 方位刻度拉丝黄铜外圈 + 4 组 CNC 夹具螺栓、（4）汉白玉工程标尺顶盘 + Contact AO、（5）双面倾斜拉丝黄铜展品铭牌构成。
+- **首页科幻脉冲交响配乐（`SciFiObservatoryPulseV11`）**：4 层纯 Web Audio 有限包络合成器，融合列车展厅旋律推进力与科幻模拟合成质感，严格 `speechSynthesis = 0`、`continuousDrones = 0`。

@@ -1237,6 +1237,47 @@
       }
     }
 
+
+    /* ==================== V8.5 BORDERLESS PURE OPTICAL GLASS OVERRIDE ==================== */
+    .top-bar, .topbar, .glass-pill, .back-portal-btn, .brand-badge, .brand-tag,
+    .level-nav, .level-btn, .level-num, .tool-btn, .kbd-hint,
+    .side-panel, .panel, .panel-env-header, .mission-tag, .museum-section, .museum-section.story-section,
+    .shot-metric, .shot-fun, .shot-dad-q, .spec-cell, .diagram-box, .gauge-bar,
+    .action-btn, .inspector-card, .close-btn, .inspector-tip,
+    #telemetry-bar, .tel-status, .bottom-dock, .bottom-hud-bar, .shot-pill, .env-btn, .dock-btn,
+    #drive-hud, .callout-tag, .callout-sub, #btn-exit-cinema, .drawer-handle-v83,
+    .story-block, .shot-spotlight {
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Keep restrained active-state underline indicator ONLY */
+    .level-btn.active,
+    .tool-btn.active,
+    .shot-pill.active,
+    .env-btn.active,
+    .dock-btn.active,
+    .action-btn.active-toggle {
+      border-bottom: 2px solid var(--viridian-bright) !important;
+    }
+
+    /* Clean optical hover tint without box outlines */
+    .back-portal-btn:hover, .level-btn:hover, .tool-btn:hover,
+    .shot-pill:hover, .env-btn:hover:not(.active), .dock-btn:hover, .close-btn:hover,
+    .action-btn.secondary:hover, #btn-exit-cinema:hover {
+      background: rgba(46, 196, 166, 0.14) !important;
+    }
+
+    /* Crisp dark-halo text legibility across dusk, darkroom & night skies */
+    .top-bar, .side-panel, #telemetry-bar, .bottom-dock, #drive-hud, .inspector-card, .callout-tag, #btn-exit-cinema {
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.92), 0 0 3px rgba(6, 8, 13, 0.96);
+    }
+
+    /* Preserve keyboard accessibility focus-visible ring */
+    :focus-visible {
+      outline: 2px solid #2EC4A6 !important;
+      outline-offset: 2px !important;
+    }
   </style>
   <script type="importmap">
   {
@@ -2585,7 +2626,63 @@
     });
     const matRailSteel = new THREE.MeshStandardMaterial({ color: 0x6b7280, metalness: 0.84, roughness: 0.42 });
     const matRailTop = new THREE.MeshStandardMaterial({ color: 0xd8e0ea, metalness: 0.96, roughness: 0.14 });
-    const matFireHot = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 0.72, 0.14) });
+    // [BB-S5-FIREBOX V8.5 FIXED] Volumetric Molten Firebox GLSL Shader (white-gold grate bed -> roaring orange -> deep crimson crown)
+    const fireCoreUniforms = { uTime: { value: 0.0 }, uHeat: { value: 0.65 } };
+    const matFireHot = new THREE.ShaderMaterial({
+      uniforms: fireCoreUniforms,
+      vertexShader: `
+        varying vec3 vLocalPos;
+        varying vec3 vLocalNorm;
+        void main() {
+          vLocalPos = position;
+          vLocalNorm = normalize(normal);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform float uHeat;
+        varying vec3 vLocalPos;
+        varying vec3 vLocalNorm;
+        float hash21(vec2 p) {
+          p = fract(p * vec2(127.1, 311.7));
+          p += dot(p, p + 34.5);
+          return fract(p.x * p.y);
+        }
+        float vnoise(vec2 p) {
+          vec2 i = floor(p), f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(hash21(i), hash21(i + vec2(1,0)), f.x),
+                     mix(hash21(i + vec2(0,1)), hash21(i + vec2(1,1)), f.x), f.y);
+        }
+        float fbm(vec2 p) {
+          float v = 0.0, a = 0.5;
+          for (int i = 0; i < 4; i++) {
+            v += a * vnoise(p);
+            p = p * 2.05 + vec2(2.3, 7.1);
+            a *= 0.5;
+          }
+          return v;
+        }
+        void main() {
+          // Vertical gradient across firebox height (-0.775 bottom grate -> +0.775 crown sheet)
+          float yNorm = clamp((vLocalPos.y + 0.775) / 1.55, 0.0, 1.0);
+          vec2 uv = vec2(vLocalPos.x * 1.4 + vLocalPos.z * 0.9, yNorm * 3.8 - uTime * (1.8 + uHeat * 2.4));
+          float flame = fbm(uv);
+          float detail = fbm(uv * 2.3 + vec2(uTime * 1.2, -uTime * 3.1));
+          float t = clamp((1.0 - yNorm * 0.72) * (0.65 + 0.55 * flame) + detail * 0.22, 0.0, 1.0);
+          float temp = clamp(t * (0.45 + 0.65 * uHeat), 0.0, 1.0);
+          vec3 darkEmber   = vec3(0.45, 0.04, 0.01);
+          vec3 crimson     = vec3(1.25, 0.14, 0.02);
+          vec3 moltenOrange = vec3(2.20, 0.56, 0.07);
+          vec3 whiteGold   = vec3(3.05, 1.92, 0.72);
+          vec3 col = mix(darkEmber, crimson, smoothstep(0.05, 0.32, temp));
+          col = mix(col, moltenOrange, smoothstep(0.30, 0.68, temp));
+          col = mix(col, whiteGold, smoothstep(0.68, 0.98, temp));
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `
+    });
     const matSuperHeat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 1.35, metalness: 0.6, roughness: 0.25 });
     const matCylJacket = makeBoilerHullMat({ color: 0x96a1b0 });
     const matCabGlass = new THREE.MeshStandardMaterial({ color: 0x93c5fd, metalness: 0.85, roughness: 0.12, transparent: true, opacity: 0.42 });
@@ -3882,7 +3979,7 @@
     boilerGroup.add(boilerInternals);
     const fireCore = new THREE.Mesh(new THREE.BoxGeometry(2.9, 1.55, 1.85), matFireHot);
     fireCore.position.set(-6.95, 2.45, 0); boilerInternals.add(fireCore);
-    const tubeMatHot = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 0.95, metalness: 0.5, roughness: 0.35 });
+    const tubeMatHot = new THREE.MeshStandardMaterial({ color: 0xd96b27, emissive: 0xc2410c, emissiveIntensity: 0.52, metalness: 0.55, roughness: 0.38 });
     const tubeGeo = new THREE.CylinderGeometry(0.055, 0.055, 14.8, 8); tubeGeo.rotateZ(Math.PI / 2);
     for (let row = -3; row <= 3; row++) {
       for (let col = -3; col <= 3; col++) {
@@ -5201,7 +5298,9 @@
       const heatNorm = THREE.MathUtils.clamp((boilerPsi - 50) / 250, 0.2, 1.0);
       const fireFlicker = Math.sin(elapsed * 18) * 0.16 + Math.sin(elapsed * 31) * 0.08;
       fireboxLight.intensity = heatNorm * (14 + fireFlicker * 18);
-      fireCore.material.color.setRGB(1.4 + heatNorm * 1.3, 0.35 + heatNorm * 0.42, 0.08);
+      fireCoreUniforms.uTime.value = elapsed;
+      fireCoreUniforms.uHeat.value = heatNorm;
+      tubeMatHot.emissiveIntensity = 0.25 + heatNorm * 0.42;
 
       // [BB-S3-2] Dynamic Cab Backhead: butterfly firebox doors, live pressure needles, water glass & throttle lever
       const doorOpen = (isHeating || (currentLevel === 5 && simSpeedMph > 25)) ? 0.55 + Math.sin(elapsed * 3.2) * 0.18 : 0.12;

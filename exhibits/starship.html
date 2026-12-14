@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>SpaceX 星舰 Block 2 · V6.3 Museum Edition — 给右右的科普 · 深空未来</title>
+  <title>SpaceX 星舰 Block 2 · V7.0 Cinematic Starbase Edition — 给右右的科普 · 深空未来</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5C4D'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23B48332' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23F7F5EE'/%3E%3C/svg%3E" />
   <meta name="color-scheme" content="dark" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1783,7 +1783,9 @@
       }
       .topbar .brand { display: none !important; }
       .top-left-cluster { order: 1; }
-      .top-right { order: 2; margin-left: auto; gap: 4px; }
+      .top-right { order: 2; margin-left: auto; gap: 3px; }
+      #btn-cinema { display: none !important; }
+      .topbar .icon-btn { min-width: 44px; padding: 0 8px; }
       .top-stage-nav {
         order: 3;
         flex: 1 0 100% !important;
@@ -1967,6 +1969,117 @@
       }
     }
 
+
+    /* ==================== V8.5 BORDERLESS PURE OPTICAL GLASS OVERRIDE ==================== */
+    /* Remove all outer card/panel/HUD borders & box frames; retain pure 0.01 optical glass + crisp text-shadow */
+    #topbar,
+    #btn-back-portal,
+    .brand-icon,
+    .brand-tag,
+    #top-stage-nav,
+    .top-stage-btn,
+    .icon-btn,
+    #panel,
+    #panel-inner,
+    .seg-group,
+    .seg-btn,
+    .toggle-row,
+    .toggle-group,
+    .toggle-group button,
+    #audience-switch,
+    #audience-switch button,
+    #env-switch,
+    #env-switch button,
+    .section-card,
+    .control-card,
+    .kids-card,
+    .kids-story-box,
+    .kids-dad-box,
+    .kids-diagram-box,
+    .kids-facts,
+    .kids-fact-item,
+    .kids-specs,
+    .spec-item,
+    .specs-grid,
+    .info-card,
+    #info-card,
+    .info-box,
+    .dad-tip,
+    .action-btn,
+    .kids-cta,
+    .kids-explode-btn,
+    .chip,
+    .pill,
+    .dock-btn,
+    .launch-dock-btn,
+    #kids-launch-dock,
+    #kids-split-overlay,
+    .split-tag,
+    #telemetry-hud,
+    #museum-telemetry,
+    .bottom-hud-bar,
+    #cam-bar,
+    #hud-detail-card,
+    .hud-detail-spec,
+    .hud-detail-tip,
+    .hud-tag-card,
+    .hud-detail-close,
+    #btn-exit-cinema,
+    #sheet-handle,
+    .sheet-drag-bar,
+    .kids-step-btn,
+    .kids-prog-pill,
+    .stage-badge,
+    .kids-badge,
+    .panel-section,
+    .engine-dots-wrap,
+    .launch-stage-card {
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+        .topbar, .top-bar, .panel, .side-panel, #museum-telemetry-bar, .live-telemetry, #telemetry-bar,
+    .cam-bar, .bottom-dock, .story-block, .shot-spotlight, .museum-section, .kids-split-tag,
+    .top-stage-num, .level-num, .tool-kbd, .kbd-hint, .drawer-handle-v83, .mode-switch button,
+    .back-portal-btn, .brand-badge, .hud-tag-card, .callout-tag, .telemetry-hud, #drive-hud,
+    .kids-card-inner, .kids-spec, .spec-card, .launch-hud-item {
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Keep restrained active-state underline indicator ONLY (no 4-sided box frames) */
+    .top-stage-btn.active,
+    .seg-btn.active,
+    #audience-switch button.active,
+    #env-switch button.active,
+    .pill.active,
+    .chip.active,
+    .icon-btn.active,
+    .dock-btn.active,
+    .kids-step-btn.active {
+      border-bottom: 2px solid var(--viridian-bright) !important;
+    }
+
+    /* Subtle hover & active optical tinting without box outlines */
+    .action-btn:hover,
+    .chip:hover,
+    .pill:hover,
+    .dock-btn:hover,
+    .icon-btn:hover,
+    .top-stage-btn:hover {
+      background: rgba(46, 196, 166, 0.14) !important;
+    }
+
+    /* Strengthen dark-halo text legibility over bright golden-hour sky & sunlit ocean */
+    #topbar, #panel, #museum-telemetry, #cam-bar, #hud-detail-card, .hud-tag-card, #kids-launch-dock {
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.92), 0 0 3px rgba(6, 8, 13, 0.96);
+    }
+
+    /* Keep keyboard accessibility focus-visible ring intact */
+    :focus-visible {
+      outline: 2px solid #2EC4A6 !important;
+      outline-offset: 2px !important;
+    }
   </style>
   <script type="importmap">
     {
@@ -2048,7 +2161,7 @@
       </div>
       <div class="brand-copy">
         <span class="brand-eyebrow">给右右的科普 · 深空未来</span>
-        <div class="brand-title">SpaceX 星舰 <span class="badge">V6.3 MUSEUM</span></div>
+        <div class="brand-title">SpaceX 星舰 <span class="badge">V7.0</span></div>
       </div>
     </div>
     </div>
@@ -2062,6 +2175,13 @@
     </nav>
 
     <div class="top-right" role="toolbar" aria-label="视图与音效工具">
+      <button class="icon-btn active" id="btn-lighting" type="button" title="切换星舰基地时段光影（黄金日落 / 南德州晴空 / 发射前夜航）" aria-label="时段光影切换" aria-pressed="true">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <span class="btn-label" id="btn-lighting-lbl">日落</span>
+      </button>
       <button class="icon-btn active" id="btn-sound" type="button" title="纯太空音效（无人声旁白，可随时静音）" aria-label="太空音效开关" aria-pressed="true">
         <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
@@ -2264,9 +2384,9 @@
         <button type="button" data-aud="kid">给孩子讲</button>
       </div>
       <div class="mode-switch" id="env-switch">
-        <button class="active" type="button" data-env="studio">深空黑</button>
-        <button type="button" data-env="golden">黄金</button>
-        <button type="button" data-env="night">极夜</button>
+        <button class="active" type="button" data-env="golden">日落</button>
+        <button type="button" data-env="day">晴空</button>
+        <button type="button" data-env="night">夜航</button>
       </div>
     </div>
 
@@ -2903,46 +3023,191 @@
       return { roughnessMap, normalMap };
     }
 
+    function createSoftSmokeTexture() {
+      const sz = 256;
+      const c = document.createElement('canvas'); c.width = c.height = sz;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, sz, sz);
+      // Multi-lobe soft billowing cloud puff (zero hard square edges)
+      const lobes = [
+        [0.50, 0.50, 0.48, 0.85],
+        [0.38, 0.46, 0.32, 0.52],
+        [0.62, 0.48, 0.30, 0.48],
+        [0.50, 0.38, 0.28, 0.46],
+        [0.48, 0.60, 0.30, 0.40]
+      ];
+      lobes.forEach(([lx, ly, lr, alpha]) => {
+        const g = ctx.createRadialGradient(lx * sz, ly * sz, 0, lx * sz, ly * sz, lr * sz);
+        g.addColorStop(0.0, `rgba(255,255,255,${alpha})`);
+        g.addColorStop(0.42, `rgba(244,248,255,${alpha * 0.58})`);
+        g.addColorStop(0.76, `rgba(224,234,248,${alpha * 0.16})`);
+        g.addColorStop(1.0, 'rgba(224,234,248,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, sz, sz);
+      });
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
     function createConcreteTextures(maxAniso = 8) {
-      const size = 512;
+      // V7.0 High-Res 2048x2048 Weathered Starbase Concrete Launch Pad PBR (joints, SPMT tracks, blast scorch, hazard stripes, drainage)
+      const size = 2048;
       const cA = document.createElement('canvas'); cA.width = cA.height = size;
       const ctxA = cA.getContext('2d');
       const cH = document.createElement('canvas'); cH.width = cH.height = size;
       const ctxH = cH.getContext('2d');
+      const cR = document.createElement('canvas'); cR.width = cR.height = size;
+      const ctxR = cR.getContext('2d');
 
-      ctxA.fillStyle = '#14171e'; ctxA.fillRect(0, 0, size, size);
-      ctxH.fillStyle = '#808080'; ctxH.fillRect(0, 0, size, size);
+      // Base sunlit weathered Texas concrete
+      ctxA.fillStyle = '#6f7378'; ctxA.fillRect(0, 0, size, size);
+      ctxH.fillStyle = '#848484'; ctxH.fillRect(0, 0, size, size);
+      ctxR.fillStyle = '#d8d8d8'; ctxR.fillRect(0, 0, size, size);
 
-      // Concrete aggregate grain
-      for (let i = 0; i < 9000; i++) {
-        const x = Math.random() * size, y = Math.random() * size;
-        const g = 14 + Math.floor(Math.random() * 26);
-        ctxA.fillStyle = `rgb(${g},${g + 2},${g + 6})`;
-        ctxA.fillRect(x, y, 2, 2);
-        const h = 105 + Math.floor(Math.random() * 48);
-        ctxH.fillStyle = `rgb(${h},${h},${h})`;
-        ctxH.fillRect(x, y, 2, 2);
+      // Slab-by-slab subtle concrete pour tonal variation
+      const slab = 128;
+      for (let gx = 0; gx < size; gx += slab) {
+        for (let gy = 0; gy < size; gy += slab) {
+          const dv = Math.floor((Math.sin(gx * 0.031 + gy * 0.017) * 0.5 + (Math.random() - 0.5)) * 11);
+          const v = 108 + dv;
+          ctxA.fillStyle = `rgb(${v + 2},${v + 1},${v - 2})`;
+          ctxA.fillRect(gx, gy, slab, slab);
+          const rv = 205 + dv * 2;
+          ctxR.fillStyle = `rgb(${rv},${rv},${rv})`;
+          ctxR.fillRect(gx, gy, slab, slab);
+        }
       }
 
-      // Concrete slab expansion joints
-      ctxA.strokeStyle = 'rgba(5, 6, 9, 0.72)'; ctxA.lineWidth = 2;
-      ctxH.strokeStyle = 'rgb(42, 42, 42)'; ctxH.lineWidth = 2;
-      for (let p = 0; p < size; p += 128) {
+      // Fine concrete aggregate & coastal salt-dust weathering
+      for (let i = 0; i < 48000; i++) {
+        const x = Math.random() * size, y = Math.random() * size;
+        const g = 82 + Math.floor(Math.random() * 58);
+        const w = 1 + (Math.random() > 0.8 ? 2 : 1);
+        ctxA.fillStyle = `rgba(${g + 3},${g + 1},${g - 2},0.42)`;
+        ctxA.fillRect(x, y, w, w);
+        const h = 108 + Math.floor(Math.random() * 44);
+        ctxH.fillStyle = `rgb(${h},${h},${h})`;
+        ctxH.fillRect(x, y, w, w);
+      }
+
+      // Concrete expansion joints (128px grid)
+      ctxA.strokeStyle = 'rgba(26, 28, 32, 0.72)'; ctxA.lineWidth = 2.5;
+      ctxH.strokeStyle = 'rgb(34, 34, 34)'; ctxH.lineWidth = 3.0;
+      ctxR.strokeStyle = 'rgb(245, 245, 245)'; ctxR.lineWidth = 3.0;
+      for (let p = 0; p <= size; p += slab) {
         ctxA.beginPath(); ctxA.moveTo(p, 0); ctxA.lineTo(p, size); ctxA.stroke();
         ctxA.beginPath(); ctxA.moveTo(0, p); ctxA.lineTo(size, p); ctxA.stroke();
         ctxH.beginPath(); ctxH.moveTo(p, 0); ctxH.lineTo(p, size); ctxH.stroke();
         ctxH.beginPath(); ctxH.moveTo(0, p); ctxH.lineTo(size, p); ctxH.stroke();
       }
 
+      const cx = size * 0.5, cy = size * 0.5;
+
+      // Heavy SPMT / Booster Transporter crawler tire tracks leading from Highway 4 (+Z/SW) to OLM
+      ctxA.save();
+      ctxA.translate(cx, cy);
+      ctxA.rotate(0.42);
+      for (let track = -2; track <= 2; track++) {
+        if (track === 0) continue;
+        const tx = track * 36;
+        ctxA.strokeStyle = 'rgba(34, 32, 30, 0.34)';
+        ctxA.lineWidth = 14;
+        ctxA.beginPath(); ctxA.moveTo(tx, 160); ctxA.lineTo(tx, 980); ctxA.stroke();
+        ctxA.strokeStyle = 'rgba(24, 24, 26, 0.25)';
+        ctxA.setLineDash([7, 9]);
+        ctxA.lineWidth = 12;
+        ctxA.beginPath(); ctxA.moveTo(tx, 160); ctxA.lineTo(tx, 980); ctxA.stroke();
+        ctxA.setLineDash([]);
+      }
+      ctxA.restore();
+
+      // Secondary service road tire marks toward Tank Farm (-X/-Z)
+      ctxA.save();
+      ctxA.translate(cx, cy);
+      ctxA.rotate(-2.35);
+      [-22, 22].forEach(tx => {
+        ctxA.strokeStyle = 'rgba(38, 36, 34, 0.24)';
+        ctxA.lineWidth = 10;
+        ctxA.beginPath(); ctxA.moveTo(tx, 190); ctxA.lineTo(tx, 860); ctxA.stroke();
+      });
+      ctxA.restore();
+
+      // Drainage trenches & recessed steel grates radiating from OLM blast zone
+      for (let i = 0; i < 6; i++) {
+        const ang = (i / 6) * Math.PI * 2 + 0.28;
+        ctxA.save();
+        ctxA.translate(cx, cy);
+        ctxA.rotate(ang);
+        ctxA.fillStyle = 'rgba(20, 24, 28, 0.85)';
+        ctxA.fillRect(128, -9, 320, 18);
+        ctxA.strokeStyle = 'rgba(130, 138, 148, 0.45)';
+        ctxA.lineWidth = 2;
+        for (let gx = 134; gx < 444; gx += 10) {
+          ctxA.beginPath(); ctxA.moveTo(gx, -8); ctxA.lineTo(gx, 8); ctxA.stroke();
+        }
+        ctxH.save(); ctxH.translate(cx, cy); ctxH.rotate(ang);
+        ctxH.fillStyle = 'rgb(28, 28, 28)'; ctxH.fillRect(128, -9, 320, 18);
+        ctxH.restore();
+        ctxR.save(); ctxR.translate(cx, cy); ctxR.rotate(ang);
+        ctxR.fillStyle = 'rgb(115, 115, 115)'; ctxR.fillRect(128, -9, 320, 18);
+        ctxR.restore();
+        ctxA.restore();
+      }
+
+      // 33-Raptor Exhaust Blast Scorch & Damp Water-Deluge Apron around OLM center
+      const scorch = ctxA.createRadialGradient(cx, cy, 42, cx, cy, 340);
+      scorch.addColorStop(0.0, 'rgba(14, 15, 18, 0.92)');
+      scorch.addColorStop(0.32, 'rgba(24, 24, 26, 0.78)');
+      scorch.addColorStop(0.62, 'rgba(42, 40, 38, 0.42)');
+      scorch.addColorStop(0.85, 'rgba(64, 58, 52, 0.16)');
+      scorch.addColorStop(1.0, 'rgba(70, 68, 66, 0.0)');
+      ctxA.fillStyle = scorch;
+      ctxA.beginPath(); ctxA.arc(cx, cy, 340, 0, Math.PI * 2); ctxA.fill();
+
+      // Damp sheen around deluge apron in roughness map (lower roughness = wet reflection)
+      const wetGrad = ctxR.createRadialGradient(cx, cy, 40, cx, cy, 290);
+      wetGrad.addColorStop(0.0, 'rgba(85, 85, 85, 0.92)');
+      wetGrad.addColorStop(0.55, 'rgba(135, 135, 135, 0.65)');
+      wetGrad.addColorStop(1.0, 'rgba(215, 215, 215, 0.0)');
+      ctxR.fillStyle = wetGrad;
+      ctxR.beginPath(); ctxR.arc(cx, cy, 290, 0, Math.PI * 2); ctxR.fill();
+
+      // Crisp Yellow-Black Safety Hazard Perimeter Ring around OLM blast apron
+      const hazR = 235;
+      ctxA.save();
+      ctxA.translate(cx, cy);
+      ctxA.lineWidth = 18;
+      ctxA.strokeStyle = '#d99b1e';
+      ctxA.beginPath(); ctxA.arc(0, 0, hazR, 0, Math.PI * 2); ctxA.stroke();
+      ctxA.strokeStyle = '#181a1e';
+      ctxA.setLineDash([20, 20]);
+      ctxA.beginPath(); ctxA.arc(0, 0, hazR, 0, Math.PI * 2); ctxA.stroke();
+      ctxA.setLineDash([]);
+      // Outer safety lane line
+      ctxA.lineWidth = 5;
+      ctxA.strokeStyle = 'rgba(228, 178, 52, 0.72)';
+      ctxA.beginPath(); ctxA.arc(0, 0, 560, 0, Math.PI * 2); ctxA.stroke();
+      ctxA.restore();
+
+      // Outer concrete apron subtle gravel dust transition near circle edge
+      const edgeDust = ctxA.createRadialGradient(cx, cy, 780, cx, cy, 1024);
+      edgeDust.addColorStop(0.0, 'rgba(138, 126, 106, 0.0)');
+      edgeDust.addColorStop(0.78, 'rgba(138, 126, 106, 0.28)');
+      edgeDust.addColorStop(1.0, 'rgba(146, 130, 104, 0.72)');
+      ctxA.fillStyle = edgeDust;
+      ctxA.fillRect(0, 0, size, size);
+
       const map = new THREE.CanvasTexture(cA);
-      const normalMap = heightCanvasToNormalTex(cH, 1.8, 10, 10);
-      [map, normalMap].forEach(t => {
-        t.wrapS = t.wrapT = THREE.RepeatWrapping;
-        t.repeat.set(10, 10);
+      const normalMap = heightCanvasToNormalTex(cH, 1.9, 1, 1);
+      const roughnessMap = new THREE.CanvasTexture(cR);
+      [map, normalMap, roughnessMap].forEach(t => {
+        t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+        t.repeat.set(1, 1);
         t.anisotropy = maxAniso;
       });
       map.colorSpace = THREE.SRGBColorSpace;
-      return { map, normalMap };
+      return { map, normalMap, roughnessMap };
     }
 
     function createEarthTextures() {
@@ -2993,54 +3258,100 @@
       return { earthMap, cloudMap };
     }
 
-    function createStudioEnv(renderer, type = 'studio') {
+    function createStudioEnv(renderer, type = 'golden') {
+      // V7.0 Procedural HDR Coastal Sky + Gulf Horizon PMREMGenerator Environment Map
       const pmrem = new THREE.PMREMGenerator(renderer);
+      pmrem.compileEquirectangularShader();
       const envScene = new THREE.Scene();
-      const bg = type === 'golden' ? 0x0b0e15 : type === 'night' ? 0x020306 : 0x050609;
-      envScene.background = new THREE.Color(bg);
 
-      // Calibrated cinema softbox reflection strips (high-contrast dark-to-bright liquid steel, zero blown-out white glare)
-      const stripGeo = new THREE.PlaneGeometry(18, 170);
-      const configs = type === 'golden'
-        ? [
-            { pos: [52, 35, 34], rot: [0, -Math.PI * 0.4, 0], color: 0xffb366, mult: 3.1 },
-            { pos: [-50, 42, 18], rot: [0, Math.PI * 0.45, 0], color: 0x60a5fa, mult: 1.6 },
-            { pos: [0, 75, -52], rot: [Math.PI * 0.15, 0, 0], color: 0x3b82f6, mult: 1.25 }
-          ]
-        : type === 'night'
-        ? [
-            { pos: [44, 30, 38], rot: [0, -Math.PI * 0.28, 0], color: 0xd8f0ff, mult: 2.4 },
-            { pos: [-46, 32, -32], rot: [0, Math.PI * 0.72, 0], color: 0x60a5fa, mult: 1.7 }
-          ]
-        : [
-            { pos: [52, 40, 30], rot: [0, -Math.PI * 0.36, 0], color: 0xfff8f0, mult: 2.75 },
-            { pos: [-50, 40, 24], rot: [0, Math.PI * 0.36, 0], color: 0xbfdbfe, mult: 1.85 },
-            { pos: [0, 48, -54], rot: [0, 0, 0], color: 0xe2e8f0, mult: 1.45 },
-            { pos: [14, 58, 58], rot: [0, Math.PI, 0], color: 0xcbd5e1, mult: 1.05 }
-          ];
+      const palettes = {
+        golden: {
+          top: 0x13264c, mid: 0x7b4c60, hor: 0xf69c52, sea: 0x172d44,
+          sun: 0xffc672, sunPos: [-88, 17, -46], sunR: 13, sunMult: 6.2,
+          bounceCol: 0x5aa2e8, bouncePos: [76, 38, 58], bounceMult: 1.65
+        },
+        day: {
+          top: 0x1556a6, mid: 0x60a3dc, hor: 0xd6edfc, sea: 0x0f3d5e,
+          sun: 0xfff8ea, sunPos: [64, 68, 56], sunR: 10, sunMult: 5.2,
+          bounceCol: 0x8cc8f8, bouncePos: [-72, 34, -48], bounceMult: 1.45
+        },
+        night: {
+          top: 0x040a18, mid: 0x0c1e3a, hor: 0x1c375c, sea: 0x040b16,
+          sun: 0xa6ceff, sunPos: [-48, 58, -64], sunR: 6.5, sunMult: 2.4,
+          bounceCol: 0xffe4b8, bouncePos: [56, 18, 48], bounceMult: 2.2
+        }
+      };
+      const key = (type === 'day' || type === 'studio') ? 'day' : (type === 'night' ? 'night' : 'golden');
+      const p = palettes[key];
 
-      configs.forEach(cfg => {
-        const mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(cfg.color).multiplyScalar(cfg.mult), side: THREE.DoubleSide });
-        const m = new THREE.Mesh(stripGeo, mat);
-        m.position.set(...cfg.pos);
-        m.rotation.set(...cfg.rot);
-        envScene.add(m);
+      const domeGeo = new THREE.SphereGeometry(120, 36, 24);
+      const domeMat = new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        uniforms: {
+          uTop: { value: new THREE.Color(p.top) },
+          uMid: { value: new THREE.Color(p.mid) },
+          uHor: { value: new THREE.Color(p.hor) },
+          uSea: { value: new THREE.Color(p.sea) }
+        },
+        vertexShader: `varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+        fragmentShader: `
+          uniform vec3 uTop, uMid, uHor, uSea;
+          varying vec3 vP;
+          void main() {
+            float y = vP.y;
+            vec3 c = y >= 0.0
+              ? mix(mix(uHor, uMid, smoothstep(0.0, 0.24, y)), uTop, smoothstep(0.20, 0.85, y))
+              : mix(uHor * 0.72, uSea, smoothstep(0.0, 0.32, -y));
+            gl_FragColor = vec4(c, 1.0);
+          }
+        `
       });
+      envScene.add(new THREE.Mesh(domeGeo, domeMat));
 
-      const rt = pmrem.fromScene(envScene, 0.035);
+      // HDR Solar / Lunar specular disc for razor-sharp 304L stainless steel highlights
+      const sunDisc = new THREE.Mesh(
+        new THREE.SphereGeometry(p.sunR, 16, 12),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(p.sun).multiplyScalar(p.sunMult) })
+      );
+      sunDisc.position.set(...p.sunPos);
+      envScene.add(sunDisc);
+
+      // Opposite coastal sky / warm horizon bounce lobe
+      const skyBounce = new THREE.Mesh(
+        new THREE.SphereGeometry(32, 12, 8),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(p.bounceCol).multiplyScalar(p.bounceMult) })
+      );
+      skyBounce.position.set(...p.bouncePos);
+      envScene.add(skyBounce);
+
+      // In night or golden mode, add perimeter stadium floodlight reflection strips so 304L steel mirrors the launchpad lights
+      if (key === 'night' || key === 'golden') {
+        const stripGeo = new THREE.PlaneGeometry(10, 48);
+        const fMult = key === 'night' ? 3.8 : 1.35;
+        const fCol = key === 'night' ? 0xfff0d4 : 0xffcf92;
+        [[58, 12, 42, -0.8], [-58, 12, 46, 0.8], [52, 12, -46, -2.3], [-52, 12, -44, 2.3]].forEach(([x, y, z, ry]) => {
+          const sm = new THREE.Mesh(stripGeo, new THREE.MeshBasicMaterial({ color: new THREE.Color(fCol).multiplyScalar(fMult), side: THREE.DoubleSide }));
+          sm.position.set(x, y, z);
+          sm.rotation.y = ry;
+          envScene.add(sm);
+        });
+      }
+
+      const rt = pmrem.fromScene(envScene, 0.022);
+      domeGeo.dispose(); domeMat.dispose();
       pmrem.dispose();
       return rt.texture;
     }
 
-    // ==================== 3. SCENE & CALIBRATED IMAX RENDERER SETUP ====================
+    // ==================== 3. SCENE & CALIBRATED IMAX RENDERER SETUP (V7.0 CINEMATIC STARBASE) ====================
     const wrap = document.getElementById('canvas-wrap');
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x05060a);
-    scene.fog = new THREE.FogExp2(0x05060a, 0.00125);
+    scene.background = new THREE.Color(0x1b2438);
+    scene.fog = new THREE.FogExp2(0xd8935c, 0.00040);
 
     const HERO_CAM_POS = [235, 36, 118];
     const HERO_CAM_TARGET = [12, 54, -22];
-    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.2, 6500);
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.2, 7200);
     camera.position.set(...HERO_CAM_POS);
 
     let renderer;
@@ -3052,25 +3363,39 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.94; // Calibrated IMAX exposure: zero whiteout!
+    renderer.toneMappingExposure = 1.04;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     wrap.appendChild(renderer.domElement);
 
     const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const softSmokeTex = createSoftSmokeTexture();
 
-    // [SS-S5-3] Post-processing: Calibrated IMAX ACES + Selective Bloom (threshold 1.14 -> zero whiteout)
-    const composer = new EffectComposer(renderer);
+    // [V7.0] Selective HDR UnrealBloomPass Pipeline with HalfFloat RenderTarget (zero washout)
+    const bloomRT = new THREE.WebGLRenderTarget(window.innerWidth, window.innerHeight, {
+      type: THREE.HalfFloatType,
+      samples: 4
+    });
+    const composer = new EffectComposer(renderer, bloomRT);
     composer.addPass(new RenderPass(scene, camera));
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.19, 0.36, 1.14);
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.24, 0.40, 0.98);
     composer.addPass(bloomPass);
     composer.addPass(new OutputPass());
 
-    // [SS-S4-2] Custom GLSL Rayleigh + Mie Atmospheric Scattering Sky Dome (seamless ground -> stratosphere -> orbit)
+    // [V7.0] Custom GLSL Rayleigh + Mie Coastal Sky Dome with Solar Disc, Cirrus Clouds & Orbital Altitude Blend
     const skyUniforms = {
-      uSunDir: { value: new THREE.Vector3(0.52, 0.24, 0.82).normalize() },
-      uAltitude: { value: 0.08 },   // 0.0 = Boca Chica dawn/golden, 0.5 = stratosphere, 1.0 = deep space
+      uSunDir: { value: new THREE.Vector3(-0.76, 0.16, -0.52).normalize() },
+      uAltitude: { value: 0.0 },
       uTime: { value: 0.0 },
+      uTopColor: { value: new THREE.Color(0x13264c) },
+      uMidColor: { value: new THREE.Color(0x7c4c5e) },
+      uHorizonColor: { value: new THREE.Color(0xf49b52) },
+      uSunColor: { value: new THREE.Color(0xffc068) },
+      uSunIntensity: { value: 1.42 },
+      uCloudColor: { value: new THREE.Color(0xffcfa0) },
+      uCloudShadow: { value: new THREE.Color(0x543c56) },
+      uCloudOpacity: { value: 0.58 },
+      uStarOpacity: { value: 0.05 },
       uTint: { value: new THREE.Color(0x16243d) }
     };
     const skyDomeMat = new THREE.ShaderMaterial({
@@ -3090,85 +3415,162 @@
         uniform vec3 uSunDir;
         uniform float uAltitude;
         uniform float uTime;
-        uniform vec3 uTint;
+        uniform vec3 uTopColor;
+        uniform vec3 uMidColor;
+        uniform vec3 uHorizonColor;
+        uniform vec3 uSunColor;
+        uniform float uSunIntensity;
+        uniform vec3 uCloudColor;
+        uniform vec3 uCloudShadow;
+        uniform float uCloudOpacity;
+        uniform float uStarOpacity;
         varying vec3 vWorldDir;
+
+        float hash21(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+        float vnoise(vec2 p) {
+          vec2 i = floor(p), f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x),
+            mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x),
+            f.y
+          );
+        }
+        float fbmCloud(vec2 p) {
+          float v = 0.0, a = 0.5;
+          mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+          for (int i = 0; i < 4; i++) {
+            v += a * vnoise(p);
+            p = rot * p * 2.04 + vec2(1.7, 9.2);
+            a *= 0.5;
+          }
+          return v;
+        }
+        float hash31(vec3 p) {
+          p = fract(p * 0.1031);
+          p += dot(p, p.yzx + 33.33);
+          return fract((p.x + p.y) * p.z);
+        }
+
         void main() {
           vec3 dir = normalize(vWorldDir);
-          float h = clamp(dir.y, -0.15, 1.0);
-          float horizon = pow(1.0 - clamp(h, 0.0, 1.0), 4.2);
-          float zenithFade = smoothstep(-0.08, 0.55, h);
-          // Rayleigh blue zenith + warm golden-amber Boca Chica coastal horizon
-          vec3 groundZenith = mix(vec3(0.03, 0.07, 0.16), uTint * 0.65, 0.45);
-          vec3 groundHorizon = vec3(0.55, 0.34, 0.22) * (1.0 - smoothstep(0.0, 0.65, uAltitude));
-          vec3 stratoBlue = vec3(0.02, 0.08, 0.22);
-          vec3 spaceBlack = vec3(0.008, 0.011, 0.020);
-          // Sun Mie forward scattering glow
-          float sunDot = max(dot(dir, normalize(uSunDir)), 0.0);
-          float mie = pow(sunDot, 24.0) * 0.48 + pow(sunDot, 180.0) * 0.85;
-          vec3 sunCol = vec3(1.0, 0.68, 0.38) * mie * (1.0 - smoothstep(0.25, 0.85, uAltitude));
-          vec3 atmoCol = mix(groundZenith, groundHorizon, horizon * 0.72) + sunCol;
-          // Altitude blend: ground -> stratosphere -> deep space
-          vec3 col = mix(atmoCol, stratoBlue * (0.45 + 0.55 * horizon), smoothstep(0.08, 0.55, uAltitude));
-          col = mix(col, spaceBlack, smoothstep(0.45, 0.96, uAltitude));
-          // Subtle horizon band in lower hemisphere
-          if (h < 0.0) {
-            col = mix(col, vec3(0.015, 0.025, 0.045), smoothstep(0.0, -0.15, h));
+          float h = clamp(dir.y, 0.0, 1.0);
+          vec3 sunD = normalize(uSunDir);
+          float sunAmt = max(dot(dir, sunD), 0.0);
+
+          // Rayleigh coastal vertical gradient
+          vec3 atmoCol = mix(uHorizonColor, uMidColor, smoothstep(0.0, 0.24, h));
+          atmoCol = mix(atmoCol, uTopColor, smoothstep(0.20, 0.82, h));
+
+          // Mie warm solar aureole + crisp solar disc
+          float horizonBand = exp(-abs(dir.y) * 7.2);
+          float atmoFade = 1.0 - smoothstep(0.25, 0.88, uAltitude);
+          atmoCol += uSunColor * pow(sunAmt, 4.0) * 0.28 * uSunIntensity * (0.45 + 0.55 * horizonBand) * atmoFade;
+          atmoCol += uSunColor * pow(sunAmt, 28.0) * 0.36 * uSunIntensity * atmoFade;
+          atmoCol += uSunColor * pow(sunAmt, 420.0) * 2.05 * uSunIntensity * atmoFade;
+
+          // High-altitude cirrus & coastal cloud streaks
+          if (uCloudOpacity > 0.01 && dir.y > 0.014 && atmoFade > 0.05) {
+            vec2 cloudUV = dir.xz / (dir.y + 0.16) * 0.82 + vec2(uTime * 0.0038, -uTime * 0.0018);
+            float n1 = fbmCloud(cloudUV * 1.35);
+            float n2 = fbmCloud(cloudUV * 3.05 - vec2(uTime * 0.005, 0.0));
+            float cloudMask = smoothstep(0.45, 0.79, n1 * 0.72 + n2 * 0.28);
+            float elevFade = smoothstep(0.014, 0.13, dir.y) * smoothstep(0.95, 0.26, dir.y);
+            float sunLit = smoothstep(0.2, 0.88, n2) * 0.55 + pow(sunAmt, 5.0) * 0.68;
+            vec3 cCol = mix(uCloudShadow, uCloudColor, clamp(sunLit, 0.0, 1.0));
+            atmoCol = mix(atmoCol, cCol, cloudMask * elevFade * uCloudOpacity * atmoFade);
+          }
+
+          // Crisp pinpoint twinkling stars in Night Floodlights mode or high altitude
+          float effStar = max(uStarOpacity, smoothstep(0.32, 0.85, uAltitude) * 0.9);
+          if (effStar > 0.02 && dir.y > 0.04) {
+            vec3 sp = dir * 320.0;
+            vec3 starCell = floor(sp);
+            vec3 cellLocal = fract(sp) - 0.5;
+            float rnd = hash31(starCell);
+            if (rnd > 0.992) {
+              float d = length(cellLocal);
+              float core = smoothstep(0.16, 0.02, d);
+              float twinkle = 0.68 + 0.32 * sin(uTime * (2.0 + rnd * 5.5) + rnd * 85.0);
+              float bright = core * smoothstep(0.992, 0.9995, rnd) * twinkle * smoothstep(0.04, 0.24, dir.y);
+              atmoCol += vec3(0.86, 0.93, 1.0) * bright * 1.35 * effStar;
+            }
+          }
+
+          // Seamless altitude blend: ground -> stratosphere -> deep space
+          vec3 stratoBlue = vec3(0.02, 0.09, 0.26);
+          vec3 spaceBlack = vec3(0.008, 0.012, 0.022);
+          float horLow = pow(1.0 - h, 4.0);
+          vec3 col = mix(atmoCol, stratoBlue * (0.45 + 0.55 * horLow), smoothstep(0.14, 0.58, uAltitude));
+          col = mix(col, spaceBlack, smoothstep(0.48, 0.96, uAltitude));
+
+          // Below-horizon mirror band so horizon transition is seamless
+          if (dir.y < 0.0) {
+            vec3 belowCol = mix(uHorizonColor * 0.78, uTopColor * 0.35, clamp(-dir.y * 4.5, 0.0, 1.0));
+            col = mix(belowCol, spaceBlack, smoothstep(0.45, 0.92, uAltitude));
           }
           gl_FragColor = vec4(col, 1.0);
         }
       `
     });
-    const skyDome = new THREE.Mesh(new THREE.SphereGeometry(2800, 40, 28), skyDomeMat);
+    const skyDome = new THREE.Mesh(new THREE.SphereGeometry(3600, 64, 36), skyDomeMat);
     scene.add(skyDome);
 
     let cinematicQuality = true;
+    let currentLightingMode = 'golden';
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.055;
     controls.target.set(...HERO_CAM_TARGET);
-    controls.maxDistance = 420;
+    controls.maxDistance = 480;
     controls.minDistance = 7;
 
-    // Calibrated Architectural 3-Point Lighting Rig (High Metallic Contrast, Zero Overexposure)
-    const ambLight = new THREE.AmbientLight(0xcbd5e1, 0.26);
+    // Calibrated Architectural 3-Point Coastal Lighting Rig
+    const ambLight = new THREE.AmbientLight(0xdbe8f8, 0.34);
     scene.add(ambLight);
 
-    const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x151923, 0.32);
+    const hemiLight = new THREE.HemisphereLight(0xf6c398, 0x263848, 0.78);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff5e8, 2.2);
-    keyLight.position.set(74, 132, 86);
+    const keyLight = new THREE.DirectionalLight(0xffbe76, 2.85);
+    keyLight.position.set(-148, 72, -88);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
     keyLight.shadow.bias = -0.0004;
     keyLight.shadow.normalBias = 0.04;
     keyLight.shadow.camera.near = 10;
-    keyLight.shadow.camera.far = 360;
-    keyLight.shadow.camera.left = -75;
-    keyLight.shadow.camera.right = 75;
-    keyLight.shadow.camera.top = 160;
-    keyLight.shadow.camera.bottom = -35;
+    keyLight.shadow.camera.far = 520;
+    keyLight.shadow.camera.left = -125;
+    keyLight.shadow.camera.right = 125;
+    keyLight.shadow.camera.top = 180;
+    keyLight.shadow.camera.bottom = -55;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x7dd3fc, 1.35);
-    rimLight.position.set(-84, 108, -76);
+    const rimLight = new THREE.DirectionalLight(0x78b8f0, 1.25);
+    rimLight.position.set(130, 112, 118);
     scene.add(rimLight);
 
-    const frontFillLight = new THREE.DirectionalLight(0xcbd5e1, 0.55);
-    frontFillLight.position.set(16, 78, 118);
+    const frontFillLight = new THREE.DirectionalLight(0xffd9b0, 0.68);
+    frontFillLight.position.set(84, 62, 128);
     scene.add(frontFillLight);
 
     const envMaps = {
-      studio: createStudioEnv(renderer, 'studio'),
-      golden: null,
+      golden: createStudioEnv(renderer, 'golden'),
+      day: null,
       night: null
     };
-    function getEnvMap(type = 'studio') {
-      if (!envMaps[type]) envMaps[type] = createStudioEnv(renderer, type);
-      return envMaps[type];
+    function getEnvMap(type = 'golden') {
+      const k = (type === 'day' || type === 'studio') ? 'day' : (type === 'night' ? 'night' : 'golden');
+      if (!envMaps[k]) envMaps[k] = createStudioEnv(renderer, k);
+      return envMaps[k];
     }
-    scene.environment = getEnvMap('studio');
+    scene.environment = getEnvMap('golden');
+    scene.environmentIntensity = 0.96;
 
     // Deep-Space Multi-Magnitude Starfield Dome
     const starCount = 2400;
@@ -3193,7 +3595,7 @@
     starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
     const starField = new THREE.Points(
       starGeo,
-      new THREE.PointsMaterial({ size: 2.2, vertexColors: true, transparent: true, opacity: 0.78, depthWrite: false, fog: false })
+      new THREE.PointsMaterial({ size: 1.25, vertexColors: true, transparent: true, opacity: 0.72, depthWrite: false, fog: false })
     );
     scene.add(starField);
 
@@ -3734,15 +4136,17 @@
             float freq = mix(24.0, 14.0, uIsVacuum);
             float diamondWave = pow(max(0.0, sin(axial * freq - uTime * 28.0) * 0.5 + 0.5), 3.6);
             float flicker = 0.88 + 0.12 * sin(uTime * 47.0 + axial * 19.0);
-            // Methalox spectral palette: electric violet-blue outer sheath + incandescent white-amber Mach nodes
-            vec3 blueViolet = mix(vec3(0.45, 0.72, 2.35), vec3(0.58, 0.42, 2.55), axial);
-            vec3 amberCore  = vec3(2.55, 1.55, 0.62);
-            vec3 diamondHot = vec3(2.8, 2.45, 2.1);
-            vec3 baseCol = mix(blueViolet, amberCore, uIsCore * 0.78 + (1.0 - uIsVacuum) * 0.28 * (1.0 - axial));
-            vec3 col = baseCol + diamondHot * diamondWave * (0.55 + 0.65 * uIsCore) * (1.0 - axial * 0.55);
-            float taper = smoothstep(0.0, 0.08, axial) * pow(1.0 - axial, mix(1.35, 1.85, uIsVacuum));
-            float alpha = taper * fresnel * uIntensity * flicker;
-            gl_FragColor = vec4(col * (0.75 + 0.55 * uIntensity), clamp(alpha, 0.0, 1.0));
+            // V7.0 Methalox Raptor Spectral Palette: translucent violet-blue-white core Mach diamonds + fiery orange-amber shear layer
+            float shearNoise = 0.84 + 0.16 * sin(axial * 36.0 - uTime * 54.0);
+            vec3 violetCore = mix(vec3(0.55, 0.78, 2.45), vec3(0.68, 0.36, 2.55), axial);
+            vec3 orangeShear = mix(vec3(2.55, 1.05, 0.22), vec3(2.25, 0.58, 0.10), axial);
+            vec3 diamondWhite = vec3(3.15, 2.85, 2.55);
+            float outerMix = (1.0 - uIsCore) * (1.0 - uIsVacuum) * (0.35 + 0.55 * (1.0 - fresnel));
+            vec3 baseCol = mix(violetCore, orangeShear, clamp(outerMix + (1.0 - uIsCore) * 0.28 * axial, 0.0, 0.92));
+            vec3 col = baseCol * shearNoise + diamondWhite * diamondWave * (0.68 + 0.85 * uIsCore) * (1.0 - axial * 0.45);
+            float taper = smoothstep(0.0, 0.06, axial) * pow(1.0 - axial, mix(1.22, 1.80, uIsVacuum));
+            float alpha = taper * pow(fresnel, mix(0.55, 0.75, uIsCore)) * uIntensity * flicker;
+            gl_FragColor = vec4(col * (0.85 + 0.62 * uIntensity), clamp(alpha, 0.0, 1.0));
           }
         `
       });
@@ -4449,9 +4853,10 @@
       color: 0xffffff,
       map: concreteTex.map,
       normalMap: concreteTex.normalMap,
-      normalScale: new THREE.Vector2(0.55, 0.55),
-      roughness: 0.92,
-      metalness: 0.06
+      normalScale: new THREE.Vector2(0.75, 0.75),
+      roughnessMap: concreteTex.roughnessMap,
+      roughness: 0.94,
+      metalness: 0.05
     });
     const matTowerSteel = new THREE.MeshStandardMaterial({ color: 0x262c36, metalness: 0.84, roughness: 0.44 });
     const matPadSteel = new THREE.MeshStandardMaterial({ color: 0x343b47, metalness: 0.88, roughness: 0.36 });
@@ -4471,7 +4876,7 @@
     );
     hazardRing.rotation.x = -Math.PI / 2;
     hazardRing.position.y = -20.96;
-    starbaseGroup.add(hazardRing);
+    hazardRing.visible = false; starbaseGroup.add(hazardRing);
 
     // OLM Launch Mount Group (smoothly fades/hides during 33-Raptor under-view & exploded view)
     const olmMountGroup = new THREE.Group();
@@ -4581,26 +4986,78 @@
     delugeNozzleInst.instanceMatrix.needsUpdate = true;
     olmMountGroup.add(delugeNozzleInst);
 
-    // [SS-S5-1] OLM Deluge High-Pressure Steam & Water-Mist Shockwave Cloud
-    const delugeSteamCount = 220;
+    // [V7.0] Giant Multi-Layered Water Deluge Steam Shockwave Cloud + Heat-Wave Embers + Dynamic Ignition Light
+    const delugeSteamCount = 420;
     const delugeSteamPos = new Float32Array(delugeSteamCount * 3);
+    const delugeSteamCol = new Float32Array(delugeSteamCount * 3);
     const delugeSteamData = [];
     for (let i = 0; i < delugeSteamCount; i++) {
       const a = Math.random() * Math.PI * 2;
-      const r = 4 + Math.random() * 14;
-      delugeSteamData.push({ a, r, spd: 18 + Math.random() * 32, lift: 2.5 + Math.random() * 7.5, phase: Math.random() });
+      const r = 3.5 + Math.random() * 16;
+      const isCoreGlow = r < 11.5 && Math.random() > 0.35;
+      delugeSteamData.push({
+        a, r,
+        spd: 16 + Math.random() * 38,
+        lift: 3.5 + Math.random() * 12.5,
+        phase: Math.random(),
+        swirl: (Math.random() - 0.5) * 0.45,
+        isCoreGlow
+      });
       delugeSteamPos[i * 3] = Math.cos(a) * r;
-      delugeSteamPos[i * 3 + 1] = -19.5;
+      delugeSteamPos[i * 3 + 1] = -19.4;
       delugeSteamPos[i * 3 + 2] = Math.sin(a) * r;
+      // Warm orange under-lit steam near flame trench, crisp billowing white mist outward
+      delugeSteamCol[i * 3]     = isCoreGlow ? 1.00 : 0.94;
+      delugeSteamCol[i * 3 + 1] = isCoreGlow ? 0.84 : 0.96;
+      delugeSteamCol[i * 3 + 2] = isCoreGlow ? 0.68 : 1.00;
     }
     const delugeSteamGeo = new THREE.BufferGeometry();
     delugeSteamGeo.setAttribute('position', new THREE.BufferAttribute(delugeSteamPos, 3));
+    delugeSteamGeo.setAttribute('color', new THREE.BufferAttribute(delugeSteamCol, 3));
     const delugeSteamMat = new THREE.PointsMaterial({
-      color: 0xeaf4ff, size: 11.5, transparent: true, opacity: 0.0, depthWrite: false
+      map: softSmokeTex,
+      vertexColors: true,
+      size: 24.0,
+      sizeAttenuation: true,
+      transparent: true,
+      opacity: 0.0,
+      depthWrite: false
     });
     const delugeSteamPoints = new THREE.Points(delugeSteamGeo, delugeSteamMat);
     delugeSteamPoints.visible = false;
     starbaseGroup.add(delugeSteamPoints);
+
+    // Layer 2: Incandescent Heat-Wave & Flame-Trench Vapor Sparks
+    const heatWaveCount = 140;
+    const heatWavePos = new Float32Array(heatWaveCount * 3);
+    const heatWaveData = [];
+    for (let i = 0; i < heatWaveCount; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = 2 + Math.random() * 10;
+      heatWaveData.push({ a, r, spd: 26 + Math.random() * 44, lift: 5 + Math.random() * 16, phase: Math.random() });
+      heatWavePos[i * 3] = Math.cos(a) * r;
+      heatWavePos[i * 3 + 1] = -19.0;
+      heatWavePos[i * 3 + 2] = Math.sin(a) * r;
+    }
+    const heatWaveGeo = new THREE.BufferGeometry();
+    heatWaveGeo.setAttribute('position', new THREE.BufferAttribute(heatWavePos, 3));
+    const heatWaveMat = new THREE.PointsMaterial({
+      map: softSmokeTex,
+      color: 0xffa64d,
+      size: 13.5,
+      blending: THREE.AdditiveBlending,
+      transparent: true,
+      opacity: 0.0,
+      depthWrite: false
+    });
+    const heatWavePoints = new THREE.Points(heatWaveGeo, heatWaveMat);
+    heatWavePoints.visible = false;
+    starbaseGroup.add(heatWavePoints);
+
+    // Dynamic High-Intensity 33-Raptor Launch Ignition PointLight (illuminates OLM, Tower, Pad & Gulf Water!)
+    const launchFlameLight = new THREE.PointLight(0xff963a, 0, 340, 1.55);
+    launchFlameLight.position.set(0, -10, 0);
+    starbaseGroup.add(launchFlameLight);
 
     // Booster Quick Disconnect (BQD) Armored Hood + Cryogenic Feed Pipe Bridge
     const bqdHood = new THREE.Mesh(new THREE.BoxGeometry(3.4, 4.0, 2.9), olmPadMat);
@@ -4865,104 +5322,531 @@
     }
     const sqdVentGeo = new THREE.BufferGeometry();
     sqdVentGeo.setAttribute('position', new THREE.BufferAttribute(sqdVentPos, 3));
-    const sqdVentMat = new THREE.PointsMaterial({ color: 0xe0f2fe, size: 2.2, transparent: true, opacity: 0.28, depthWrite: false });
+    const sqdVentMat = new THREE.PointsMaterial({ map: softSmokeTex, color: 0xeaf6ff, size: 4.8, transparent: true, opacity: 0.34, depthWrite: false });
     const sqdVentPoints = new THREE.Points(sqdVentGeo, sqdVentMat);
     sqdArmGroup.add(sqdVentPoints);
 
-    // [SS-S4-1 & SS-S4-2] Boca Chica Starbase Complex: Cryo Tank Farm, Spherical LOX Tanks, Blast Walls, Floodlight Towers & Gulf Coast Wetlands
+    // [V7.0 CINEMATIC STARBASE] Boca Chica Complex: High-Detail Tank Farm + Cryo Pipe Rack + COPVs + 4 Truss Floodlights + Volumetric Cones + Highway 4 + Mega Bay + Gulf Coast Dunes & Animated Ocean
     const starbaseComplex = new THREE.Group();
     starbaseComplex.position.y = -21;
     starbaseGroup.add(starbaseComplex);
 
-    // Vertical Cryogenic Storage Tank Farm (8 tanks via InstancedMesh)
-    const farmTankGeo = new THREE.CylinderGeometry(2.6, 2.6, 26, 20);
-    const farmTankMat = new THREE.MeshStandardMaterial({ color: 0xdbe3ec, metalness: 0.55, roughness: 0.36 });
-    const farmTankInst = new THREE.InstancedMesh(farmTankGeo, farmTankMat, 8);
+    // Concrete Apron Perimeter Curb Ring (seamless pad-to-berm transition)
+    const padCurb = new THREE.Mesh(
+      new THREE.TorusGeometry(144.8, 0.55, 8, 96),
+      new THREE.MeshStandardMaterial({ color: 0x7b7872, roughness: 0.92, metalness: 0.04 })
+    );
+    padCurb.rotation.x = Math.PI / 2;
+    padCurb.position.y = 0.18;
+    starbaseComplex.add(padCurb);
+
+    // 1. Industrial Cryogenic Propellant Tank Farm (8 Vertical White Insulated LOX/CH4 Tanks with Hemispherical Domes, Ribbed Jackets, Catwalks & Cryo Pipe Rack)
+    const farmTankMat = new THREE.MeshStandardMaterial({ color: 0xe6ecf2, metalness: 0.34, roughness: 0.36 });
+    const farmBandMat = new THREE.MeshStandardMaterial({ color: 0xaab5c2, metalness: 0.65, roughness: 0.32 });
+    const cryoPipeMat = new THREE.MeshStandardMaterial({ color: 0xd0dae6, metalness: 0.82, roughness: 0.24 });
     const _fbDummy = new THREE.Object3D();
+
+    const tankCoords = [];
     for (let i = 0; i < 8; i++) {
       const col = i % 4, row = Math.floor(i / 4);
-      _fbDummy.position.set(-54 - col * 8.2, 13.0, -34 - row * 11.5);
-      _fbDummy.rotation.set(0, 0, 0);
-      _fbDummy.scale.set(1, 1, 1);
-      _fbDummy.updateMatrix();
-      farmTankInst.setMatrixAt(i, _fbDummy.matrix);
+      tankCoords.push([-52 - col * 8.6, -34 - row * 12.2]);
     }
-    farmTankInst.instanceMatrix.needsUpdate = true;
-    starbaseComplex.add(farmTankInst);
+    const tankCylGeo = new THREE.CylinderGeometry(2.65, 2.65, 22.5, 24);
+    const tankDomeGeo = new THREE.SphereGeometry(2.65, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.5);
+    const tankSkirtGeo = new THREE.CylinderGeometry(2.72, 2.95, 3.8, 20);
+    const tankRingGeo = new THREE.TorusGeometry(2.69, 0.09, 8, 28);
+    const tankVentStackGeo = new THREE.CylinderGeometry(0.18, 0.24, 4.2, 8);
 
-    // Twin Giant Spherical Liquid Oxygen Cryo Tanks on support legs
-    [-76, -95].forEach(sx => {
-      const sph = new THREE.Mesh(new THREE.SphereGeometry(7.2, 24, 18), farmTankMat);
-      sph.position.set(sx, 11.5, -14);
+    const farmCylInst = new THREE.InstancedMesh(tankCylGeo, farmTankMat, 8);
+    const farmTopDomeInst = new THREE.InstancedMesh(tankDomeGeo, farmTankMat, 8);
+    const farmSkirtInst = new THREE.InstancedMesh(tankSkirtGeo, matTowerSteel, 8);
+    const farmVentInst = new THREE.InstancedMesh(tankVentStackGeo, cryoPipeMat, 8);
+    const farmRingInst = new THREE.InstancedMesh(tankRingGeo, farmBandMat, 24);
+    farmCylInst.castShadow = true; farmCylInst.receiveShadow = true;
+
+    tankCoords.forEach(([tx, tz], idx) => {
+      _fbDummy.position.set(tx, 14.8, tz); _fbDummy.rotation.set(0, 0, 0); _fbDummy.scale.set(1, 1, 1); _fbDummy.updateMatrix();
+      farmCylInst.setMatrixAt(idx, _fbDummy.matrix);
+      _fbDummy.position.set(tx, 26.05, tz); _fbDummy.updateMatrix();
+      farmTopDomeInst.setMatrixAt(idx, _fbDummy.matrix);
+      _fbDummy.position.set(tx, 1.9, tz); _fbDummy.updateMatrix();
+      farmSkirtInst.setMatrixAt(idx, _fbDummy.matrix);
+      _fbDummy.position.set(tx, 29.8, tz); _fbDummy.updateMatrix();
+      farmVentInst.setMatrixAt(idx, _fbDummy.matrix);
+      [8.5, 15.0, 21.5].forEach((ry, ri) => {
+        _fbDummy.position.set(tx, ry, tz); _fbDummy.rotation.set(Math.PI / 2, 0, 0); _fbDummy.updateMatrix();
+        farmRingInst.setMatrixAt(idx * 3 + ri, _fbDummy.matrix);
+      });
+    });
+    [farmCylInst, farmTopDomeInst, farmSkirtInst, farmVentInst, farmRingInst].forEach(inst => {
+      inst.instanceMatrix.needsUpdate = true;
+      starbaseComplex.add(inst);
+    });
+
+    // Elevated Aluminum Service Catwalks & Handrails Connecting Tank Farm Tops
+    [-34, -46.2].forEach(rz => {
+      const catwalk = new THREE.Mesh(new THREE.BoxGeometry(31.5, 0.24, 1.5), matSteelTrim);
+      catwalk.position.set(-64.9, 28.6, rz);
+      starbaseComplex.add(catwalk);
+      [-0.72, 0.72].forEach(hz => {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(31.5, 0.08, 0.08), matTitanium);
+        rail.position.set(-64.9, 29.65, rz + hz);
+        starbaseComplex.add(rail);
+      });
+    });
+    const crossBridge = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.24, 12.2), matSteelTrim);
+    crossBridge.position.set(-64.9, 28.6, -40.1);
+    starbaseComplex.add(crossBridge);
+
+    // Silvery Cryogenic Transfer Pipe Rack (管廊) Routing from Tank Farm to OLM
+    const pipeRackGrp = new THREE.Group();
+    for (let px = -52; px <= -14; px += 7.5) {
+      [-1.4, 1.4].forEach(pz => {
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.28, 4.6, 0.28), matTowerSteel);
+        post.position.set(px, 2.3, -27.5 + pz);
+        pipeRackGrp.add(post);
+      });
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.28, 3.2), matTowerSteel);
+      beam.position.set(px, 4.4, -27.5);
+      pipeRackGrp.add(beam);
+    }
+    [-0.9, 0.0, 0.9].forEach((po, pi) => {
+      const pipeRun = new THREE.Mesh(new THREE.CylinderGeometry(0.32 - pi * 0.04, 0.32 - pi * 0.04, 42, 12), cryoPipeMat);
+      pipeRun.rotation.z = Math.PI / 2;
+      pipeRun.position.set(-33, 4.85, -27.5 + po);
+      pipeRackGrp.add(pipeRun);
+      // 90-deg turn toward OLM base
+      const pipeTurn = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.30, 24, 12), cryoPipeMat);
+      pipeTurn.rotation.x = Math.PI / 2;
+      pipeTurn.position.set(-12.5 + po * 0.9, 4.85, -15.5);
+      pipeRackGrp.add(pipeTurn);
+    });
+    starbaseComplex.add(pipeRackGrp);
+
+    // Tank Farm Cryogenic Boil-Off Vent Vapor Plumes (soft cloud sprites)
+    const tankVentCount = 64;
+    const tankVentPos = new Float32Array(tankVentCount * 3);
+    const tankVentData = [];
+    for (let i = 0; i < tankVentCount; i++) {
+      const [tx, tz] = tankCoords[i % 8];
+      const phase = Math.random();
+      tankVentData.push({ tx, tz, phase, drift: 0.6 + Math.random() * 0.8 });
+      tankVentPos[i * 3] = tx + phase * 8.0;
+      tankVentPos[i * 3 + 1] = 31.8 + phase * 10.0;
+      tankVentPos[i * 3 + 2] = tz + phase * 3.5;
+    }
+    const tankVentGeo = new THREE.BufferGeometry();
+    tankVentGeo.setAttribute('position', new THREE.BufferAttribute(tankVentPos, 3));
+    const tankVentMat = new THREE.PointsMaterial({
+      map: softSmokeTex, color: 0xf0f6ff, size: 7.5, transparent: true, opacity: 0.30, depthWrite: false
+    });
+    const tankVentPoints = new THREE.Points(tankVentGeo, tankVentMat);
+    starbaseComplex.add(tankVentPoints);
+
+    // 2. Twin Giant Spherical LOX/LN2 Cryo Tanks + Horizontal High-Pressure COPV / Subcooler Bank
+    [-78, -98].forEach(sx => {
+      const sph = new THREE.Mesh(new THREE.SphereGeometry(7.4, 28, 20), farmTankMat);
+      sph.position.set(sx, 11.8, -12);
+      sph.castShadow = true; sph.receiveShadow = true;
       starbaseComplex.add(sph);
+      // Equatorial weld belt
+      const eqBelt = new THREE.Mesh(new THREE.TorusGeometry(7.44, 0.14, 8, 36), farmBandMat);
+      eqBelt.rotation.x = Math.PI / 2;
+      eqBelt.position.set(sx, 11.8, -12);
+      starbaseComplex.add(eqBelt);
       for (let l = 0; l < 6; l++) {
         const la = (l / 6) * Math.PI * 2;
-        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.35, 11.5, 8), matTowerSteel);
-        leg.position.set(sx + Math.cos(la) * 5.6, 5.75, -14 + Math.sin(la) * 5.6);
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.38, 12.2, 8), matTowerSteel);
+        leg.position.set(sx + Math.cos(la) * 5.8, 6.1, -12 + Math.sin(la) * 5.8);
         starbaseComplex.add(leg);
       }
     });
 
-    // Concrete Blast Protection Walls around Tank Farm
-    const blastWallMat = new THREE.MeshStandardMaterial({ color: 0x525864, roughness: 0.92, metalness: 0.05 });
-    const bw1 = new THREE.Mesh(new THREE.BoxGeometry(58, 7.5, 1.4), blastWallMat);
-    bw1.position.set(-68, 3.75, -24); starbaseComplex.add(bw1);
-    const bw2 = new THREE.Mesh(new THREE.BoxGeometry(1.4, 7.5, 34), blastWallMat);
-    bw2.position.set(-40, 3.75, -40); starbaseComplex.add(bw2);
+    // Horizontal High-Pressure COPV / LN2 Subcooler Vessels on Concrete Saddles
+    for (let c = 0; c < 4; c++) {
+      const cz = 8 + c * 4.4;
+      const copv = new THREE.Mesh(new THREE.CapsuleGeometry(1.15, 12.5, 10, 16), farmTankMat);
+      copv.rotation.z = Math.PI / 2;
+      copv.position.set(-72, 2.2, cz);
+      copv.castShadow = true;
+      starbaseComplex.add(copv);
+      [-4.2, 4.2].forEach(ox => {
+        const saddle = new THREE.Mesh(new THREE.BoxGeometry(0.85, 1.8, 2.3), matConcrete);
+        saddle.position.set(-72 + ox, 0.9, cz);
+        starbaseComplex.add(saddle);
+      });
+    }
 
-    // High-Mast Floodlight Towers (InstancedMesh poles + HDR lamps)
-    const mastPoleGeo = new THREE.CylinderGeometry(0.18, 0.32, 34, 8);
-    const floodCoords = [[48, 36], [56, -28], [-38, 46], [-78, 28], [26, -54], [-18, -56]];
-    const floodPoleInst = new THREE.InstancedMesh(mastPoleGeo, matTowerSteel, floodCoords.length);
-    const floodLampMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.1, 1.85, 1.35) });
-    floodCoords.forEach(([fx, fz], idx) => {
-      _fbDummy.position.set(fx, 17, fz);
-      _fbDummy.rotation.set(0, 0, 0);
-      _fbDummy.scale.set(1, 1, 1);
-      _fbDummy.updateMatrix();
-      floodPoleInst.setMatrixAt(idx, _fbDummy.matrix);
-      const lamp = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.85, 0.65), floodLampMat);
-      lamp.position.set(fx, 34.2, fz);
-      lamp.lookAt(0, 18, 0);
-      starbaseComplex.add(lamp);
+    // Reinforced Concrete Blast Protection Walls with Buttress Pilasters around Tank Farm
+    const blastWallMat = new THREE.MeshStandardMaterial({ color: 0x767a80, roughness: 0.92, metalness: 0.04 });
+    const bw1 = new THREE.Mesh(new THREE.BoxGeometry(62, 8.2, 1.5), blastWallMat);
+    bw1.position.set(-69, 4.1, -23.5); bw1.castShadow = true; bw1.receiveShadow = true; starbaseComplex.add(bw1);
+    const bw2 = new THREE.Mesh(new THREE.BoxGeometry(1.5, 8.2, 36), blastWallMat);
+    bw2.position.set(-39, 4.1, -41); bw2.castShadow = true; bw2.receiveShadow = true; starbaseComplex.add(bw2);
+    for (let bx = -96; bx <= -42; bx += 9) {
+      const pilaster = new THREE.Mesh(new THREE.BoxGeometry(0.9, 8.3, 2.4), blastWallMat);
+      pilaster.position.set(bx, 4.15, -23.5);
+      starbaseComplex.add(pilaster);
+    }
+
+    // 3. 4 Towering Perimeter Lattice-Truss Floodlight Towers + GLSL Volumetric Light Cones
+    const floodTowerCoords = [
+      [52, 42],
+      [58, -36],
+      [-46, 52],
+      [18, -58]
+    ];
+    const floodLampMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.8, 2.35, 1.65) });
+    const floodConeUniformsList = [];
+    const floodSpotLights = [];
+
+    function createVolumetricConeMat() {
+      const u = {
+        uColor: { value: new THREE.Color(0xffdfa8) },
+        uOpacity: { value: 0.24 },
+        uTime: { value: 0.0 }
+      };
+      floodConeUniformsList.push(u);
+      return new THREE.ShaderMaterial({
+        uniforms: u,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        vertexShader: `
+          varying vec2 vUv;
+          varying vec3 vNormalV;
+          varying vec3 vViewDir;
+          void main() {
+            vUv = uv;
+            vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+            vNormalV = normalize(normalMatrix * normal);
+            vViewDir = normalize(-mvPos.xyz);
+            gl_Position = projectionMatrix * mvPos;
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 uColor;
+          uniform float uOpacity;
+          uniform float uTime;
+          varying vec2 vUv;
+          varying vec3 vNormalV;
+          varying vec3 vViewDir;
+          void main() {
+            if (uOpacity < 0.005) discard;
+            // ConeGeometry: vUv.y = 1 at apex (lamp), 0 at far base
+            float axial = clamp(vUv.y, 0.0, 1.0);
+            float distFade = pow(axial, 1.45) * smoothstep(1.0, 0.88, axial);
+            float edgeSoft = pow(abs(dot(normalize(vNormalV), normalize(vViewDir))), 2.35);
+            float dust = 0.90 + 0.10 * sin(vUv.x * 18.0 + uTime * 0.7) * cos(axial * 12.0 - uTime * 0.4);
+            float a = distFade * edgeSoft * uOpacity * dust;
+            gl_FragColor = vec4(uColor * (0.95 + 0.35 * axial), clamp(a, 0.0, 0.85));
+          }
+        `
+      });
+    }
+
+    // Cone apex at local (0,0,0), expanding outward along +Z toward Starship!
+    const floodConeGeo = new THREE.ConeGeometry(22, 108, 28, 1, true);
+    floodConeGeo.translate(0, -54, 0);
+    floodConeGeo.rotateX(-Math.PI / 2);
+
+    floodTowerCoords.forEach(([fx, fz]) => {
+      const ftGrp = new THREE.Group();
+      ftGrp.position.set(fx, 0, fz);
+      const ftH = 42;
+      // 4 Tapered Truss Legs
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sz]) => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.22, ftH, 6), matTowerSteel);
+        leg.position.set(sx * 1.15, ftH * 0.5, sz * 1.15);
+        leg.rotation.z = sx * 0.022;
+        leg.rotation.x = -sz * 0.022;
+        ftGrp.add(leg);
+      });
+      // Horizontal Truss Bracing
+      for (let ty = 6; ty <= ftH; ty += 7.2) {
+        const w = 2.6 - (ty / ftH) * 1.1;
+        const ring = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, w), matTowerSteel);
+        ring.position.y = ty;
+        ftGrp.add(ring);
+      }
+      // Top Maintenance Platform & Multi-Row Lamp Bank Aimed Directly at Starship (world y=56 -> local y=77)
+      const headGrp = new THREE.Group();
+      headGrp.position.set(fx, ftH + 0.8, fz);
+      headGrp.lookAt(0, 74, 0);
+      const bankFrame = new THREE.Mesh(new THREE.BoxGeometry(5.2, 2.2, 0.65), matPadSteel);
+      headGrp.add(bankFrame);
+      for (let r = -1; r <= 1; r++) {
+        for (let c = -2; c <= 2; c++) {
+          const bulb = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.48, 0.25), floodLampMat);
+          bulb.position.set(c * 0.96, r * 0.64, 0.34);
+          headGrp.add(bulb);
+        }
+      }
+      // Volumetric Light Cone projecting along +Z from lamp bank straight onto Starship!
+      const coneMesh = new THREE.Mesh(floodConeGeo, createVolumetricConeMat());
+      coneMesh.position.set(0, 0, 0.45);
+      headGrp.add(coneMesh);
+      starbaseComplex.add(headGrp);
+
+      // Real PointLight near tower top for physical metallic rim glint on Starship
+      const pl = new THREE.PointLight(0xffe1b0, 65, 190, 1.55);
+      pl.position.set(fx * 0.72, ftH + 2, fz * 0.72);
+      starbaseComplex.add(pl);
+      floodSpotLights.push(pl);
+
+      starbaseComplex.add(ftGrp);
     });
-    floodPoleInst.instanceMatrix.needsUpdate = true;
-    starbaseComplex.add(floodPoleInst);
 
-    // Coastal Highway 4 & Distant Starbase Mega Bay Industrial Silhouette
-    const hwy = new THREE.Mesh(new THREE.PlaneGeometry(520, 12), new THREE.MeshStandardMaterial({ color: 0x1e222a, roughness: 0.94 }));
-    hwy.rotation.x = -Math.PI / 2;
-    hwy.position.set(-80, 0.08, 86);
-    starbaseComplex.add(hwy);
-    const megaBay = new THREE.Mesh(new THREE.BoxGeometry(36, 78, 36), matTowerSteel);
-    megaBay.position.set(-220, 39, 130);
-    starbaseComplex.add(megaBay);
+    // 4. Coastal Highway 4 (State Hwy 4) Access Causeway (grounded smoothly along pad south perimeter) & Distant Mega Bay 1/2 + High Bay Skyline
+    const hwyGroup = new THREE.Group();
+    hwyGroup.position.set(-140, 0.05, 146);
+    hwyGroup.rotation.y = 0.26;
+    const hwyEmbank = new THREE.Mesh(
+      new THREE.BoxGeometry(640, 0.45, 16),
+      new THREE.MeshStandardMaterial({ color: 0x8d7e68, roughness: 0.95 })
+    );
+    hwyEmbank.position.y = 0.0;
+    hwyGroup.add(hwyEmbank);
 
-    // [SS-S4-2] Procedural Texas Gulf Coast Wetland Terrain & Reflective Shallow Ocean Flats
-    const coastGeo = new THREE.RingGeometry(142, 1350, 72, 12);
+    const hwyAsphalt = new THREE.Mesh(
+      new THREE.PlaneGeometry(636, 11.5),
+      new THREE.MeshStandardMaterial({ color: 0x2b3038, roughness: 0.88, metalness: 0.04 })
+    );
+    hwyAsphalt.rotation.x = -Math.PI / 2;
+    hwyAsphalt.position.y = 0.25;
+    hwyGroup.add(hwyAsphalt);
+
+    // Double yellow Highway 4 center stripes
+    [-0.22, 0.22].forEach(oz => {
+      const stripe = new THREE.Mesh(
+        new THREE.PlaneGeometry(630, 0.18),
+        new THREE.MeshBasicMaterial({ color: 0xd9a132 })
+      );
+      stripe.rotation.x = -Math.PI / 2;
+      stripe.position.set(0, 0.27, oz);
+      hwyGroup.add(stripe);
+    });
+    starbaseComplex.add(hwyGroup);
+
+    // Distant Starbase Mega Bay 1, Mega Bay 2 & High Bay Industrial Complex (framed cleanly in left-background horizon)
+    const megaBayGlassMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.45, 1.15, 0.72) });
+    const megaBayBodyMat = new THREE.MeshStandardMaterial({ color: 0x2b323d, metalness: 0.58, roughness: 0.52 });
+    const megaBaySpecs = [
+      { x: -560, z: 32,  w: 44, h: 96, d: 44 }, // Mega Bay 1
+      { x: -635, z: -28, w: 44, h: 96, d: 44 }, // Mega Bay 2
+      { x: -495, z: 86,  w: 32, h: 80, d: 32 }  // High Bay
+    ];
+    megaBaySpecs.forEach(mb => {
+      const mGrp = new THREE.Group();
+      mGrp.position.set(mb.x, 0, mb.z);
+      const body = new THREE.Mesh(new THREE.BoxGeometry(mb.w, mb.h, mb.d), megaBayBodyMat);
+      body.position.y = mb.h * 0.5;
+      mGrp.add(body);
+      // Iconic upper glass observation bay band
+      const glassBand = new THREE.Mesh(new THREE.BoxGeometry(mb.w + 0.5, 9.5, mb.d + 0.5), megaBayGlassMat);
+      glassBand.position.y = mb.h - 9.2;
+      mGrp.add(glassBand);
+      // Roof crane penthouse & aviation beacon
+      const pent = new THREE.Mesh(new THREE.BoxGeometry(mb.w * 0.65, 5.5, mb.d * 0.65), matPadSteel);
+      pent.position.y = mb.h + 2.75;
+      mGrp.add(pent);
+      const mbBeacon = new THREE.Mesh(new THREE.SphereGeometry(0.65, 8, 8), beaconMat);
+      mbBeacon.position.y = mb.h + 7.2;
+      mGrp.add(mbBeacon);
+      starbaseComplex.add(mGrp);
+    });
+
+    // 5. Multi-Zone Boca Chica Sand Dunes, Salt-Marsh Wetlands & Tidal Flats Terrain (Vertex-Colored)
+    const coastGeo = new THREE.RingGeometry(141, 2100, 144, 38);
     coastGeo.rotateX(-Math.PI / 2);
     const cPos = coastGeo.attributes.position;
+    const cColors = new Float32Array(cPos.count * 3);
+    const colGravel = new THREE.Color(0x887d6b);
+    const colSand   = new THREE.Color(0xb49c79);
+    const colMarsh  = new THREE.Color(0x4b5c43);
+    const colMud    = new THREE.Color(0x3a4648);
+    const _tmpC = new THREE.Color();
+
     for (let i = 0; i < cPos.count; i++) {
       const cx = cPos.getX(i), cz = cPos.getZ(i);
       const r = Math.hypot(cx, cz);
-      const dune = (Math.sin(cx * 0.012) * Math.cos(cz * 0.015) * 3.2 + Math.sin((cx + cz) * 0.005) * 2.4) * Math.min(1, (r - 142) / 180);
-      // Gulf ocean side (+X/+Z) dips slightly below water plane
-      const seaSlope = cx > 180 ? -Math.min(4.5, (cx - 180) * 0.014) : 0;
-      cPos.setY(i, dune + seaSlope - 0.35);
+      const blendOut = Math.min(1, Math.max(0, (r - 141) / 140));
+      const dune = (
+        Math.sin(cx * 0.011 + 0.4) * Math.cos(cz * 0.014) * 3.8 +
+        Math.sin((cx - cz) * 0.0048) * 2.6 +
+        Math.cos(cx * 0.029 - cz * 0.022) * 0.95
+      ) * blendOut;
+
+      // Gulf of Mexico shoreline slopes gently below sea level (y = -1.25) toward +X / +Z (east/southeast)
+      const gulfAxis = cx * 0.88 + cz * 0.48;
+      const seaSlope = gulfAxis > 175 ? -Math.min(7.5, (gulfAxis - 175) * 0.018) : 0;
+      // Salt-marsh tidal flats & shallow water puddles on north/west (-Z / -X)
+      const marshDip = (cz < -90 && cx < 140) ? -Math.min(1.65, (-cz - 90) * 0.004) : 0;
+      const yVal = dune + seaSlope + marshDip - 0.18;
+      cPos.setY(i, yVal);
+
+      // Biome vertex coloring: caliche berm -> coastal sand dunes -> olive salt-marsh -> wet tidal flats
+      if (r < 210) {
+        _tmpC.copy(colGravel).lerp(colSand, (r - 141) / 69);
+      } else if (yVal < -0.55) {
+        _tmpC.copy(colMud);
+      } else if (yVal > 1.35) {
+        _tmpC.copy(colSand).lerp(colMarsh, 0.24);
+      } else {
+        const mMix = 0.5 + 0.5 * Math.sin(cx * 0.009 - cz * 0.011);
+        _tmpC.copy(colSand).lerp(colMarsh, 0.35 + mMix * 0.45);
+      }
+      cColors[i * 3] = _tmpC.r; cColors[i * 3 + 1] = _tmpC.g; cColors[i * 3 + 2] = _tmpC.b;
     }
+    coastGeo.setAttribute('color', new THREE.BufferAttribute(cColors, 3));
     coastGeo.computeVertexNormals();
     const coastTerrain = new THREE.Mesh(
       coastGeo,
-      new THREE.MeshStandardMaterial({ color: 0x262d2a, roughness: 0.94, metalness: 0.04 })
+      new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, metalness: 0.03 })
     );
+    coastTerrain.receiveShadow = true;
     starbaseComplex.add(coastTerrain);
 
-    const gulfOceanMat = new THREE.MeshStandardMaterial({
-      color: 0x0b253a, roughness: 0.16, metalness: 0.72, transparent: true, opacity: 0.88
+    // Low Coastal Marsh Scrub Tufts on Boca Chica Dunes (InstancedMesh, zero trees)
+    const scrubGeo = new THREE.DodecahedronGeometry(1.1, 0);
+    scrubGeo.scale(1.35, 0.42, 1.35);
+    const scrubMat = new THREE.MeshStandardMaterial({ color: 0x4b5c3e, roughness: 0.95, metalness: 0.0 });
+    const scrubCount = 160;
+    const scrubInst = new THREE.InstancedMesh(scrubGeo, scrubMat, scrubCount);
+    let sIdx = 0;
+    for (let i = 0; i < scrubCount * 2 && sIdx < scrubCount; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const rad = 158 + Math.random() * 240;
+      const sx = Math.cos(ang) * rad, sz = Math.sin(ang) * rad;
+      if (sx * 0.88 + sz * 0.48 > 205) continue; // Keep out of Gulf water
+      if (Math.abs(sz - 92) < 16) continue;       // Keep off Highway 4
+      const sy = (Math.sin(sx * 0.011 + 0.4) * Math.cos(sz * 0.014) * 3.8 + Math.sin((sx - sz) * 0.0048) * 2.6) * Math.min(1, (rad - 141) / 140) - 0.1;
+      if (sy < -0.45) continue;
+      _fbDummy.position.set(sx, sy + 0.25, sz);
+      _fbDummy.rotation.set(0, Math.random() * Math.PI * 2, 0);
+      const sc = 0.7 + Math.random() * 1.35;
+      _fbDummy.scale.set(sc, sc * 0.75, sc);
+      _fbDummy.updateMatrix();
+      scrubInst.setMatrixAt(sIdx++, _fbDummy.matrix);
+    }
+    scrubInst.count = sIdx;
+    scrubInst.instanceMatrix.needsUpdate = true;
+    starbaseComplex.add(scrubInst);
+
+    // 6. Custom GLSL Dynamic Gulf of Mexico Ocean & Tidal Marsh Water Shader (GGX Sun Shimmer + Fresnel Sky Reflection + Surf Foam + Aerial Perspective)
+    const gulfUniforms = {
+      uTime: { value: 0.0 },
+      uSunDir: { value: new THREE.Vector3(-0.76, 0.16, -0.52).normalize() },
+      uSunColor: { value: new THREE.Color(0xffbe68) },
+      uSunSpecIntensity: { value: 1.55 },
+      uDeepColor: { value: new THREE.Color(0x0b1c30) },
+      uShallowColor: { value: new THREE.Color(0x1a4458) },
+      uSkyTopColor: { value: new THREE.Color(0x13264c) },
+      uHorizonColor: { value: new THREE.Color(0xf49b52) },
+      uFogColor: { value: new THREE.Color(0xd8935c) },
+      uFogDensity: { value: 0.00046 }
+    };
+    const gulfOceanMat = new THREE.ShaderMaterial({
+      uniforms: gulfUniforms,
+      transparent: true,
+      depthWrite: true,
+      vertexShader: `
+        varying vec3 vWorldPos;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uSunDir;
+        uniform vec3 uSunColor;
+        uniform float uSunSpecIntensity;
+        uniform vec3 uDeepColor;
+        uniform vec3 uShallowColor;
+        uniform vec3 uSkyTopColor;
+        uniform vec3 uHorizonColor;
+        uniform vec3 uFogColor;
+        uniform float uFogDensity;
+        varying vec3 vWorldPos;
+
+        float hash21(vec2 p) {
+          p = fract(p * vec2(127.1, 311.7));
+          p += dot(p, p + 34.5);
+          return fract(p.x * p.y);
+        }
+        float vnoise(vec2 p) {
+          vec2 i = floor(p), f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x),
+            mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x),
+            f.y
+          );
+        }
+        float ggxSpec(vec3 N, vec3 V, vec3 L, float rough) {
+          vec3 H = normalize(L + V);
+          float NoH = max(dot(N, H), 0.0);
+          float a = rough * rough;
+          float a2 = a * a;
+          float d = (NoH * NoH) * (a2 - 1.0) + 1.0;
+          return a2 / (3.14159265 * d * d + 0.0001);
+        }
+
+        void main() {
+          vec3 V = normalize(cameraPosition - vWorldPos);
+          vec3 L = normalize(uSunDir);
+          float camDist = length(vWorldPos.xz - cameraPosition.xz);
+          float detailFade = 1.0 - smoothstep(220.0, 1900.0, camDist);
+
+          vec2 uv1 = vWorldPos.xz * 0.042 + vec2(uTime * 0.28, -uTime * 0.18);
+          vec2 uv2 = vWorldPos.xz * 0.135 + vec2(-uTime * 0.24, uTime * 0.34);
+          vec2 uv3 = vWorldPos.xz * 0.340 + vec2(uTime * 0.45, uTime * 0.22);
+
+          float e = 0.28;
+          float hC = vnoise(uv1) * 0.52 + vnoise(uv2) * 0.32 + vnoise(uv3) * 0.16;
+          float hX = vnoise(uv1 + vec2(e, 0.0)) * 0.52 + vnoise(uv2 + vec2(e * 2.0, 0.0)) * 0.32 + vnoise(uv3 + vec2(e * 3.0, 0.0)) * 0.16;
+          float hZ = vnoise(uv1 + vec2(0.0, e)) * 0.52 + vnoise(uv2 + vec2(0.0, e * 2.0)) * 0.32 + vnoise(uv3 + vec2(0.0, e * 3.0)) * 0.16;
+
+          vec3 N = normalize(vec3((hC - hX) * 0.85 * detailFade, 1.0, (hC - hZ) * 0.85 * detailFade));
+
+          // Schlick Fresnel sky reflection
+          float NoV = max(dot(N, V), 0.0);
+          float fresnel = 0.03 + 0.97 * pow(1.0 - NoV, 4.4);
+          vec3 R = reflect(-V, N);
+          vec3 skyRefl = mix(uHorizonColor, uSkyTopColor, smoothstep(0.0, 0.52, clamp(R.y, 0.0, 1.0)));
+          skyRefl += uSunColor * pow(max(dot(R, L), 0.0), 16.0) * 0.38 * uSunSpecIntensity;
+
+          // Shallow shoreline turquoise vs deep Gulf water
+          float gulfAxis = vWorldPos.x * 0.88 + vWorldPos.z * 0.48;
+          float shoreDist = clamp((gulfAxis - 210.0) / 360.0, 0.0, 1.0);
+          vec3 waterCol = mix(uShallowColor, uDeepColor, shoreDist);
+          vec3 col = mix(waterCol, skyRefl, clamp(fresnel * 0.86, 0.08, 0.92));
+
+          // Dual-lobe GGX sun specular sparkle across waves
+          float specSharp = ggxSpec(N, V, L, 0.055) * 0.048;
+          float specBroad = ggxSpec(N, V, L, 0.22) * 0.095;
+          float sunFacing = smoothstep(-0.02, 0.15, L.y);
+          col += uSunColor * (specSharp + specBroad) * uSunSpecIntensity * sunFacing;
+
+          // Gentle breaking coastal surf foam along Boca Chica shoreline
+          float shoreBand = smoothstep(185.0, 225.0, gulfAxis) * (1.0 - smoothstep(225.0, 275.0, gulfAxis));
+          float surfWave = pow(max(0.0, sin(gulfAxis * 0.28 - uTime * 1.45 + hC * 4.0)), 6.0);
+          col = mix(col, mix(uHorizonColor, vec3(0.95, 0.97, 1.0), 0.65), shoreBand * surfWave * 0.34);
+
+          // Aerial Perspective distance fog into horizon
+          float fogF = 1.0 - exp(-pow(camDist * uFogDensity, 2.0));
+          col = mix(col, uFogColor, clamp(fogF, 0.0, 0.95));
+
+          gl_FragColor = vec4(col, 0.94);
+        }
+      `
     });
-    const gulfOcean = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400), gulfOceanMat);
+    const gulfOcean = new THREE.Mesh(new THREE.PlaneGeometry(4600, 4600), gulfOceanMat);
     gulfOcean.rotation.x = -Math.PI / 2;
-    gulfOcean.position.set(540, -1.1, 40);
+    gulfOcean.position.set(420, -1.25, 20);
     starbaseComplex.add(gulfOcean);
 
     // Calibrated Stage 0 Launchpad Uplight Floodlights (sculpting 33 Raptors without overexposing lower hull)
@@ -5051,7 +5935,7 @@
     }
     const mistGeo = new THREE.BufferGeometry();
     mistGeo.setAttribute('position', new THREE.BufferAttribute(mistPos, 3));
-    const mistMat = new THREE.PointsMaterial({ color: 0xdbeafe, size: 2.8, transparent: true, opacity: 0.14, depthWrite: false });
+    const mistMat = new THREE.PointsMaterial({ map: softSmokeTex, color: 0xe6f2ff, size: 10.5, transparent: true, opacity: 0.11, depthWrite: false });
     const mistPoints = new THREE.Points(mistGeo, mistMat);
     rocketRoot.add(mistPoints);
 
@@ -5117,6 +6001,9 @@
       noseGroup.position.y = 34 + e * 10;
       tileNose.position.y = 34 + e * 10;
       tilesGroup.position.z = e * 7.5;
+      if (typeof reentryUniforms !== 'undefined') {
+        reentryUniforms.uExplodeFade.value = Math.max(0, 1 - e * 4.0);
+      }
       flapsGroup.position.x = 0;
       fwdL.position.x = 3.2 + e * 3.2;
       fwdR.position.x = -3.2 - e * 3.2;
@@ -5241,8 +6128,7 @@
         applyExplode(v);
         earthGroup.visible = false;
         starbaseGroup.visible = true;
-        scene.background = new THREE.Color(0x05060a);
-        if (scene.fog) scene.fog.color.setHex(0x05060a);
+        applyStarbaseLighting(currentLightingMode);
         flyTo([56, 74, 122], [0, 64, 0]);
       } else if (mode === 'launch') {
         applyExplode(0, true);
@@ -5267,27 +6153,162 @@
       });
     });
 
+    // [V7.0] Unified 3-Preset Cinematic Starbase Lighting & Atmospheric Controller (Golden Hour / South Texas Daylight / Pre-Launch Night Floodlights)
+    const LIGHTING_PRESETS = {
+      golden: {
+        label: '日落',
+        bg: 0x1b2438, fogColor: 0xd8935c, fogDensity: 0.00040,
+        sunDir: [-0.76, 0.16, -0.52],
+        topColor: 0x13264c, midColor: 0x7c4c5e, horColor: 0xf49b52,
+        sunColor: 0xffc068, sunInt: 1.42,
+        cloudCol: 0xffcfa0, cloudShad: 0x543c56, cloudOp: 0.58, starOp: 0.05,
+        keyCol: 0xffbe76, keyInt: 2.85, keyPos: [-148, 72, -88],
+        rimCol: 0x78b8f0, rimInt: 1.25, fillCol: 0xffd9b0, fillInt: 0.68,
+        hemiSky: 0xf6c398, hemiGnd: 0x263848, hemiInt: 0.78, ambInt: 0.34,
+        envInt: 0.96, exposure: 1.04, bloomStr: 0.24, bloomThr: 0.98,
+        coneOp: 0.13, coneCol: 0xffdfa8, floodInt: 68, padL1: 85, padL2: 65,
+        lampCol: [2.6, 2.15, 1.45], bayGlass: [1.45, 1.15, 0.72],
+        seaDeep: 0x0b1c30, seaShal: 0x1a4458, seaSpec: 1.55
+      },
+      day: {
+        label: '晴空',
+        bg: 0x7ab4e6, fogColor: 0xc2e2f8, fogDensity: 0.00030,
+        sunDir: [0.64, 0.68, 0.56],
+        topColor: 0x1556a6, midColor: 0x60a3dc, horColor: 0xd6edfc,
+        sunColor: 0xfff8e6, sunInt: 1.18,
+        cloudCol: 0xffffff, cloudShad: 0x9ab8d4, cloudOp: 0.46, starOp: 0.0,
+        keyCol: 0xfff8ec, keyInt: 3.05, keyPos: [135, 168, 118],
+        rimCol: 0x8cc8ff, rimInt: 0.92, fillCol: 0xdceeff, fillInt: 0.72,
+        hemiSky: 0xd8eeff, hemiGnd: 0x5a5244, hemiInt: 1.02, ambInt: 0.38,
+        envInt: 1.02, exposure: 1.02, bloomStr: 0.16, bloomThr: 1.12,
+        coneOp: 0.0, coneCol: 0xfff4dc, floodInt: 0, padL1: 20, padL2: 18,
+        lampCol: [1.1, 1.05, 0.95], bayGlass: [0.55, 0.68, 0.82],
+        seaDeep: 0x0a3456, seaShal: 0x1d687e, seaSpec: 1.25
+      },
+      night: {
+        label: '夜航',
+        bg: 0x040915, fogColor: 0x152c4a, fogDensity: 0.00048,
+        sunDir: [-0.48, 0.56, -0.64],
+        topColor: 0x040a18, midColor: 0x0b1d38, horColor: 0x1a3354,
+        sunColor: 0xa8d0ff, sunInt: 0.48,
+        cloudCol: 0x263f60, cloudShad: 0x0c1728, cloudOp: 0.24, starOp: 0.88,
+        keyCol: 0x8cb8e8, keyInt: 1.05, keyPos: [-96, 128, -110],
+        rimCol: 0xffe4b8, rimInt: 1.45, fillCol: 0xb8d4f4, fillInt: 0.45,
+        hemiSky: 0x203a62, hemiGnd: 0x121822, hemiInt: 0.48, ambInt: 0.22,
+        envInt: 0.92, exposure: 1.08, bloomStr: 0.32, bloomThr: 0.90,
+        coneOp: 0.34, coneCol: 0xfff0d0, floodInt: 195, padL1: 155, padL2: 125,
+        lampCol: [3.6, 3.1, 2.3], bayGlass: [1.85, 1.48, 0.92],
+        seaDeep: 0x040c18, seaShal: 0x0b2034, seaSpec: 0.85
+      }
+    };
+
+    function applyStarbaseLighting(rawMode) {
+      const mode = (rawMode === 'day' || rawMode === 'studio') ? 'day' : (rawMode === 'night' ? 'night' : 'golden');
+      currentLightingMode = mode;
+      const p = LIGHTING_PRESETS[mode];
+
+      scene.environment = getEnvMap(mode);
+      scene.environmentIntensity = p.envInt;
+      scene.background = new THREE.Color(p.bg);
+      if (scene.fog) {
+        scene.fog.color.setHex(p.fogColor);
+        scene.fog.density = p.fogDensity;
+      }
+
+      const sDir = new THREE.Vector3(...p.sunDir).normalize();
+      skyUniforms.uSunDir.value.copy(sDir);
+      skyUniforms.uTopColor.value.setHex(p.topColor);
+      skyUniforms.uMidColor.value.setHex(p.midColor);
+      skyUniforms.uHorizonColor.value.setHex(p.horColor);
+      skyUniforms.uSunColor.value.setHex(p.sunColor);
+      skyUniforms.uSunIntensity.value = p.sunInt;
+      skyUniforms.uCloudColor.value.setHex(p.cloudCol);
+      skyUniforms.uCloudShadow.value.setHex(p.cloudShad);
+      skyUniforms.uCloudOpacity.value = p.cloudOp;
+      skyUniforms.uStarOpacity.value = p.starOp;
+
+      gulfUniforms.uSunDir.value.copy(sDir);
+      gulfUniforms.uSunColor.value.setHex(p.sunColor);
+      gulfUniforms.uSunSpecIntensity.value = p.seaSpec;
+      gulfUniforms.uDeepColor.value.setHex(p.seaDeep);
+      gulfUniforms.uShallowColor.value.setHex(p.seaShal);
+      gulfUniforms.uSkyTopColor.value.setHex(p.topColor);
+      gulfUniforms.uHorizonColor.value.setHex(p.horColor);
+      gulfUniforms.uFogColor.value.setHex(p.fogColor);
+      gulfUniforms.uFogDensity.value = p.fogDensity;
+
+      keyLight.color.setHex(p.keyCol); keyLight.intensity = p.keyInt; keyLight.position.set(...p.keyPos);
+      rimLight.color.setHex(p.rimCol); rimLight.intensity = p.rimInt;
+      frontFillLight.color.setHex(p.fillCol); frontFillLight.intensity = p.fillInt;
+      hemiLight.color.setHex(p.hemiSky); hemiLight.groundColor.setHex(p.hemiGnd); hemiLight.intensity = p.hemiInt;
+      ambLight.intensity = p.ambInt;
+      padLight1.intensity = p.padL1; padLight2.intensity = p.padL2;
+
+      renderer.toneMappingExposure = p.exposure;
+      bloomPass.strength = p.bloomStr;
+      bloomPass.threshold = p.bloomThr;
+
+      floodConeUniformsList.forEach(u => {
+        u.uOpacity.value = p.coneOp;
+        u.uColor.value.setHex(p.coneCol);
+      });
+      floodSpotLights.forEach(pl => { pl.intensity = p.floodInt; });
+      floodLampMat.color.setRGB(...p.lampCol);
+      megaBayGlassMat.color.setRGB(...p.bayGlass);
+      starField.material.opacity = mode === 'night' ? 0.85 : (mode === 'golden' ? 0.14 : 0.0);
+
+      // Sync UI buttons (side panel + topbar cycle button)
+      document.querySelectorAll('#env-switch button').forEach(b => b.classList.toggle('active', b.dataset.env === mode));
+      const topLbl = document.getElementById('btn-lighting-lbl');
+      if (topLbl) topLbl.textContent = p.label;
+      const topBtn = document.getElementById('btn-lighting');
+      if (topBtn) {
+        topBtn.classList.toggle('active', mode !== 'day');
+        topBtn.setAttribute('aria-pressed', String(mode !== 'day'));
+      }
+    }
+
     document.querySelectorAll('#env-switch button').forEach(btn => {
       btn.addEventListener('click', () => {
-        const env = btn.dataset.env;
-        document.querySelectorAll('#env-switch button').forEach(b => b.classList.toggle('active', b === btn));
-        scene.environment = getEnvMap(env);
         starbaseGroup.visible = true;
-        if (env === 'golden') {
-          scene.background = new THREE.Color(0x090c13);
-          if (scene.fog) scene.fog.color.setHex(0x090c13);
-          keyLight.color.setHex(0xffb870); keyLight.intensity = 2.45;
-        } else if (env === 'night') {
-          scene.background = new THREE.Color(0x020306);
-          if (scene.fog) scene.fog.color.setHex(0x020306);
-          keyLight.color.setHex(0xd4ebff); keyLight.intensity = 1.85;
-        } else {
-          scene.background = new THREE.Color(0x05060a);
-          if (scene.fog) scene.fog.color.setHex(0x05060a);
-          keyLight.color.setHex(0xfff5e8); keyLight.intensity = 2.2;
-        }
+        applyStarbaseLighting(btn.dataset.env);
       });
     });
+
+    const btnLighting = document.getElementById('btn-lighting');
+    if (btnLighting) {
+      const cycleOrder = ['golden', 'day', 'night'];
+      btnLighting.addEventListener('click', () => {
+        const next = cycleOrder[(cycleOrder.indexOf(currentLightingMode) + 1) % cycleOrder.length];
+        starbaseGroup.visible = true;
+        applyStarbaseLighting(next);
+      });
+    }
+    window.__applyStarbaseLighting = applyStarbaseLighting;
+    window.__starshipV7 = {
+      setCam: (pos, target) => {
+        isCameraLerping = false;
+        controls.autoRotate = false;
+        camera.position.set(...pos);
+        controls.target.set(...target);
+        controls.update();
+      },
+      setLighting: (m) => { starbaseGroup.visible = true; applyStarbaseLighting(m); },
+      triggerIgnitionSnapshot: () => {
+        clearKidsState();
+        starbaseGroup.visible = true;
+        earthGroup.visible = false;
+        chopstickTargetAngle = -0.16;
+        sqdTargetAngle = -0.68;
+        olmClampTarget = 1;
+        kidsLaunchPhase = 'liftoff';
+        kidsLaunchT = 1.05;
+        delugeSteamPoints.visible = true;
+        heatWavePoints.visible = true;
+        launchFlameLight.intensity = 460;
+        setBoosterPlumes(33, 0.98);
+      }
+    };
 
     document.getElementById('btn-quality').addEventListener('click', (e) => {
       const btn = e.currentTarget;
@@ -5455,6 +6476,7 @@
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      bloomRT.setSize(window.innerWidth, window.innerHeight);
       composer.setSize(window.innerWidth, window.innerHeight);
     });
 
@@ -5682,23 +6704,26 @@
       btn.setAttribute('aria-pressed', String(!m));
     });
 
-    // [SS-S5-2] Custom GLSL Hypersonic Reentry Orange-Red Plasma Wrap Shader (wraps windward black heat shield + nose bow shock)
+    // [SS-S5-2 V7.1 FIXED] Seamless Continuous Single-Mesh Hypersonic Reentry Plasma Bow-Shock Shader
     const reentryUniforms = {
       uTime: { value: 0.0 },
-      uIntensity: { value: 0.0 }
+      uIntensity: { value: 0.0 },
+      uExplodeFade: { value: 1.0 }
     };
     const reentryGlowMat = new THREE.ShaderMaterial({
       uniforms: reentryUniforms,
       transparent: true,
       blending: THREE.AdditiveBlending,
-      side: THREE.DoubleSide,
+      side: THREE.FrontSide,
       depthWrite: false,
       vertexShader: `
-        varying vec2 vUv;
+        varying vec3 vLocalPos;
+        varying vec3 vLocalNorm;
         varying vec3 vNormalV;
         varying vec3 vViewDir;
         void main() {
-          vUv = uv;
+          vLocalPos = position;
+          vLocalNorm = normalize(normal);
           vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
           vNormalV = normalize(normalMatrix * normal);
           vViewDir = normalize(-mvPos.xyz);
@@ -5708,26 +6733,83 @@
       fragmentShader: `
         uniform float uTime;
         uniform float uIntensity;
-        varying vec2 vUv;
+        uniform float uExplodeFade;
+        varying vec3 vLocalPos;
+        varying vec3 vLocalNorm;
         varying vec3 vNormalV;
         varying vec3 vViewDir;
+
+        float hash21(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+        float vnoise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          float a = hash21(i);
+          float b = hash21(i + vec2(1.0, 0.0));
+          float c = hash21(i + vec2(0.0, 1.0));
+          float d = hash21(i + vec2(1.0, 1.0));
+          return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+        }
+        float fbm(vec2 p) {
+          float v = 0.0;
+          float amp = 0.5;
+          for (int i = 0; i < 4; i++) {
+            v += amp * vnoise(p);
+            p = p * 2.08 + vec2(1.7, 9.2);
+            amp *= 0.5;
+          }
+          return v;
+        }
+
         void main() {
-          if (uIntensity < 0.01) discard;
-          float fresnel = pow(1.0 - abs(dot(normalize(vNormalV), normalize(vViewDir))), 1.55);
-          // Turbulent hypersonic bow-shock plasma filaments streaming leeward
-          float stream1 = sin(vUv.y * 28.0 - uTime * 16.0 + sin(vUv.x * 14.0 + uTime * 5.0) * 1.4) * 0.5 + 0.5;
-          float stream2 = sin(vUv.y * 46.0 - uTime * 24.0 - vUv.x * 18.0) * 0.5 + 0.5;
-          float turb = mix(stream1, stream2, 0.45);
-          // Edge feathering around the windward 180-deg heat shield arc
-          float arcFade = smoothstep(0.0, 0.18, vUv.x) * smoothstep(1.0, 0.82, vUv.x);
-          float endFade = smoothstep(0.0, 0.12, vUv.y) * smoothstep(1.0, 0.86, vUv.y);
-          vec3 deepOrange = vec3(2.35, 0.48, 0.08);
-          vec3 incandescent = vec3(2.95, 1.45, 0.42);
-          vec3 ionizedMagenta = vec3(1.85, 0.35, 0.95);
-          vec3 col = mix(deepOrange, incandescent, pow(turb, 1.8) * 0.8 + fresnel * 0.45);
-          col = mix(col, ionizedMagenta, pow(1.0 - vUv.y, 2.2) * 0.24);
-          float alpha = (0.38 + 0.62 * fresnel) * (0.65 + 0.35 * turb) * arcFade * endFade * uIntensity;
-          gl_FragColor = vec4(col * (0.85 + 0.65 * uIntensity), clamp(alpha, 0.0, 1.0));
+          float eff = uIntensity * uExplodeFade;
+          if (eff < 0.01) discard;
+
+          // Continuous height along Ship (0.0 skirt -> 51.7 nose tip)
+          float yNorm = clamp(vLocalPos.y / 51.7, 0.0, 1.0);
+          // Windward alignment: +Z is 1.0 (stagnation centerline), +-X is 0.0 (steel seam)
+          float windward = clamp(vLocalNorm.z, 0.0, 1.0);
+          float azimuth = atan(vLocalPos.x, max(vLocalPos.z, 0.001));
+
+          // Soft aerodynamic edge feathering: zero hard cutoff at +-X steel border or aft skirt
+          float edgeFade = smoothstep(0.06, 0.42, windward);
+          float skirtFade = smoothstep(0.0, 0.09, yNorm);
+          // Fresnel limb intensification for realistic glowing plasma sheath silhouette
+          float ndotv = abs(dot(normalize(vNormalV), normalize(vViewDir)));
+          float fresnel = pow(1.0 - ndotv, 1.85);
+
+          // Hypersonic streaming plasma filaments rushing from nose tip downward & leeward
+          vec2 flowUv1 = vec2(azimuth * 3.8 + sin(yNorm * 6.0 - uTime * 2.4) * 0.35, yNorm * 7.5 + uTime * 3.6);
+          vec2 flowUv2 = vec2(azimuth * 7.2 - yNorm * 2.2, yNorm * 14.0 + uTime * 5.8);
+          float n1 = fbm(flowUv1);
+          float n2 = fbm(flowUv2);
+          float turb = mix(n1, n2, 0.42);
+
+          // Bow-shock thermal concentration: hottest at stagnation centerline + ogive nose tip
+          float noseHot = smoothstep(0.58, 0.99, yNorm);
+          float stagCore = pow(windward, 1.65) * (0.62 + 0.38 * noseHot);
+          float heat = clamp(stagCore * (0.68 + 0.52 * turb) + fresnel * 0.48 * edgeFade + noseHot * 0.28, 0.0, 1.0);
+
+          // Physical blackbody + ionized nitrogen-oxygen atmospheric plasma spectrum
+          vec3 deepCrimson   = vec3(0.95, 0.08, 0.02);
+          vec3 moltenOrange  = vec3(2.15, 0.46, 0.06);
+          vec3 incandescent  = vec3(3.05, 1.82, 0.68);
+          vec3 ionizedViolet = vec3(1.45, 0.24, 0.88);
+
+          vec3 col = mix(deepCrimson, moltenOrange, smoothstep(0.12, 0.55, heat));
+          col = mix(col, incandescent, smoothstep(0.56, 0.96, heat));
+          // Subtle ionized violet-magenta wake along outer feathered shear layer
+          float wakeMask = (1.0 - smoothstep(0.18, 0.62, windward)) * edgeFade * (0.4 + 0.6 * n2);
+          col = mix(col, ionizedViolet, clamp(wakeMask * 0.55, 0.0, 0.45));
+
+          // Keep center slightly translucent so hexagonal black ceramic tiles stay crisp underneath
+          float bodyAlpha = mix(0.24, 0.58, pow(heat, 1.35)) + fresnel * 0.52;
+          float alpha = bodyAlpha * edgeFade * skirtFade * (0.72 + 0.28 * turb) * eff;
+          gl_FragColor = vec4(col * (0.78 + 0.42 * eff), clamp(alpha, 0.0, 0.92));
         }
       `
     });
@@ -5735,19 +6817,54 @@
       get() { return reentryUniforms.uIntensity.value; },
       set(v) { reentryUniforms.uIntensity.value = v; }
     });
+
+    // Build ONE continuous seamless Lathe profile from aft skirt (y=0) to closed ogive nose tip (y=51.72)
+    function buildSeamlessReentryProfile(baseOffset, flareTail) {
+      const pts = [];
+      // Cylindrical body y = 0.0 -> 34.0
+      for (let i = 0; i <= 24; i++) {
+        const t = i / 24;
+        const y = t * 34.0;
+        const standoff = baseOffset + (1.0 - t) * flareTail;
+        pts.push(new THREE.Vector2(4.545 + standoff, y));
+      }
+      // Ogive nosecone y = 34.0 -> 51.72 (smoothly closes to tip with zero hole!)
+      for (let i = 1; i <= 32; i++) {
+        const t = i / 32;
+        const y = 34.0 + t * 17.6;
+        const hullR = 4.5 * Math.pow(Math.max(0, 1 - Math.pow(t, 1.85)), 0.58);
+        const tipTaper = 1.0 - Math.pow(t, 3.2) * 0.88;
+        const r = Math.max(0.02, hullR + baseOffset * tipTaper);
+        pts.push(new THREE.Vector2(r, y + t * 0.14));
+      }
+      pts.push(new THREE.Vector2(0.01, 51.78));
+      return pts;
+    }
+
     const reentryPlasma = new THREE.Group();
-    const reentryHullWrap = new THREE.Mesh(
-      new THREE.CylinderGeometry(4.92, 5.18, 35.5, 40, 8, true, -Math.PI * 0.52, Math.PI * 1.04),
+    // Layer 1: Inner tight thermal boundary layer hugging tiles closely
+    const reentryInnerMesh = new THREE.Mesh(
+      new THREE.LatheGeometry(buildSeamlessReentryProfile(0.085, 0.045), 56, -Math.PI * 0.52, Math.PI * 1.04),
       reentryGlowMat
     );
-    reentryHullWrap.position.y = 17.5;
-    reentryPlasma.add(reentryHullWrap);
-    const reentryNoseWrap = new THREE.Mesh(
-      new THREE.LatheGeometry(nosePts.map(p => new THREE.Vector2(p.x + 0.46, p.y)), 40, -Math.PI * 0.52, Math.PI * 1.04),
-      reentryGlowMat
+    reentryInnerMesh.renderOrder = 4;
+    reentryPlasma.add(reentryInnerMesh);
+
+    // Layer 2: Outer detached bow-shock luminous halo (softer, slightly wider standoff)
+    const reentryOuterMat = reentryGlowMat.clone();
+    reentryOuterMat.uniforms = reentryUniforms;
+    const reentryOuterMesh = new THREE.Mesh(
+      new THREE.LatheGeometry(buildSeamlessReentryProfile(0.20, 0.14), 48, -Math.PI * 0.56, Math.PI * 1.12),
+      reentryOuterMat
     );
-    reentryNoseWrap.position.y = 34.0;
-    reentryPlasma.add(reentryNoseWrap);
+    reentryOuterMesh.renderOrder = 5;
+    reentryPlasma.add(reentryOuterMesh);
+
+    // Dynamic warm plasma illumination light on windward side
+    const reentryLight = new THREE.PointLight(0xff5a18, 0, 48, 1.6);
+    reentryLight.position.set(0, 26, 11.5);
+    reentryPlasma.add(reentryLight);
+
     reentryPlasma.visible = false;
     shipGroup.add(reentryPlasma);
 
@@ -6087,16 +7204,16 @@
       document.getElementById('kids-launch-dock').classList.remove('visible');
       document.getElementById('kids-split-overlay').classList.remove('visible');
       document.getElementById('kids-countdown').classList.remove('visible');
-      reentryPlasma.visible = false; reentryGlowMat.opacity = 0;
+      reentryPlasma.visible = false; reentryGlowMat.opacity = 0; reentryLight.intensity = 0; reentryUniforms.uExplodeFade.value = 1.0;
       matTiles.emissive = new THREE.Color(0x000000); matTiles.emissiveIntensity = 0; matTilesInstanced.emissive = new THREE.Color(0x000000); matTilesInstanced.emissiveIntensity = 0;
       shipGroup.rotation.set(0, 0, 0); boosterGroup.rotation.set(0, 0, 0);
       shipGroup.position.set(0, 71.5, 0); boosterGroup.position.set(0, 0, 0);
       earthGroup.position.set(0, -185, -180); earthGroup.rotation.set(0, 0, 0);
       xrayGroup.visible = shipXray.visible = pezBayGroup.visible = false; matSteel.transparent = false; matSteel.opacity = 1.0; matSteel.depthWrite = true; matSteel.needsUpdate = true; document.getElementById('btn-xray')?.classList.remove('active'); document.getElementById('btn-top-xray')?.classList.remove('active');
       pezDoorTarget = 0; olmClampTarget = 0; catchDampT = -1; hotStageBurstT = -1;
-      hotStageBurstGroup.visible = false; delugeSteamPoints.visible = false; delugeSteamMat.opacity = 0;
+      hotStageBurstGroup.visible = false; delugeSteamPoints.visible = false; delugeSteamMat.opacity = 0; heatWavePoints.visible = false; heatWaveMat.opacity = 0; launchFlameLight.intensity = 0;
       carriageTargetY = carriageBaseY;
-      skyUniforms.uAltitude.value = 0.08;
+      skyUniforms.uAltitude.value = 0.0;
       starField.material.opacity = 0.72;
       updateFuelLevels(1.0, 1.0);
       setBoosterPlumes(0, 0); setShipPlumes(0, 0);
@@ -6133,17 +7250,7 @@
 
       earthGroup.visible = false;
       starbaseGroup.visible = true;
-      if (idx === 4) {
-        scene.environment = getEnvMap('golden');
-        scene.background = new THREE.Color(0x090c13);
-        if (scene.fog) scene.fog.color.setHex(0x090c13);
-        keyLight.color.setHex(0xffb870); keyLight.intensity = 2.45;
-      } else {
-        scene.environment = getEnvMap('studio');
-        scene.background = new THREE.Color(0x05060a);
-        if (scene.fog) scene.fog.color.setHex(0x05060a);
-        keyLight.color.setHex(0xfff5e8); keyLight.intensity = 2.2;
-      }
+      applyStarbaseLighting(currentLightingMode);
 
       matFrost.opacity = 0.28;
       syncKidsTools();
@@ -6184,13 +7291,18 @@
         else { controls.autoRotate = true; flyTo(KIDS_STAGES[0].camPos, KIDS_STAGES[0].camTarget); SoundFX.chime(440); }
       } else if (kidsStage === 1) {
         kidsEffectOn = !kidsEffectOn;
+        if (kidsEffectOn && kidsExplodeOn) setKidsExplode(false);
         reentryPlasma.visible = kidsEffectOn;
-        matTiles.emissive = new THREE.Color(kidsEffectOn ? 0xea580c : 0x000000);
-        matTiles.emissiveIntensity = kidsEffectOn ? 1.35 : 0;
-        matTilesInstanced.emissive = new THREE.Color(kidsEffectOn ? 0xea580c : 0x000000);
-        matTilesInstanced.emissiveIntensity = kidsEffectOn ? 1.25 : 0;
-        if (kidsEffectOn) { flyTo([38, 96, 56], [2, 92, 0]); SoundFX.roar(1.5); }
-        else flyTo(KIDS_STAGES[1].camPos, KIDS_STAGES[1].camTarget);
+        if (!kidsEffectOn) {
+          reentryGlowMat.opacity = 0;
+          reentryLight.intensity = 0;
+        }
+        matTiles.emissive = new THREE.Color(kidsEffectOn ? 0x9e1f08 : 0x000000);
+        matTiles.emissiveIntensity = kidsEffectOn ? 0.34 : 0;
+        matTilesInstanced.emissive = new THREE.Color(kidsEffectOn ? 0x9e1f08 : 0x000000);
+        matTilesInstanced.emissiveIntensity = kidsEffectOn ? 0.38 : 0;
+        if (kidsEffectOn) { controls.autoRotate = false; flyTo([26, 98, 60], [0, 95, 0]); SoundFX.roar(1.5); }
+        else { controls.autoRotate = true; flyTo(KIDS_STAGES[1].camPos, KIDS_STAGES[1].camTarget); }
       } else if (kidsStage === 2) {
         kidsEffectOn = !kidsEffectOn;
         if (kidsEffectOn) { matFrost.opacity = 0.82; mistMat.opacity = 0.34; SoundFX.cryoHiss(1.8); }
@@ -6232,7 +7344,9 @@
         isCameraLerping = false;
         olmClampTarget = 1;
         delugeSteamPoints.visible = true;
-        setBoosterPlumes(33, 0.88);
+        heatWavePoints.visible = true;
+        launchFlameLight.intensity = 420;
+        setBoosterPlumes(33, 0.96);
         SoundFX.roar(4.8);
       }, 2800));
       kidsTimers.push(setTimeout(() => { cd.classList.remove('visible'); }, 3700));
@@ -6475,6 +7589,18 @@
 
       // [SS-S5-1 & SS-S5-2] Advance GLSL Shader Uniforms (Mach Plumes, Reentry Plasma, Rayleigh Sky)
       skyUniforms.uTime.value = elapsed;
+      gulfUniforms.uTime.value = elapsed;
+      for (let i = 0; i < floodConeUniformsList.length; i++) floodConeUniformsList[i].uTime.value = elapsed;
+      // Gentle Tank Farm cryogenic boil-off vent plume drift
+      const tvArr = tankVentGeo.attributes.position.array;
+      for (let i = 0; i < tankVentCount; i++) {
+        const td = tankVentData[i];
+        td.phase = (td.phase + dt * 0.14 * td.drift) % 1.0;
+        tvArr[i * 3]     = td.tx + td.phase * 12.0 + Math.sin(elapsed * 0.9 + i) * 0.6;
+        tvArr[i * 3 + 1] = 31.8 + td.phase * 13.5;
+        tvArr[i * 3 + 2] = td.tz + td.phase * 4.2;
+      }
+      tankVentGeo.attributes.position.needsUpdate = true;
       reentryUniforms.uTime.value = elapsed;
       for (let i = 0; i < machPlumeMaterials.length; i++) {
         machPlumeMaterials[i].uniforms.uTime.value = elapsed;
@@ -6608,7 +7734,13 @@
       }
 
       if (appMode === 'kids') {
-        if (reentryPlasma.visible) reentryGlowMat.opacity = 0.72 + Math.sin(elapsed * 11) * 0.14;
+        if (reentryPlasma.visible) {
+          const rePulse = 0.82 + Math.sin(elapsed * 9.5) * 0.10 + Math.sin(elapsed * 19.0) * 0.05;
+          reentryGlowMat.opacity = rePulse;
+          reentryLight.intensity = (14 + Math.sin(elapsed * 14) * 3.5) * reentryUniforms.uExplodeFade.value;
+        } else {
+          reentryLight.intensity = 0;
+        }
         if (kidsLaunchPhase === 'liftoff') {
           kidsLaunchT += dt;
           const lift = Math.pow(kidsLaunchT, 2.35) * 18.5;
@@ -6618,20 +7750,41 @@
           skyUniforms.uAltitude.value = 0.08 + altNorm * 0.90;
           starField.material.opacity = 0.35 + altNorm * 0.65;
           updateFuelLevels(Math.max(0.12, 1 - altNorm * 0.84), 1.0);
-          // [SS-S5-1] OLM Deluge High-Pressure Steam Shockwave Expansion
+          // [V7.0] Giant Multi-Layered Water Deluge Steam Shockwave + Heat-Wave + Dynamic 33-Raptor Ignition Light
+          const flameFlicker = 0.85 + 0.15 * Math.sin(elapsed * 43) + 0.10 * Math.cos(elapsed * 71);
+          const flameFade = Math.max(0, 1 - kidsLaunchT / 4.8);
+          launchFlameLight.intensity = 460 * flameFade * flameFlicker;
+          launchFlameLight.position.set(0, Math.min(48, -12 + lift * 0.65), 0);
+
           if (delugeSteamPoints.visible) {
             const dsArr = delugeSteamGeo.attributes.position.array;
-            const steamFade = Math.max(0, 1 - kidsLaunchT / 3.6);
-            delugeSteamMat.opacity = steamFade * 0.58;
+            const steamFade = Math.max(0, 1 - kidsLaunchT / 4.4);
+            delugeSteamMat.opacity = Math.min(0.86, Math.sin(Math.min(1, kidsLaunchT * 1.4) * Math.PI * 0.5) * steamFade * 0.92);
+            delugeSteamMat.size = 34.0 + Math.min(34.0, kidsLaunchT * 12.0);
             for (let i = 0; i < delugeSteamCount; i++) {
               const dsd = delugeSteamData[i];
-              const rad = dsd.r + kidsLaunchT * dsd.spd;
-              dsArr[i * 3] = Math.cos(dsd.a) * rad;
-              dsArr[i * 3 + 1] = -19.5 + Math.min(28, kidsLaunchT * dsd.lift * (1 + dsd.phase));
-              dsArr[i * 3 + 2] = Math.sin(dsd.a) * rad;
+              const rad = dsd.r + kidsLaunchT * dsd.spd * (0.75 + 0.35 * dsd.phase);
+              const ang = dsd.a + kidsLaunchT * dsd.swirl;
+              dsArr[i * 3] = Math.cos(ang) * rad;
+              dsArr[i * 3 + 1] = -19.2 + Math.min(44, kidsLaunchT * dsd.lift * (0.8 + dsd.phase));
+              dsArr[i * 3 + 2] = Math.sin(ang) * rad;
             }
             delugeSteamGeo.attributes.position.needsUpdate = true;
             if (steamFade <= 0.01) delugeSteamPoints.visible = false;
+          }
+          if (heatWavePoints.visible) {
+            const hwArr = heatWaveGeo.attributes.position.array;
+            const hwFade = Math.max(0, 1 - kidsLaunchT / 3.2);
+            heatWaveMat.opacity = hwFade * 0.72 * flameFlicker;
+            for (let i = 0; i < heatWaveCount; i++) {
+              const hwd = heatWaveData[i];
+              const rad = hwd.r + kidsLaunchT * hwd.spd;
+              hwArr[i * 3] = Math.cos(hwd.a) * rad;
+              hwArr[i * 3 + 1] = -18.8 + Math.min(34, kidsLaunchT * hwd.lift);
+              hwArr[i * 3 + 2] = Math.sin(hwd.a) * rad;
+            }
+            heatWaveGeo.attributes.position.needsUpdate = true;
+            if (hwFade <= 0.01) heatWavePoints.visible = false;
           }
           // In-flight Hot-Staging at t >= 3.4s with Radial Spark Shockwave
           if (!kidsHotStaged && kidsLaunchT >= 3.4) {
@@ -6732,6 +7885,7 @@
             catchDampT = 0.0;
             skyUniforms.uAltitude.value = 0.12;
             setBoosterPlumes(0, 0);
+            launchFlameLight.intensity = 0;
             document.getElementById('kids-catch-status').textContent = '“筷子夹火箭”回收成功：超重助推器已稳稳挂在发射塔上';
             SoundFX.hydraulicCatch();
             setTimeout(() => SoundFX.fanfare(), 380);

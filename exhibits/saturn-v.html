@@ -1132,6 +1132,46 @@
       }
     }
 
+
+    /* ==================== V8.5 BORDERLESS PURE OPTICAL GLASS OVERRIDE ==================== */
+    .top-bar, .topbar, .glass-pill, .back-portal-btn, .brand-badge, .brand-version,
+    .level-nav, .level-btn, .level-num, .tool-btn, .tool-kbd, .kbd-hint,
+    .side-panel, .panel, .mission-tag, .shot-spotlight, .shot-metric, .shot-fun, .shot-dad-q,
+    .stat-card, .telemetry-bar, .action-btn, .inspector-card, .close-btn, .inspector-tip,
+    .live-telemetry, .telem-status, .bottom-dock, .bottom-hud-bar, .shot-pill, .dock-btn,
+    .jump-demo, .jump-lane, .cinema-exit-btn, .callout-tag, .callout-sub, .drawer-handle-v83,
+    .story-block, .museum-section, .museum-section.story-section {
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Keep restrained active-state underline indicator ONLY */
+    .level-btn.active,
+    .tool-btn.active,
+    .tool-btn.bgm-btn.active,
+    .shot-pill.active,
+    .dock-btn.active,
+    .action-btn.active-toggle {
+      border-bottom: 2px solid var(--viridian-bright) !important;
+    }
+
+    /* Clean optical hover tint without box outlines */
+    .back-portal-btn:hover, .level-btn:hover, .tool-btn:hover,
+    .shot-pill:hover, .dock-btn:hover, .close-btn:hover,
+    .action-btn.secondary:hover, .cinema-exit-btn:hover {
+      background: rgba(46, 196, 166, 0.14) !important;
+    }
+
+    /* Crisp dark-halo text legibility across space & daylight skies */
+    .top-bar, .side-panel, .live-telemetry, .bottom-dock, .inspector-card, .callout-tag, .cinema-exit-btn {
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.92), 0 0 3px rgba(6, 8, 13, 0.96);
+    }
+
+    /* Preserve keyboard accessibility focus-visible ring */
+    :focus-visible {
+      outline: 2px solid #2EC4A6 !important;
+      outline-offset: 2px !important;
+    }
   </style>
 </head>
 <body>
@@ -3613,11 +3653,79 @@
     cmAftRim.rotation.x = Math.PI / 2; cmAftRim.position.y = 0.28;
     const cmShield = new THREE.Mesh(new THREE.SphereGeometry(1.98, 40, 18, 0, Math.PI * 2, Math.PI * 0.72, Math.PI * 0.28), matHeatShield);
     cmShield.scale.y = 0.45; cmShield.position.y = 0.52;
+    // [SV-S5-REENTRY V8.5 FIXED] Cinematic GLSL Apollo 36-Mach Ablative Bow-Shock Plasma Sheath
+    const cmPlasmaUniforms = { uTime: { value: 0.0 }, uIntensity: { value: 0.0 } };
+    const cmPlasmaMat = new THREE.ShaderMaterial({
+      uniforms: cmPlasmaUniforms,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      side: THREE.FrontSide,
+      depthWrite: false,
+      vertexShader: `
+        varying vec3 vLocalPos;
+        varying vec3 vLocalNorm;
+        varying vec3 vNormalV;
+        varying vec3 vViewDir;
+        void main() {
+          vLocalPos = position;
+          vLocalNorm = normalize(normal);
+          vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+          vNormalV = normalize(normalMatrix * normal);
+          vViewDir = normalize(-mvPos.xyz);
+          gl_Position = projectionMatrix * mvPos;
+        }
+      `,
+      fragmentShader: `
+        uniform float uTime;
+        uniform float uIntensity;
+        varying vec3 vLocalPos;
+        varying vec3 vLocalNorm;
+        varying vec3 vNormalV;
+        varying vec3 vViewDir;
+        float hash21(vec2 p) {
+          p = fract(p * vec2(127.1, 311.7));
+          p += dot(p, p + 34.5);
+          return fract(p.x * p.y);
+        }
+        float vnoise(vec2 p) {
+          vec2 i = floor(p), f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(hash21(i), hash21(i + vec2(1,0)), f.x),
+                     mix(hash21(i + vec2(0,1)), hash21(i + vec2(1,1)), f.x), f.y);
+        }
+        void main() {
+          if (uIntensity < 0.01) discard;
+          // Stagnation point at bottom (-Y) of blunt Apollo heat shield
+          float bottomFactor = clamp(-vLocalNorm.y, 0.0, 1.0);
+          float angle = atan(vLocalPos.z, vLocalPos.x);
+          float radial = length(vLocalPos.xz) / 2.25;
+          float n1 = vnoise(vec2(angle * 4.0 + uTime * 1.6, radial * 6.5 - uTime * 4.8));
+          float n2 = vnoise(vec2(angle * 9.0 - uTime * 2.5, radial * 12.0 - uTime * 7.5));
+          float turb = mix(n1, n2, 0.45);
+          float fresnel = pow(1.0 - abs(dot(normalize(vNormalV), normalize(vViewDir))), 1.7);
+          // Smooth feathering around upper rim so there is ZERO hard bowl edge
+          float rimFade = smoothstep(0.18, 0.62, bottomFactor);
+          float heat = clamp(pow(bottomFactor, 1.25) * (0.72 + 0.48 * turb) + fresnel * 0.35 * rimFade, 0.0, 1.0);
+          vec3 crimson = vec3(1.05, 0.10, 0.02);
+          vec3 orange  = vec3(2.35, 0.54, 0.07);
+          vec3 whiteGold = vec3(3.15, 1.95, 0.80);
+          vec3 violet  = vec3(1.55, 0.25, 0.92);
+          vec3 col = mix(crimson, orange, smoothstep(0.14, 0.55, heat));
+          col = mix(col, whiteGold, smoothstep(0.58, 0.95, heat));
+          col = mix(col, violet, (1.0 - smoothstep(0.28, 0.72, bottomFactor)) * 0.42);
+          float alpha = (0.34 + 0.56 * heat + fresnel * 0.38) * rimFade * uIntensity;
+          gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.92));
+        }
+      `
+    });
     const cmPlasma = new THREE.Mesh(
-      new THREE.SphereGeometry(2.25, 28, 14, 0, Math.PI * 2, Math.PI * 0.65, Math.PI * 0.35),
-      new THREE.MeshBasicMaterial({ color: 0xff5500, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })
+      new THREE.SphereGeometry(2.14, 40, 20, 0, Math.PI * 2, Math.PI * 0.60, Math.PI * 0.40),
+      cmPlasmaMat
     );
-    cmPlasma.scale.y = 0.55; cmPlasma.position.y = 0.42; cmPlasma.visible = false;
+    cmPlasma.scale.y = 0.52; cmPlasma.position.y = 0.44; cmPlasma.visible = false; cmPlasma.renderOrder = 4;
+    const cmReentryLight = new THREE.PointLight(0xff5a18, 0, 24, 1.5);
+    cmReentryLight.position.set(0, -1.6, 0);
+    cmGroup.add(cmReentryLight);
 
     // Precision Apollo Docking Probe Assembly (top tip at local y = 4.30 -> csmGroup y = 11.80)
     const cmDockRing = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.045, 8, 24), matTitanium);
@@ -4369,7 +4477,7 @@
       stageStep = 0; sep2Timer = 0; dockStep = 0; moonStep = 0;
       ullageFlames.forEach(f => { f.visible = false; });
       s2J2Nozzles.forEach(n => { const g = n.getObjectByName('j2Glow'); if (g) g.material.opacity = 0; });
-      dockBeam.visible = false; ascentPlume.visible = false; cmPlasma.visible = false; oceanSurface.visible = false;
+      dockBeam.visible = false; ascentPlume.visible = false; cmPlasma.visible = false; cmPlasmaUniforms.uIntensity.value = 0; cmReentryLight.intensity = 0; oceanSurface.visible = false;
 
       Object.values(stages).forEach(g => { g.visible = true; g.position.set(0, g.userData.baseY, 0); g.rotation.set(0, 0, 0); });
       smGroup.visible = true; cmGroup.position.set(0, 7.5, 0); cmShield.position.y = 0.52;
@@ -4690,7 +4798,7 @@
 
         const goMoonLanding = () => {
           moonStep = 0; lmLandingActive = false; lmDescentAlt = 0; lmTouchdownBounce = 0;
-          descentPlume.visible = false; ascentPlume.visible = false; cmPlasma.visible = false; oceanSurface.visible = false;
+          descentPlume.visible = false; ascentPlume.visible = false; cmPlasma.visible = false; cmPlasmaUniforms.uIntensity.value = 0; cmReentryLight.intensity = 0; oceanSurface.visible = false;
           sfx.setDescentEngine(false); lunarDustUniforms.uIntensity.value = 0;
           contactLightMat.emissiveIntensity = 1.65;
           scene.background = new THREE.Color(0x030407); setLightingProfile('moon');
@@ -4707,7 +4815,7 @@
         };
         const goMoonLiftoff = () => {
           sfx.playStageSep(); sfx.setDescentEngine(false); moonStep = 1; lmLandingActive = false; lmDescentAlt = 0;
-          setExplode(0); ascentPlume.visible = true; descentPlume.visible = false; cmPlasma.visible = false; oceanSurface.visible = false;
+          setExplode(0); ascentPlume.visible = true; descentPlume.visible = false; cmPlasma.visible = false; cmPlasmaUniforms.uIntensity.value = 0; cmReentryLight.intensity = 0; oceanSurface.visible = false;
           scene.background = new THREE.Color(0x030407); setLightingProfile('moon');
           moonGround.visible = true; stages.lm.visible = true; stages.csm.visible = false;
           lmGroup.position.y = lmGroup.userData.baseY;
@@ -4718,8 +4826,11 @@
           setExplode(0); ascentPlume.visible = false; descentPlume.visible = false;
           scene.background = new THREE.Color(0x07263b); setLightingProfile('default');
           oceanSurface.visible = true; moonGround.visible = false; stages.lm.visible = false; stages.csm.visible = true;
+          csmGroup.position.set(0, csmGroup.userData.baseY, 0); csmGroup.rotation.set(0, 0, 0);
+          cmGroup.position.set(0, 7.5, 0); cmShield.position.y = 0.52;
           smGroup.visible = false; parachutesGroup.visible = true; cmPlasma.visible = true;
-          focusCamera([16, 108, 22], [0, 105.5, 0], 2.3); renderShotCard('l5_splash', 's5-p4');
+          cmPlasmaUniforms.uIntensity.value = 0.9; cmReentryLight.intensity = 10;
+          focusCamera([19, 108.5, 25], [0, 107.0, 0], 1.4); renderShotCard('l5_splash', 's5-p4');
         };
 
         document.getElementById('s5-p1').onclick = () => { sfx.playClick(660); goMoonLanding(); focusCamera([9.2, 90.6, 11.4], [0.4, 89.0, 0.8], 2.1); renderShotCard('l5_eagle', 's5-p1'); };
@@ -5240,7 +5351,14 @@
         const ascentBase = moonStep === 1 ? 14.5 : 3.35 + explodeAmount * 3.8;
         lmAscent.position.y = damp(lmAscent.position.y, ascentBase, moonStep === 1 ? 0.95 : 2.6, dt);
         if (ascentPlume.visible) ascentPlume.scale.setScalar(0.9 + Math.sin(elapsed * 28) * 0.14);
-        if (cmPlasma.visible) cmPlasma.material.opacity = 0.3 + Math.sin(elapsed * 16) * 0.12;
+        if (cmPlasma.visible) {
+          cmPlasmaUniforms.uTime.value = elapsed;
+          cmPlasmaUniforms.uIntensity.value = 0.84 + Math.sin(elapsed * 12) * 0.10 + Math.cos(elapsed * 23) * 0.05;
+          cmReentryLight.intensity = 9.5 + Math.sin(elapsed * 16) * 2.5;
+        } else {
+          cmPlasmaUniforms.uIntensity.value = 0;
+          cmReentryLight.intensity = 0;
+        }
         lmDescentPanels.forEach(p => {
           const dist = 1.98 + explodeAmount * 1.45;
           p.position.x = damp(p.position.x, p.userData.dir.x * dist, 2.6, dt);
