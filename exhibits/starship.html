@@ -3443,12 +3443,12 @@
 
     const HERO_CAM_POS = [235, 36, 118];
     const HERO_CAM_TARGET = [12, 54, -22];
-    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.2, 7200);
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.8, 6800);
     camera.position.set(...HERO_CAM_POS);
 
     let renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', logarithmicDepthBuffer: true });
     } catch (glErr) {
       renderer = new THREE.WebGLRenderer({ antialias: false });
     }
@@ -3633,8 +3633,8 @@
     keyLight.position.set(-148, 72, -88);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
-    keyLight.shadow.bias = -0.0004;
-    keyLight.shadow.normalBias = 0.04;
+    keyLight.shadow.bias = -0.0006;
+    keyLight.shadow.normalBias = 0.08;
     keyLight.shadow.camera.near = 10;
     keyLight.shadow.camera.far = 520;
     keyLight.shadow.camera.left = -125;
@@ -5690,65 +5690,6 @@
       starbaseComplex.add(ftGrp);
     });
 
-    // 4. Coastal Highway 4 (State Hwy 4) Access Causeway (grounded smoothly along pad south perimeter) & Distant Mega Bay 1/2 + High Bay Skyline
-    const hwyGroup = new THREE.Group();
-    hwyGroup.position.set(-140, 0.05, 146);
-    hwyGroup.rotation.y = 0.26;
-    const hwyEmbank = new THREE.Mesh(
-      new THREE.BoxGeometry(640, 0.45, 16),
-      new THREE.MeshStandardMaterial({ color: 0x8d7e68, roughness: 0.95 })
-    );
-    hwyEmbank.position.y = 0.0;
-    hwyGroup.add(hwyEmbank);
-
-    const hwyAsphalt = new THREE.Mesh(
-      new THREE.PlaneGeometry(636, 11.5),
-      new THREE.MeshStandardMaterial({ color: 0x2b3038, roughness: 0.88, metalness: 0.04 })
-    );
-    hwyAsphalt.rotation.x = -Math.PI / 2;
-    hwyAsphalt.position.y = 0.25;
-    hwyGroup.add(hwyAsphalt);
-
-    // Double yellow Highway 4 center stripes
-    [-0.22, 0.22].forEach(oz => {
-      const stripe = new THREE.Mesh(
-        new THREE.PlaneGeometry(630, 0.18),
-        new THREE.MeshBasicMaterial({ color: 0xd9a132 })
-      );
-      stripe.rotation.x = -Math.PI / 2;
-      stripe.position.set(0, 0.27, oz);
-      hwyGroup.add(stripe);
-    });
-    starbaseComplex.add(hwyGroup);
-
-    // Distant Starbase Mega Bay 1, Mega Bay 2 & High Bay Industrial Complex (framed cleanly in left-background horizon)
-    const megaBayGlassMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.45, 1.15, 0.72) });
-    const megaBayBodyMat = new THREE.MeshStandardMaterial({ color: 0x2b323d, metalness: 0.58, roughness: 0.52 });
-    const megaBaySpecs = [
-      { x: -560, z: 32,  w: 44, h: 96, d: 44 }, // Mega Bay 1
-      { x: -635, z: -28, w: 44, h: 96, d: 44 }, // Mega Bay 2
-      { x: -495, z: 86,  w: 32, h: 80, d: 32 }  // High Bay
-    ];
-    megaBaySpecs.forEach(mb => {
-      const mGrp = new THREE.Group();
-      mGrp.position.set(mb.x, 0, mb.z);
-      const body = new THREE.Mesh(new THREE.BoxGeometry(mb.w, mb.h, mb.d), megaBayBodyMat);
-      body.position.y = mb.h * 0.5;
-      mGrp.add(body);
-      // Iconic upper glass observation bay band
-      const glassBand = new THREE.Mesh(new THREE.BoxGeometry(mb.w + 0.5, 9.5, mb.d + 0.5), megaBayGlassMat);
-      glassBand.position.y = mb.h - 9.2;
-      mGrp.add(glassBand);
-      // Roof crane penthouse & aviation beacon
-      const pent = new THREE.Mesh(new THREE.BoxGeometry(mb.w * 0.65, 5.5, mb.d * 0.65), matPadSteel);
-      pent.position.y = mb.h + 2.75;
-      mGrp.add(pent);
-      const mbBeacon = new THREE.Mesh(new THREE.SphereGeometry(0.65, 8, 8), beaconMat);
-      mbBeacon.position.y = mb.h + 7.2;
-      mGrp.add(mbBeacon);
-      starbaseComplex.add(mGrp);
-    });
-
     // 5. Multi-Zone Boca Chica Sand Dunes, Salt-Marsh Wetlands & Tidal Flats Terrain (Vertex-Colored)
     const coastGeo = new THREE.RingGeometry(141, 2100, 144, 38);
     coastGeo.rotateX(-Math.PI / 2);
@@ -5795,7 +5736,7 @@
     coastGeo.computeVertexNormals();
     const coastTerrain = new THREE.Mesh(
       coastGeo,
-      new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, metalness: 0.03 })
+      new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, metalness: 0.03, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })
     );
     coastTerrain.receiveShadow = true;
     starbaseComplex.add(coastTerrain);
@@ -5812,7 +5753,6 @@
       const rad = 158 + Math.random() * 240;
       const sx = Math.cos(ang) * rad, sz = Math.sin(ang) * rad;
       if (sx * 0.88 + sz * 0.48 > 205) continue; // Keep out of Gulf water
-      if (Math.abs(sz - 92) < 16) continue;       // Keep off Highway 4
       const sy = (Math.sin(sx * 0.011 + 0.4) * Math.cos(sz * 0.014) * 3.8 + Math.sin((sx - sz) * 0.0048) * 2.6) * Math.min(1, (rad - 141) / 140) - 0.1;
       if (sy < -0.45) continue;
       _fbDummy.position.set(sx, sy + 0.25, sz);
@@ -5843,6 +5783,9 @@
       uniforms: gulfUniforms,
       transparent: true,
       depthWrite: true,
+      polygonOffset: true,
+      polygonOffsetFactor: 2,
+      polygonOffsetUnits: 2,
       vertexShader: `
         varying vec3 vWorldPos;
         void main() {
@@ -6241,7 +6184,6 @@
       });
       floodSpotLights.forEach(pl => { pl.intensity = p.floodInt; });
       floodLampMat.color.setRGB(...p.lampCol);
-      megaBayGlassMat.color.setRGB(...p.bayGlass);
       starField.material.opacity = mode === 'night' ? 0.85 : (mode === 'golden' ? 0.14 : 0.0);
 
       // Sync right-panel 3-preset environment switch
@@ -6766,7 +6708,7 @@
     shipGroup.add(reentryPlasma);
 
     // Secondary Orbital Camera for Stage 5 Split-Screen Finale
-    const kidsOrbitCam = new THREE.PerspectiveCamera(40, 1, 0.2, 6500);
+    const kidsOrbitCam = new THREE.PerspectiveCamera(40, 1, 0.8, 6500);
 
     const KIDS_STAGES = [
       {
