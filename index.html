@@ -2527,7 +2527,15 @@
         padding: 0 14px !important;
       }
     }
-  </style>
+  
+  /* V17 Global Zero-Border Pure Optical Glass Override */
+  button, .btn, .pill, .cam-pill, .stage-btn, .env-btn, .mode-btn, .focus-btn, .shot-btn,
+  .back-btn, .back-portal-btn, .audio-btn, .icon-btn, .cta-btn, .action-btn, .livery-btn, .tire-btn,
+  [role="button"] {
+    border: none !important;
+    box-shadow: none !important;
+  }
+</style>
   <script type="importmap">
     {
       "imports": {
@@ -2608,13 +2616,13 @@
 
     <div class="utility-group studio-surface" aria-label="实验馆快捷控制">
       <div class="telemetry-status" aria-hidden="true">
-        <span class="telemetry-catalog tabular" id="top-catalog-readout">CATALOG 06</span>
+        <span class="telemetry-catalog tabular" id="top-catalog-readout">CATALOG 07</span>
         <span class="telemetry-track"><span class="status-led-dot"></span><span id="top-status-readout">STATUS • TRACKING</span></span>
       </div>
       <div class="tick-meter-wrap" aria-label="展品与巡航刻度仪表">
         <div class="tick-meter-head">
           <span>PHASE</span>
-          <span id="tick-meter-readout" class="tick-meter-val tabular">03 / 06</span>
+          <span id="tick-meter-readout" class="tick-meter-val tabular">03 / 07</span>
         </div>
         <div id="top-tick-meter" class="tick-meter-bars" aria-hidden="true"></div>
       </div>
@@ -2672,7 +2680,7 @@
       <div class="drawer-title-group">
         <span class="module-dot" aria-hidden="true"></span>
         <span class="drawer-title">INDEX // 展品名录</span>
-        <span id="drawer-count" class="drawer-count tabular">06</span>
+        <span id="drawer-count" class="drawer-count tabular">07</span>
       </div>
       <button id="btn-collapse-left" class="icon-btn" type="button" title="折叠展品名录" aria-label="折叠展品名录">◀</button>
     </div>
@@ -3177,6 +3185,74 @@
             "timelineShort": "星舰"
       },
       {
+      "id": "f1-racing-car",
+      "year": 2026,
+      "eraLabel": "2026 地面极速",
+      "title": "F1 现代一级方程式赛车",
+      "subtitle": "地面效应空气动力学与 1.6L V6 涡轮混动机械巅峰",
+      "category": "speed",
+      "categoryLabel": "地面极速",
+      "themeColor": "#0F5C4D",
+      "secondaryColor": "#2EC4A6",
+      "orbitRadius": 48.8,
+      "orbitSpeed": 0.016,
+      "initialAngle": 2.95,
+      "specs": [
+            {
+                  "label": "最高尾速",
+                  "value": "352",
+                  "unit": "km/h"
+            },
+            {
+                  "label": "综合马力",
+                  "value": "1,000",
+                  "unit": "hp"
+            },
+            {
+                  "label": "峰值下压力",
+                  "value": "5.5",
+                  "unit": "G"
+            }
+      ],
+      "annotations": [
+            {
+                  "label": "四层碳纤维前翼",
+                  "detail": "前轴下压力与气流外洗",
+                  "anchor": [
+                        1.42,
+                        0.34,
+                        0.0
+                  ],
+                  "side": "right"
+            },
+            {
+                  "label": "碳纤单体壳 & Halo",
+                  "detail": "12 吨承重钛合金守护环",
+                  "anchor": [
+                        0.22,
+                        0.72,
+                        0.0
+                  ],
+                  "side": "right"
+            },
+            {
+                  "label": "1.6L V6 涡轮混动",
+                  "detail": "热效率 >50% · MGU-K/H",
+                  "anchor": [
+                        -0.55,
+                        0.56,
+                        0.25
+                  ],
+                  "side": "left"
+            }
+      ],
+      "highlights": "揭开空气动力学碳纤维外壳，直击热效率超 50% 的 1.6L V6 混动心脏、钛合金 Halo 生存舱与 352 km/h DRS 冲刺火光。",
+      "url": "./exhibits/f1-racing-car.html",
+      "status": "live",
+      "iconType": "f1",
+      "timelineShort": "F1 赛车"
+},
+      {
             "id": "concorde",
             "year": 1976,
             "eraLabel": "FUTURE 未来展馆",
@@ -3186,7 +3262,7 @@
             "categoryLabel": "筹备蓝图",
             "themeColor": "#38BDF8",
             "secondaryColor": "#7DD3FC",
-            "orbitRadius": 49.0,
+            "orbitRadius": 54.6,
             "orbitSpeed": 0.014,
             "initialAngle": 1.35,
             "specs": [
@@ -3253,6 +3329,7 @@
       'big-boy': `<svg viewBox="0 0 24 24"><path d="M3 15h17l1-3h-3V8h-5v2H8V7H5v5H3v3z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="12" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/><path d="M6 7V5h2"/></svg>`,
       'saturn-v': `<svg viewBox="0 0 24 24"><path d="M12 2l2.4 5v9.5L12 19l-2.4-2.5V7L12 2z"/><path d="M9.6 14.5L6.5 18v2l3.1-1.5"/><path d="M14.4 14.5L17.5 18v2l-3.1-1.5"/><path d="M10.5 19.5l1.5 2.5 1.5-2.5"/></svg>`,
       'starship': `<svg viewBox="0 0 24 24"><path d="M12 2.5c2 2 2.6 4.8 2.6 8.2v7.8H9.4v-7.8c0-3.4.6-6.2 2.6-8.2z"/><path d="M9.4 7.5L7 9.6v2.2l2.4-.8"/><path d="M14.6 7.5L17 9.6v2.2l-2.4-.8"/><path d="M9.4 14.5L6.8 17.5v2h2.6"/><path d="M14.6 14.5L17.2 17.5v2h-2.6"/></svg>`,
+      'f1': `<svg viewBox="0 0 24 24"><path d="M2 15h4l2-4h7l3 2h4v2h-3l-2 2H6l-1-2H2z"/><circle cx="7" cy="17" r="2"/><circle cx="17.5" cy="17" r="2"/></svg>`,
       'concorde': `<svg viewBox="0 0 24 24"><path d="M21 12l-5.5-1.2-7-6.3H6.5l3 6.3-4.5.7-2-2H2l1 2.5-1 2.5h1l2-2 4.5.7-3 6.3h2l7-6.3L21 12z"/></svg>`,
       'iss': `<svg viewBox="0 0 24 24"><path d="M2 12h20"/><rect x="4" y="6" width="3" height="12" rx="0.5"/><rect x="17" y="6" width="3" height="12" rx="0.5"/><rect x="10" y="9" width="4" height="6" rx="1"/></svg>`,
       'carrier': `<svg viewBox="0 0 24 24"><path d="M2 15l2.5 4h15l2.5-4H2z"/><path d="M4 15l2-3h14l-1.5 3"/><path d="M14 12V7h3v5"/><path d="M15.5 7V5"/></svg>`
@@ -6949,100 +7026,253 @@
 
     function buildConcordeSculpture() {
       const root = new THREE.Group();
-      root.scale.setScalar(1.16);
-      const plinth = createMachinedPlinth(1.95, BLUEPRINT_EDGE_COLOR, true, { code: 'NO.06 · BLUEPRINT', title: 'CONCORDE' });
+      root.scale.setScalar(1.22);
+
+      // Solid 5-layer machined museum plinth (upgraded from blueprint wireframe to LIVE Viridian/Brass!)
+      const plinth = createMachinedPlinth(1.95, VIRIDIAN_PRIMARY, false, { code: 'NO.06 · LIVE', title: 'CONCORDE' });
       plinth.position.y = 0.0;
       root.add(plinth);
       root.userData.s2Plinth = plinth;
-      const concFlange = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.05, 24), titaniumMat);
-      concFlange.position.y = 0.025;
+
+      // Machined brass & titanium mounting flange + angled display pylon
+      const concFlange = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 0.06, 28), brushedBrassMat);
+      concFlange.position.y = 0.03;
       root.add(concFlange);
 
-      const bpMat = buildBlueprintMat();
+      const pylon = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.052, 0.92, 16), titaniumMat);
+      pylon.position.set(-0.08, 0.48, 0);
+      pylon.rotation.z = -0.06;
+      root.add(pylon);
+
       const bodyGrp = new THREE.Group();
-      bodyGrp.position.y = 0.90;
-      bodyGrp.rotation.x = -0.12;
+      bodyGrp.position.set(0.0, 0.98, 0);
+      bodyGrp.rotation.z = 0.08; // Graceful supersonic climb attitude
       root.add(bodyGrp);
 
-      // Needle-slender fuselage + droop snoot nosecone
-      const fuse = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 3.0, 20), bpMat);
-      fuse.rotation.z = Math.PI / 2;
-      addDraftingEdges(fuse, BLUEPRINT_EDGE_COLOR, 0.84, 14);
-      bodyGrp.add(fuse);
+      // 1. Lower Fuselage Keel & Tapered Tailcone (Fixed core)
+      const lowerFuse = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.125, 0.135, 2.85, 28, 1, false, Math.PI * 0.5, Math.PI),
+        ceramicCoreMat
+      );
+      lowerFuse.rotation.z = Math.PI / 2;
+      lowerFuse.position.set(-0.05, 0, 0);
+      bodyGrp.add(lowerFuse);
 
-      const nose = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.88, 20), bpMat);
-      nose.rotation.z = -Math.PI / 2 - 0.10;
-      nose.position.set(1.90, -0.04, 0);
-      addDraftingEdges(nose, BLUEPRINT_EDGE_COLOR, 0.86, 14);
-      bodyGrp.add(nose);
+      const tailCone = new THREE.Mesh(new THREE.ConeGeometry(0.132, 0.72, 24), ceramicCoreMat);
+      tailCone.rotation.z = Math.PI / 2;
+      tailCone.position.set(-1.82, 0.01, 0);
+      tailCone.scale.set(1.0, 1.0, 0.78);
+      bodyGrp.add(tailCone);
 
-      // Fuselage structural rib frames & dorsal spine centerline
-      [-1.15, -0.65, -0.15, 0.35, 0.85, 1.32].forEach(rx => {
-        const rib = new THREE.Mesh(
-          new THREE.TorusGeometry(0.122, 0.0055, 6, 24),
-          new THREE.MeshBasicMaterial({ color: BLUEPRINT_EDGE_COLOR, transparent: true, opacity: 0.82 })
-        );
-        rib.rotation.y = Math.PI / 2;
-        rib.position.set(rx, 0, 0);
-        bodyGrp.add(rib);
+      const cockpitCollar = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.125, 0.34, 24), ceramicCoreMat);
+      cockpitCollar.rotation.z = -Math.PI / 2;
+      cockpitCollar.position.set(1.54, -0.005, 0);
+      bodyGrp.add(cockpitCollar);
+
+      // Exposed fixed cockpit windscreen (revealed when droop nose hinges down)
+      const wsMesh = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.075, 0.16), gunmetalMat);
+      wsMesh.position.set(1.56, 0.055, 0);
+      wsMesh.rotation.z = -0.32;
+      bodyGrp.add(wsMesh);
+
+      // 2. Upper Fuselage Shell + Crisp Longitudinal Viridian/Brass Livery + 26 pairs of tiny supersonic windows
+      const upperShellGroup = new THREE.Group();
+      const upperFuse = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.128, 0.138, 2.85, 28, 1, false, -Math.PI * 0.5, Math.PI),
+        ceramicCoreMat
+      );
+      upperFuse.rotation.z = Math.PI / 2;
+      upperFuse.position.set(-0.05, 0, 0);
+      upperShellGroup.add(upperFuse);
+
+      const winMat = new THREE.MeshStandardMaterial({ color: 0x16222c, metalness: 0.75, roughness: 0.18 });
+      const winGeo = new THREE.BoxGeometry(0.022, 0.028, 0.012);
+      [-1, 1].forEach(side => {
+        const sVir = new THREE.Mesh(new THREE.BoxGeometry(2.80, 0.022, 0.012), viridianEnamelMat);
+        sVir.position.set(-0.05, 0.008, side * 0.132);
+        upperShellGroup.add(sVir);
+        const sBrs = new THREE.Mesh(new THREE.BoxGeometry(2.80, 0.010, 0.013), brushedBrassMat);
+        sBrs.position.set(-0.05, -0.008, side * 0.132);
+        upperShellGroup.add(sBrs);
+        for (let i = 0; i < 24; i++) {
+          if (i === 10) continue;
+          const w = new THREE.Mesh(winGeo, winMat);
+          w.position.set(1.18 - i * 0.098, 0.038, side * 0.125);
+          upperShellGroup.add(w);
+        }
       });
-      addCadLines(bodyGrp, [
-        new THREE.Vector3(-1.48, 0.135, 0), new THREE.Vector3(1.48, 0.115, 0),
-        new THREE.Vector3(1.48, 0.115, 0), new THREE.Vector3(2.33, -0.08, 0)
-      ], BLUEPRINT_EDGE_COLOR, 0.86);
+      bodyGrp.add(upperShellGroup);
 
-      // True Ogival Delta Wing (ExtrudeGeometry)
+      // 3. Internal 100-Seat Cabin & 13-Tank Fuel Trim Core (revealed on Explode!)
+      const cabinCoreGroup = new THREE.Group();
+      const cabinDeck = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.022, 0.19), gunmetalMat);
+      cabinDeck.position.set(-0.02, -0.015, 0);
+      cabinCoreGroup.add(cabinDeck);
+      // Forward & Aft Trim Fuel Tanks + Brass CG Sphere
+      const trimFwd = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.055, 0.12), brushedBrassMat);
+      trimFwd.position.set(0.95, 0.025, 0);
+      cabinCoreGroup.add(trimFwd);
+      const trimAft = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.062, 0.12), brushedBrassMat);
+      trimAft.position.set(-1.12, 0.028, 0);
+      cabinCoreGroup.add(trimAft);
+      const trimMid = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.048, 0.16), viridianEnamelMat);
+      trimMid.position.set(-0.18, 0.022, 0);
+      cabinCoreGroup.add(trimMid);
+      bodyGrp.add(cabinCoreGroup);
+
+      // 4. Articulated Droop Nose & Retractable Visor (pivots down smoothly on Explode!)
+      const noseGroup = new THREE.Group();
+      noseGroup.position.set(1.70, -0.008, 0);
+      const noseCone = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.86, 24), ceramicCoreMat);
+      noseCone.rotation.z = -Math.PI / 2;
+      noseCone.position.set(0.43, 0, 0);
+      noseGroup.add(noseCone);
+
+      const radomeRing = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.036, 0.08, 18), gunmetalMat);
+      radomeRing.rotation.z = -Math.PI / 2;
+      radomeRing.position.set(0.75, 0, 0);
+      noseGroup.add(radomeRing);
+
+      const pitot = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.006, 0.24, 10), titaniumMat);
+      pitot.rotation.z = -Math.PI / 2;
+      pitot.position.set(0.94, 0, 0);
+      noseGroup.add(pitot);
+
+      const visorGroup = new THREE.Group();
+      visorGroup.position.set(-0.02, 0.048, 0);
+      const visorMesh = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.056, 0.155), gunmetalMat);
+      visorMesh.rotation.z = -0.22;
+      visorGroup.add(visorMesh);
+      noseGroup.add(visorGroup);
+      bodyGrp.add(noseGroup);
+
+      // 5. Sculpted Ogival Double-Delta Wing + 6 Animated Elevons
+      const wingGroup = new THREE.Group();
       const wingShape = new THREE.Shape();
-      wingShape.moveTo(0.85, 0);
-      wingShape.bezierCurveTo(0.15, 0.18, -0.35, 0.75, -1.18, 1.32);
-      wingShape.lineTo(-1.42, 1.32);
-      wingShape.lineTo(-1.42, -1.32);
-      wingShape.lineTo(-1.18, -1.32);
-      wingShape.bezierCurveTo(-0.35, -0.75, 0.15, -0.18, 0.85, 0);
-      const wingGeo = new THREE.ExtrudeGeometry(wingShape, { depth: 0.045, bevelEnabled: true, bevelSize: 0.008, bevelThickness: 0.008 });
+      wingShape.moveTo(0.92, 0);
+      wingShape.bezierCurveTo(0.35, 0.14, -0.15, 0.42, -0.78, 0.92);
+      wingShape.bezierCurveTo(-1.08, 1.15, -1.26, 1.28, -1.38, 1.32);
+      wingShape.lineTo(-1.56, 1.32);
+      wingShape.lineTo(-1.56, -1.32);
+      wingShape.lineTo(-1.38, -1.32);
+      wingShape.bezierCurveTo(-1.26, -1.28, -1.08, -1.15, -0.78, -0.92);
+      wingShape.bezierCurveTo(-0.15, -0.42, 0.35, -0.14, 0.92, 0);
+
+      const wingGeo = new THREE.ExtrudeGeometry(wingShape, {
+        depth: 0.046, bevelEnabled: true, bevelSize: 0.010, bevelThickness: 0.010, bevelSegments: 2
+      });
       wingGeo.rotateX(Math.PI / 2);
-      const wing = new THREE.Mesh(wingGeo, bpMat);
-      wing.position.set(0.0, -0.02, 0);
-      addDraftingEdges(wing, BLUEPRINT_EDGE_COLOR, 0.88, 12);
-      bodyGrp.add(wing);
+      const mainWing = new THREE.Mesh(wingGeo, ceramicCoreMat);
+      mainWing.position.set(0.0, -0.025, 0);
+      wingGroup.add(mainWing);
 
-      // Upper wing skin panel seams, ribs & elevon hinge drafting lines
-      const wingCadPts = [];
-      const wy = 0.035;
-      [-0.32, -0.62, -0.92, -1.16].forEach(wx => {
-        const halfSpan = wx === -0.32 ? 0.56 : (wx === -0.62 ? 0.86 : (wx === -0.92 ? 1.12 : 1.28));
-        wingCadPts.push(new THREE.Vector3(wx, wy, -halfSpan), new THREE.Vector3(wx, wy, halfSpan));
+      // 6 Trailing-Edge Elevons
+      const elevons = [];
+      [-1, 1].forEach(side => {
+        [0.42, 0.78, 1.12].forEach(zOff => {
+          const ev = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.018, 0.28), satinSteelMat);
+          ev.position.set(-1.61, -0.045, side * zOff);
+          wingGroup.add(ev);
+          elevons.push(ev);
+        });
       });
-      [-0.45, -0.82, 0.45, 0.82].forEach(wz => {
-        const xFront = Math.abs(wz) > 0.6 ? -0.58 : -0.18;
-        wingCadPts.push(new THREE.Vector3(xFront, wy, wz), new THREE.Vector3(-1.41, wy, wz));
+      bodyGrp.add(wingGroup);
+
+      // 6. Twin Underwing Nacelles & 4 × Olympus 593 Turbojets + Subtle Glowing Afterburner Cores
+      const burnerMat = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8, emissive: 0x2ec4a6, emissiveIntensity: 0.55,
+        transparent: true, opacity: 0.78, roughness: 0.2
       });
-      addCadLines(bodyGrp, wingCadPts, BLUEPRINT_EDGE_COLOR, 0.78);
+      const nacelles = [];
+      [-1, 1].forEach(side => {
+        const nacGrp = new THREE.Group();
+        nacGrp.position.set(-1.02, -0.115, side * 0.48);
 
-      // Vertical tailfin + rudder hinge line
-      const fin = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.68, 4), bpMat);
-      fin.scale.set(1.35, 1.0, 0.14);
-      fin.position.set(-1.18, 0.34, 0);
-      addDraftingEdges(fin, BLUEPRINT_EDGE_COLOR, 0.86, 12);
-      bodyGrp.add(fin);
+        const box = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.125, 0.24), satinSteelMat);
+        nacGrp.add(box);
+        const lip = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.132, 0.25), gunmetalMat);
+        lip.position.set(0.42, 0, 0);
+        nacGrp.add(lip);
 
-      // Twin Olympus 593 under-wing nacelles with intake splitters
-      [-0.46, 0.46].forEach(z => {
-        const nac = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.11, 0.18), bpMat);
-        nac.position.set(-0.98, -0.09, z);
-        addDraftingEdges(nac, BLUEPRINT_EDGE_COLOR, 0.86, 12);
-        bodyGrp.add(nac);
+        [-0.06, 0.06].forEach(ez => {
+          const noz = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.048, 0.16, 16), gunmetalMat);
+          noz.rotation.z = Math.PI / 2;
+          noz.position.set(-0.48, 0, ez);
+          nacGrp.add(noz);
+          const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.049, 0.049, 0.04, 16), brushedBrassMat);
+          ring.rotation.z = Math.PI / 2;
+          ring.position.set(-0.36, 0, ez);
+          nacGrp.add(ring);
+          const flame = new THREE.Mesh(new THREE.ConeGeometry(0.036, 0.36, 12), burnerMat);
+          flame.rotation.z = Math.PI / 2;
+          flame.position.set(-0.72, 0, ez);
+          nacGrp.add(flame);
+        });
+
+        bodyGrp.add(nacGrp);
+        nacelles.push(nacGrp);
       });
 
-      // Fine Antique Brass (#B48332) CAD datum anchor pins
-      addBrassAnchorPin(bodyGrp, 1.48, 0.02, 0, 0.026);
-      addBrassAnchorPin(bodyGrp, -1.24, 0.03, 1.24, 0.024);
-      addBrassAnchorPin(bodyGrp, -1.24, 0.03, -1.24, 0.024);
+      // 7. Swept Vertical Tail Fin with Viridian + Brass Museum Livery Stripes
+      const tailFinGroup = new THREE.Group();
+      const finShape = new THREE.Shape();
+      finShape.moveTo(-0.88, 0.10);
+      finShape.lineTo(-1.46, 0.78);
+      finShape.lineTo(-1.72, 0.78);
+      finShape.lineTo(-1.76, 0.09);
+      finShape.closePath();
+      const finGeo = new THREE.ExtrudeGeometry(finShape, {
+        depth: 0.030, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.006, bevelSegments: 2
+      });
+      finGeo.translate(0, 0, -0.015);
+      const finMesh = new THREE.Mesh(finGeo, ceramicCoreMat);
+      tailFinGroup.add(finMesh);
 
-      // Architectural display pylon
-      const pylon = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.042, 0.84, 12), titaniumMat);
-      pylon.position.y = 0.44;
-      root.add(pylon);
+      const finStripeVir = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.095, 0.046), viridianEnamelMat);
+      finStripeVir.position.set(-1.44, 0.34, 0);
+      finStripeVir.rotation.z = -0.34;
+      tailFinGroup.add(finStripeVir);
+
+      const finStripeBrs = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.034, 0.048), brushedBrassMat);
+      finStripeBrs.position.set(-1.42, 0.42, 0);
+      finStripeBrs.rotation.z = -0.34;
+      tailFinGroup.add(finStripeBrs);
+      bodyGrp.add(tailFinGroup);
+
+      // Brass datum anchor pins
+      addBrassAnchorPin(bodyGrp, 1.54, 0.02, 0, 0.022);
+      addBrassAnchorPin(bodyGrp, -1.36, 0.01, 1.26, 0.020);
+      addBrassAnchorPin(bodyGrp, -1.36, 0.01, -1.26, 0.020);
+
+      // Explode axis guide lines (fade in smoothly when Explode is toggled!)
+      const axisMat = new THREE.LineBasicMaterial({ color: BRASS_GOLD, transparent: true, opacity: 0 });
+      const axisPts = [
+        new THREE.Vector3(-0.05, 0.0, 0), new THREE.Vector3(-0.05, 0.65, 0),
+        new THREE.Vector3(1.70, 0, 0), new THREE.Vector3(2.35, -0.10, 0),
+        new THREE.Vector3(-1.02, -0.115, -0.48), new THREE.Vector3(-1.02, -0.52, -0.82),
+        new THREE.Vector3(-1.02, -0.115, 0.48), new THREE.Vector3(-1.02, -0.52, 0.82)
+      ];
+      const axisLines = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(axisPts), axisMat);
+      bodyGrp.add(axisLines);
+
+      root.userData.animState = {
+        type: 'concorde',
+        elevons,
+        burnerMat,
+        visorGroup,
+        noseGroup,
+        explode: {
+          progress: 0,
+          upperShellGroup,
+          cabinCoreGroup,
+          noseGroup,
+          wingGroup,
+          nacelleL: nacelles[0],
+          nacelleR: nacelles[1],
+          tailFinGroup,
+          axisMats: [axisMat]
+        }
+      };
 
       enableShadows(root);
       return root;
@@ -8070,14 +8300,387 @@
       return root;
     }
 
+
+    function buildF1Sculpture() {
+      const root = new THREE.Group();
+      root.scale.setScalar(1.08);
+      const plinth = createMachinedPlinth(2.35, VIRIDIAN_PRIMARY, false, { code: 'NO.06 · 2026', title: 'F1 RACING CAR' });
+      plinth.position.y = 0.0;
+      root.add(plinth);
+      root.userData.s2Plinth = plinth;
+
+      // Subtle machined track riser pad
+      const trackPad = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.78, 1.82, 0.04, 48),
+        new THREE.MeshStandardMaterial({ color: 0x1b2025, roughness: 0.78, metalness: 0.14 })
+      );
+      trackPad.position.y = 0.02;
+      root.add(trackPad);
+
+      const carGrp = new THREE.Group();
+      carGrp.position.y = 0.06;
+      carGrp.scale.setScalar(0.62);
+      root.add(carGrp);
+
+      // Materials matching Museum Viridian & Brass + Carbon Fiber aesthetic
+      const f1CarbonMat = new THREE.MeshStandardMaterial({ color: 0x1d2328, roughness: 0.36, metalness: 0.32 });
+      const f1LiveryMat = new THREE.MeshPhysicalMaterial({
+        color: 0x0F5C4D, roughness: 0.18, metalness: 0.56, clearcoat: 1.0, clearcoatRoughness: 0.08
+      });
+      const f1AccentMat = new THREE.MeshPhysicalMaterial({
+        color: 0x2EC4A6, roughness: 0.22, metalness: 0.45, clearcoat: 0.85
+      });
+      const f1BrassMat = new THREE.MeshStandardMaterial({ color: 0xD9A74A, roughness: 0.25, metalness: 0.88 });
+      const f1TiMat = new THREE.MeshStandardMaterial({ color: 0xa6b0b8, roughness: 0.26, metalness: 0.88 });
+      const f1RedMat = new THREE.MeshStandardMaterial({ color: 0xc8231c, roughness: 0.28, metalness: 0.52 });
+      const f1TireMat = new THREE.MeshStandardMaterial({ color: 0x15171a, roughness: 0.74, metalness: 0.06 });
+
+      // Sub-assemblies for homepage explode
+      const floorGrp = new THREE.Group();
+      const chassisGrp = new THREE.Group();
+      const powerUnitGrp = new THREE.Group();
+      const bodyworkGrp = new THREE.Group();
+      const frontWingGrp = new THREE.Group();
+      const rearWingGrp = new THREE.Group();
+      const wheelsGrp = new THREE.Group();
+      carGrp.add(floorGrp, chassisGrp, powerUnitGrp, bodyworkGrp, frontWingGrp, rearWingGrp, wheelsGrp);
+
+      // 1. Ground-Effect Venturi Floor
+      const floorShape = new THREE.Shape();
+      floorShape.moveTo(-2.1, -0.76);
+      floorShape.lineTo(1.05, -0.76);
+      floorShape.quadraticCurveTo(1.40, -0.58, 1.45, -0.24);
+      floorShape.lineTo(1.45, 0.24);
+      floorShape.quadraticCurveTo(1.40, 0.58, 1.05, 0.76);
+      floorShape.lineTo(-2.1, 0.76);
+      floorShape.closePath();
+      const flGeo = new THREE.ExtrudeGeometry(floorShape, { depth: 0.055, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2 });
+      flGeo.rotateX(-Math.PI / 2);
+      const flMesh = new THREE.Mesh(flGeo, f1CarbonMat);
+      flMesh.position.y = 0.06;
+      floorGrp.add(flMesh);
+      [-0.76, 0.76].forEach(z => {
+        const edge = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.04, 0.03), f1AccentMat);
+        edge.position.set(-0.45, 0.10, z);
+        floorGrp.add(edge);
+      });
+
+      // 2. Carbon Monocoque + Titanium Halo + Helmet
+      const tubShape = new THREE.Shape();
+      tubShape.moveTo(-0.35, 0.12);
+      tubShape.lineTo(1.85, 0.14);
+      tubShape.lineTo(2.40, 0.24);
+      tubShape.lineTo(1.70, 0.56);
+      tubShape.lineTo(0.85, 0.64);
+      tubShape.lineTo(0.45, 0.50);
+      tubShape.lineTo(-0.10, 0.52);
+      tubShape.lineTo(-0.35, 0.66);
+      tubShape.closePath();
+      const tubGeo = new THREE.ExtrudeGeometry(tubShape, { depth: 0.52, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 3 });
+      tubGeo.translate(0, 0, -0.26);
+      chassisGrp.add(new THREE.Mesh(tubGeo, f1CarbonMat));
+
+      const haloCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.20, 0.70, -0.27),
+        new THREE.Vector3(0.18, 0.84, -0.24),
+        new THREE.Vector3(0.74, 0.82, 0.0),
+        new THREE.Vector3(0.18, 0.84, 0.24),
+        new THREE.Vector3(-0.20, 0.70, 0.27)
+      ]);
+      chassisGrp.add(new THREE.Mesh(new THREE.TubeGeometry(haloCurve, 32, 0.028, 10, false), f1TiMat));
+      const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.14, 18, 14), f1LiveryMat);
+      helmet.position.set(0.08, 0.68, 0);
+      chassisGrp.add(helmet);
+
+      // 3. 1.6L V6 Hybrid Power Unit + Golden ES Battery + Gearbox
+      const v6Block = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.30, 0.34), f1TiMat);
+      v6Block.position.set(-0.82, 0.34, 0);
+      powerUnitGrp.add(v6Block);
+      [-1, 1].forEach(side => {
+        const vc = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.07, 0.14), f1RedMat);
+        vc.position.set(-0.82, 0.52, side * 0.18);
+        vc.rotation.x = side * 0.48;
+        powerUnitGrp.add(vc);
+      });
+      const esPack = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.16, 0.38), f1BrassMat);
+      esPack.position.set(-0.34, 0.24, 0);
+      powerUnitGrp.add(esPack);
+      const gearbox = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.24, 0.26), f1CarbonMat);
+      gearbox.position.set(-1.58, 0.30, 0);
+      powerUnitGrp.add(gearbox);
+
+      // 4. Sculpted Aerodynamic Bodywork + Sidepods + Shark Fin
+      const coverShape = new THREE.Shape();
+      coverShape.moveTo(-2.02, 0.36);
+      coverShape.lineTo(-1.32, 0.85);
+      coverShape.quadraticCurveTo(-0.65, 0.95, -0.25, 0.94);
+      coverShape.lineTo(-0.20, 0.66);
+      coverShape.lineTo(-2.02, 0.32);
+      coverShape.closePath();
+      const covGeo = new THREE.ExtrudeGeometry(coverShape, { depth: 0.42, bevelEnabled: true, bevelThickness: 0.045, bevelSize: 0.038, bevelSegments: 3 });
+      covGeo.translate(0, 0, -0.21);
+      bodyworkGrp.add(new THREE.Mesh(covGeo, f1LiveryMat));
+
+      const sharkFin = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.24, 0.02), f1CarbonMat);
+      sharkFin.position.set(-1.05, 0.84, 0);
+      bodyworkGrp.add(sharkFin);
+
+      [-1, 1].forEach(side => {
+        const pod = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.32, 0.34), f1LiveryMat);
+        pod.position.set(-0.48, 0.34, side * 0.44);
+        bodyworkGrp.add(pod);
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.025, 0.022), f1BrassMat);
+        stripe.position.set(-0.48, 0.50, side * 0.61);
+        bodyworkGrp.add(stripe);
+      });
+      const noseFairing = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.08, 0.34), f1LiveryMat);
+      noseFairing.position.set(1.56, 0.44, 0);
+      noseFairing.rotation.z = -0.19;
+      bodyworkGrp.add(noseFairing);
+
+      // 5. Multi-Element Front Wing
+      const fwNose = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.72, 14), f1LiveryMat);
+      fwNose.rotation.z = -Math.PI / 2;
+      fwNose.scale.set(1, 0.62, 1.3);
+      fwNose.position.set(2.56, 0.24, 0);
+      frontWingGrp.add(fwNose);
+      [0, 1, 2].forEach(i => {
+        const plane = new THREE.Mesh(new THREE.BoxGeometry(0.20 - i * 0.02, 0.02, 1.92), i === 2 ? f1AccentMat : f1CarbonMat);
+        plane.position.set(2.48 - i * 0.16, 0.14 + i * 0.06, 0);
+        plane.rotation.z = 0.10 + i * 0.10;
+        frontWingGrp.add(plane);
+      });
+      [-0.96, 0.96].forEach(z => {
+        const ep = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.30, 0.025), f1CarbonMat);
+        ep.position.set(2.28, 0.24, z);
+        frontWingGrp.add(ep);
+      });
+
+      // 6. Dual-Plane DRS Rear Wing
+      const rwMain = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.026, 1.04), f1LiveryMat);
+      rwMain.position.set(-2.22, 0.80, 0);
+      rwMain.rotation.z = 0.22;
+      rearWingGrp.add(rwMain);
+      const rwDrs = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.022, 1.02), f1AccentMat);
+      rwDrs.position.set(-2.28, 0.94, 0);
+      rwDrs.rotation.z = 0.36;
+      rearWingGrp.add(rwDrs);
+      [-0.53, 0.53].forEach(z => {
+        const ep = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.52, 0.024), f1CarbonMat);
+        ep.position.set(-2.26, 0.72, z);
+        rearWingGrp.add(ep);
+      });
+
+      // 7. 4x 18-inch Pirelli Slicks + Center-Lock Nuts
+      const wheelNodes = [];
+      [
+        { x: 1.78, z: 0.94, w: 0.32, side: 1 },
+        { x: 1.78, z: -0.94, w: 0.32, side: -1 },
+        { x: -1.82, z: 0.96, w: 0.42, side: 1 },
+        { x: -1.82, z: -0.96, w: 0.42, side: -1 }
+      ].forEach(sp => {
+        const wg = new THREE.Group();
+        wg.position.set(sp.x, 0.36, sp.z);
+        wheelsGrp.add(wg);
+        wheelNodes.push({ grp: wg, baseZ: sp.z, side: sp.side });
+        const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, sp.w, 28), f1TireMat);
+        tire.rotation.x = Math.PI / 2;
+        wg.add(tire);
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.018, 8, 28), f1RedMat);
+        ring.position.z = sp.side * (sp.w / 2 + 0.005);
+        wg.add(ring);
+        const nut = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.055, sp.w + 0.04, 6), f1BrassMat);
+        nut.rotation.x = Math.PI / 2;
+        wg.add(nut);
+      });
+
+      // Precision Viridian & Brass dashed explode guide axes
+      const f1AxisV = new THREE.LineDashedMaterial({ color: VIRIDIAN_PRIMARY, dashSize: 0.12, gapSize: 0.08, transparent: true, opacity: 0 });
+      const f1AxisB = new THREE.LineDashedMaterial({ color: BRASS_GOLD, dashSize: 0.12, gapSize: 0.08, transparent: true, opacity: 0 });
+      const axV = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0.05, 0), new THREE.Vector3(0, 1.85, 0)]), f1AxisV);
+      axV.computeLineDistances();
+      root.add(axV);
+      const axX = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-2.3, 0.35, 0), new THREE.Vector3(2.4, 0.35, 0)]), f1AxisB);
+      axX.computeLineDistances();
+      root.add(axX);
+
+      root.userData.animState = {
+        type: 'f1',
+        rwDrs,
+        explode: {
+          progress: 0,
+          floorGrp,
+          chassisGrp,
+          powerUnitGrp,
+          bodyworkGrp,
+          frontWingGrp,
+          rearWingGrp,
+          wheelNodes,
+          axisMats: [f1AxisV, f1AxisB]
+        }
+      };
+      return root;
+    }
+
+
+    function buildDisneyAdventureSculpture() {
+      const root = new THREE.Group();
+      root.scale.setScalar(1.06);
+      const plinth = createMachinedPlinth(2.35, VIRIDIAN_PRIMARY, false, { code: 'NO.08 · 2026', title: 'DISNEY ADVENTURE' });
+      plinth.position.y = 0.0;
+      root.add(plinth);
+      root.userData.s2Plinth = plinth;
+
+      // Deep sapphire Malacca water disc
+      const seaDisc = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.78, 1.82, 0.04, 48),
+        new THREE.MeshStandardMaterial({ color: 0x0c2d48, roughness: 0.25, metalness: 0.35 })
+      );
+      seaDisc.position.y = 0.02;
+      root.add(seaDisc);
+
+      const ship = new THREE.Group();
+      ship.position.y = 0.08;
+      root.add(ship);
+
+      const hullNavyMat = new THREE.MeshPhysicalMaterial({ color: 0x0b1c36, roughness: 0.28, metalness: 0.25, clearcoat: 0.6 });
+      const hullRedMat = new THREE.MeshStandardMaterial({ color: 0x8f1d22, roughness: 0.42, metalness: 0.15 });
+      const ivoryMat = new THREE.MeshStandardMaterial({ color: 0xf2eee5, roughness: 0.42, metalness: 0.08 });
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xd9a74a, roughness: 0.24, metalness: 0.85 });
+      const funnelRedMat = new THREE.MeshPhysicalMaterial({ color: 0xc81d25, roughness: 0.26, metalness: 0.2, clearcoat: 0.55 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: 0x161c24, roughness: 0.35, metalness: 0.45 });
+      const warmGlowMat = new THREE.MeshStandardMaterial({ color: 0xffd58a, emissive: 0xffb347, emissiveIntensity: 0.7, roughness: 0.3 });
+      const poolMat = new THREE.MeshStandardMaterial({ color: 0x2ec4b6, emissive: 0x0f5c4d, emissiveIntensity: 0.35, roughness: 0.15 });
+
+      const explodeParts = [];
+      const addPart = (mesh, offset) => {
+        mesh.userData.basePos = mesh.position.clone();
+        mesh.userData.explodeOffset = new THREE.Vector3(offset[0], offset[1], offset[2]);
+        ship.add(mesh);
+        explodeParts.push(mesh);
+        return mesh;
+      };
+
+      // Lower red hull + navy upper hull
+      const hullGrp = new THREE.Group();
+      const lowerHull = new THREE.Mesh(new THREE.BoxGeometry(2.85, 0.14, 0.62), hullRedMat);
+      lowerHull.position.set(0, 0.07, 0);
+      hullGrp.add(lowerHull);
+
+      const upperHull = new THREE.Mesh(new THREE.BoxGeometry(2.96, 0.24, 0.66), hullNavyMat);
+      upperHull.position.set(0.03, 0.24, 0);
+      hullGrp.add(upperHull);
+
+      // Tapered flared bow
+      const bowCone = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.68, 4), hullNavyMat);
+      bowCone.rotation.z = -Math.PI / 2;
+      bowCone.rotation.y = Math.PI / 4;
+      bowCone.scale.set(0.7, 1.0, 0.92);
+      bowCone.position.set(1.68, 0.24, 0);
+      hullGrp.add(bowCone);
+
+      const goldStripe = new THREE.Mesh(new THREE.BoxGeometry(3.05, 0.025, 0.68), goldMat);
+      goldStripe.position.set(0.06, 0.35, 0);
+      hullGrp.add(goldStripe);
+      addPart(hullGrp, [0, -0.04, 0]);
+
+      // Tiered 19-deck superstructure + glowing cabin bands
+      const superGrp = new THREE.Group();
+      const deck1 = new THREE.Mesh(new THREE.BoxGeometry(2.46, 0.22, 0.62), ivoryMat);
+      deck1.position.set(-0.08, 0.47, 0);
+      superGrp.add(deck1);
+
+      const glowStrip1 = new THREE.Mesh(new THREE.BoxGeometry(2.38, 0.06, 0.635), warmGlowMat);
+      glowStrip1.position.set(-0.08, 0.47, 0);
+      superGrp.add(glowStrip1);
+
+      const deck2 = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.24, 0.56), ivoryMat);
+      deck2.position.set(-0.12, 0.70, 0);
+      superGrp.add(deck2);
+
+      const glowStrip2 = new THREE.Mesh(new THREE.BoxGeometry(2.06, 0.07, 0.575), warmGlowMat);
+      glowStrip2.position.set(-0.12, 0.70, 0);
+      superGrp.add(glowStrip2);
+
+      // Cantilevered forward navigation bridge
+      const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.12, 0.82), ivoryMat);
+      bridge.position.set(0.95, 0.78, 0);
+      superGrp.add(bridge);
+      const bridgeGlass = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.055, 0.76), darkMat);
+      bridgeGlass.position.set(0.96, 0.79, 0);
+      superGrp.add(bridgeGlass);
+
+      // Aft pool deck
+      const pool = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.03, 0.34), poolMat);
+      pool.position.set(-1.12, 0.83, 0);
+      superGrp.add(pool);
+      addPart(superGrp, [0, 0.32, 0]);
+
+      // 4 Iconic Disney Funnels + Ironcycle Coaster Crown
+      const crownGrp = new THREE.Group();
+      const funnelXs = [0.46, 0.10, -0.34, -0.72];
+      funnelXs.forEach((fx) => {
+        const fg = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 0.30, 16), funnelRedMat);
+        body.position.y = 0.15;
+        body.scale.set(1.25, 1, 0.85);
+        fg.add(body);
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.086, 0.082, 0.075, 16), darkMat);
+        cap.position.y = 0.31;
+        cap.scale.set(1.25, 1, 0.85);
+        fg.add(cap);
+        const band = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.098, 0.024, 16), goldMat);
+        band.position.y = 0.24;
+        band.scale.set(1.26, 1, 0.86);
+        fg.add(band);
+        fg.position.set(fx, 0.82, 0);
+        crownGrp.add(fg);
+      });
+
+      // Crimson Ironcycle coaster loop arc
+      const coasterPts = [
+        new THREE.Vector3(-1.12, 0.88, 0.22),
+        new THREE.Vector3(-0.65, 1.15, 0.28),
+        new THREE.Vector3(0.15, 1.18, 0.25),
+        new THREE.Vector3(0.68, 0.96, 0.0),
+        new THREE.Vector3(0.15, 1.16, -0.25),
+        new THREE.Vector3(-0.65, 1.12, -0.28),
+        new THREE.Vector3(-1.12, 0.88, -0.22),
+      ];
+      const coasterCurve = new THREE.CatmullRomCurve3(coasterPts, true);
+      const coasterTube = new THREE.Mesh(
+        new THREE.TubeGeometry(coasterCurve, 48, 0.022, 8, true),
+        funnelRedMat
+      );
+      crownGrp.add(coasterTube);
+
+      // Forward radar mast
+      const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.022, 0.36, 8), ivoryMat);
+      mast.position.set(0.95, 1.02, 0);
+      crownGrp.add(mast);
+      addPart(crownGrp, [0, 0.72, 0]);
+
+      root.userData.explodeParts = explodeParts;
+      root.userData.updateAnimation = (t, explodeFactor = 0) => {
+        ship.position.y = 0.08 + Math.sin(t * 1.4) * 0.015;
+        ship.rotation.z = Math.sin(t * 0.9) * 0.012;
+        explodeParts.forEach((p) => {
+          p.position.copy(p.userData.basePos).addScaledVector(p.userData.explodeOffset, explodeFactor);
+        });
+      };
+      return root;
+    }
+
     function createSculptureForExhibit(exhibit) {
       switch (exhibit.iconType) {
         case 'big-boy': return buildBigBoySculpture();
         case 'saturn-v': return buildSaturnVSculpture();
         case 'starship': return buildStarshipSculpture();
+        case 'f1': return buildF1Sculpture();
         case 'concorde': return buildConcordeSculpture();
         case 'iss': return buildISSSculpture();
         case 'carrier': return buildCarrierSculpture();
+        case 'disney-adventure': return buildDisneyAdventureSculpture();
         default: return buildStarshipSculpture();
       }
     }
@@ -8535,7 +9138,7 @@
       if (dir.lengthSq() < 0.001) dir.set(0, 0, 1);
       const tangent = new THREE.Vector3(-dir.z, 0, dir.x).normalize();
       const isTall = (iconType === 'saturn-v' || iconType === 'starship');
-      const isWideLive = (iconType === 'iss' || iconType === 'carrier');
+      const isWideLive = (iconType === 'iss' || iconType === 'carrier' || iconType === 'f1');
       const baseDist = isTall
         ? (state.isExploded ? 18.2 : 15.6)
         : (isWideLive ? (state.isExploded ? 13.4 : 11.0) : (state.isExploded ? 11.8 : 10.4));
@@ -8559,6 +9162,9 @@
       }
       if (iconType === 'carrier') {
         return state.isExploded ? 1.38 : 0.72;
+      }
+      if (iconType === 'f1') {
+        return state.isExploded ? 0.92 : 0.48;
       }
       return 0.90;
     }
@@ -9607,6 +10213,20 @@
           ex.flightDeckGroup.position.y = exP * 0.78;
           ex.islandGroup.position.y = exP * 1.24;
           ex.airWingGroup.position.y = exP * 1.62;
+        }
+      } else if (anim.type === 'f1') {
+        if (anim.rwDrs && !prefersReducedMotion) {
+          anim.rwDrs.rotation.z = 0.36 - Math.max(0, Math.sin(t * 1.6)) * 0.32;
+        }
+        if (ex) {
+          ex.bodyworkGrp.position.y = exP * 1.28;
+          ex.chassisGrp.position.y = exP * 0.44;
+          ex.floorGrp.position.y = -exP * 0.32;
+          ex.frontWingGrp.position.x = exP * 1.35;
+          ex.rearWingGrp.position.x = -exP * 1.25;
+          ex.wheelNodes.forEach(w => {
+            w.grp.position.z = w.baseZ + w.side * exP * 0.95;
+          });
         }
       }
     }

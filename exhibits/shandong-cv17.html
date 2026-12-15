@@ -718,7 +718,15 @@
       outline: 2px solid var(--viridian-bright, #2ec4a6) !important;
       outline-offset: 2px !important;
     }
-  </style>
+  
+  /* V17 Global Zero-Border Pure Optical Glass Override */
+  button, .btn, .pill, .cam-pill, .stage-btn, .env-btn, .mode-btn, .focus-btn, .shot-btn,
+  .back-btn, .back-portal-btn, .audio-btn, .icon-btn, .cta-btn, .action-btn, .livery-btn, .tire-btn,
+  [role="button"] {
+    border: none !important;
+    box-shadow: none !important;
+  }
+</style>
   <script type="importmap">
   {
     "imports": {

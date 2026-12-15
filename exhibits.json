@@ -2,9 +2,9 @@
   "museum": {
     "title": "给右右的科普",
     "subtitle": "3D 工程星图观测台",
-    "version": "12.0.0",
-    "edition": "V12.0 Full-Museum Edition",
-    "updated": "2026-12-14"
+    "version": "17.0.0",
+    "edition": "V17.0 Full-Museum 8-Exhibit Cinema Edition",
+    "updated": "2026-12-15"
   },
   "exhibits": [
     {
@@ -85,9 +85,9 @@
       "categoryLabel": "航天探索",
       "themeColor": "#F97316",
       "secondaryColor": "#38BDF8",
-      "orbitRadius": 20.5,
-      "orbitSpeed": 0.058,
-      "initialAngle": 2.45,
+      "orbitRadius": 19.5,
+      "orbitSpeed": 0.062,
+      "initialAngle": 2.35,
       "specs": [
         {
           "label": "箭体全高",
@@ -144,6 +144,74 @@
       "timelineShort": "土星五号"
     },
     {
+      "id": "concorde",
+      "year": 1976,
+      "eraLabel": "1976 超音速纪元",
+      "title": "协和超音速客机",
+      "subtitle": "2.04 马赫三角翼民航传奇",
+      "category": "aviation",
+      "categoryLabel": "超音速航空",
+      "themeColor": "#0F5C4D",
+      "secondaryColor": "#B48332",
+      "orbitRadius": 26.0,
+      "orbitSpeed": 0.048,
+      "initialAngle": 1.25,
+      "specs": [
+        {
+          "label": "巡航速度",
+          "value": "2.04",
+          "unit": "Mach"
+        },
+        {
+          "label": "巡航高度",
+          "value": "18.3",
+          "unit": "km"
+        },
+        {
+          "label": "跨洋航时",
+          "value": "3.5",
+          "unit": "h"
+        }
+      ],
+      "annotations": [
+        {
+          "label": "下垂式机头",
+          "detail": "起降下偏 12.5 度",
+          "anchor": [
+            1.45,
+            0.52,
+            0.0
+          ],
+          "side": "right"
+        },
+        {
+          "label": "双曲面三角翼",
+          "detail": "2.04 马赫巡航气动",
+          "anchor": [
+            -0.35,
+            0.55,
+            0.72
+          ],
+          "side": "left"
+        },
+        {
+          "label": "奥林匹斯加力引擎",
+          "detail": "4 台超音速涡喷",
+          "anchor": [
+            -1.0,
+            0.45,
+            -0.35
+          ],
+          "side": "left"
+        }
+      ],
+      "highlights": "探索可下垂 12.5° 的尖机鼻与耐热护目镜联动、4 台奥林匹斯 593 加力马赫环，以及 2.04 马赫 127°C 热胀与 13 组油箱重心配平。",
+      "url": "./exhibits/concorde.html",
+      "status": "live",
+      "iconType": "concorde",
+      "timelineShort": "协和号"
+    },
+    {
       "id": "iss",
       "year": 1998,
       "eraLabel": "1998 轨道家园",
@@ -153,8 +221,8 @@
       "categoryLabel": "航天探索",
       "themeColor": "#2EC4A6",
       "secondaryColor": "#D9A74A",
-      "orbitRadius": 28.8,
-      "orbitSpeed": 0.042,
+      "orbitRadius": 32.5,
+      "orbitSpeed": 0.038,
       "initialAngle": 3.55,
       "specs": [
         {
@@ -221,9 +289,9 @@
       "categoryLabel": "深蓝海洋",
       "themeColor": "#0F5C4D",
       "secondaryColor": "#D9A74A",
-      "orbitRadius": 36.2,
-      "orbitSpeed": 0.026,
-      "initialAngle": 5.55,
+      "orbitRadius": 38.8,
+      "orbitSpeed": 0.028,
+      "initialAngle": 5.45,
       "specs": [
         {
           "label": "舰体全长",
@@ -289,9 +357,9 @@
       "categoryLabel": "航天探索",
       "themeColor": "#0A84FF",
       "secondaryColor": "#64D2FF",
-      "orbitRadius": 42.6,
-      "orbitSpeed": 0.019,
-      "initialAngle": 4.55,
+      "orbitRadius": 44.8,
+      "orbitSpeed": 0.021,
+      "initialAngle": 4.45,
       "specs": [
         {
           "label": "系统总高",
@@ -348,72 +416,140 @@
       "timelineShort": "星舰"
     },
     {
-      "id": "concorde",
-      "year": 1976,
-      "eraLabel": "FUTURE 未来展馆",
-      "title": "协和超音速客机",
-      "subtitle": "2.04 马赫三角翼民航传奇（筹备中）",
-      "category": "blueprint",
-      "categoryLabel": "筹备蓝图",
-      "themeColor": "#38BDF8",
-      "secondaryColor": "#7DD3FC",
-      "orbitRadius": 49.0,
-      "orbitSpeed": 0.014,
-      "initialAngle": 1.35,
+      "id": "f1-racing-car",
+      "year": 2026,
+      "eraLabel": "2026 地面极速",
+      "title": "F1 2026 极速赛车",
+      "subtitle": "2026 FIA 主动气动与 1.6L V6 涡轮混动",
+      "category": "speed",
+      "categoryLabel": "地面极速",
+      "themeColor": "#0F5C4D",
+      "secondaryColor": "#2EC4A6",
+      "orbitRadius": 50.2,
+      "orbitSpeed": 0.017,
+      "initialAngle": 2.95,
       "specs": [
         {
-          "label": "巡航速度",
-          "value": "2.04",
-          "unit": "Mach"
+          "label": "最高尾速",
+          "value": "355",
+          "unit": "km/h"
         },
         {
-          "label": "巡航高度",
-          "value": "18.3",
-          "unit": "km"
+          "label": "电机功率",
+          "value": "350",
+          "unit": "kW"
         },
         {
-          "label": "跨洋航时",
-          "value": "3.5",
-          "unit": "h"
+          "label": "整车最低重",
+          "value": "768",
+          "unit": "kg"
         }
       ],
       "annotations": [
         {
-          "label": "下垂式机头",
-          "detail": "起降下偏 12.5 度",
+          "label": "四层碳纤维前翼",
+          "detail": "前轴下压力与气流外洗",
           "anchor": [
-            1.45,
-            0.52,
+            1.42,
+            0.34,
             0.0
           ],
           "side": "right"
         },
         {
-          "label": "双曲面三角翼",
-          "detail": "2.04 马赫巡航气动",
+          "label": "碳纤单体壳 & Halo",
+          "detail": "12 吨承重钛合金守护环",
           "anchor": [
-            -0.35,
-            0.55,
-            0.72
+            0.22,
+            0.72,
+            0.0
           ],
-          "side": "left"
+          "side": "right"
         },
         {
-          "label": "奥林匹斯加力引擎",
-          "detail": "4 台超音速涡喷",
+          "label": "1.6L V6 涡轮混动",
+          "detail": "热效率 >50% · MGU-K/H",
           "anchor": [
-            -1.0,
-            0.45,
-            -0.35
+            -0.55,
+            0.56,
+            0.25
           ],
           "side": "left"
         }
       ],
-      "highlights": "筹备中：探索可下垂 12.5 度的机头如何帮助飞行员看清跑道，以及超音速飞行时热胀伸长的机身。",
-      "url": "./exhibits/concorde.html",
-      "status": "blueprint",
-      "iconType": "concorde",
-      "timelineShort": "协和号"
+      "highlights": "近距离鉴赏 2×2 碳纤维编织、4 支 2026 车队高光清漆涂装、倍耐力 P ZERO 轮胎与钻孔碳陶刹车盘，体验主动风洞与亚斯码头双车对决。",
+      "url": "./exhibits/f1-racing-car.html",
+      "status": "live",
+      "iconType": "f1",
+      "timelineShort": "F1 赛车"
+    },
+    {
+      "id": "disney-adventure",
+      "year": 2026,
+      "eraLabel": "2026 海上乐园",
+      "title": "迪士尼探险号邮轮",
+      "subtitle": "208,108 GT · 19 层甲板海上主题度假城",
+      "category": "ocean",
+      "categoryLabel": "深蓝海洋",
+      "themeColor": "#0F5C4D",
+      "secondaryColor": "#D9A74A",
+      "orbitRadius": 55.4,
+      "orbitSpeed": 0.013,
+      "initialAngle": 0.35,
+      "specs": [
+        {
+          "label": "总吨位",
+          "value": "208,108",
+          "unit": "GT"
+        },
+        {
+          "label": "船体全长",
+          "value": "342.7",
+          "unit": "m"
+        },
+        {
+          "label": "甲板层数",
+          "value": "19",
+          "unit": "层"
+        }
+      ],
+      "annotations": [
+        {
+          "label": "四座标志性红黑烟囱",
+          "detail": "经典邮轮轮廓 · 浮雕金边徽章",
+          "anchor": [
+            0.15,
+            1.08,
+            0.0
+          ],
+          "side": "right"
+        },
+        {
+          "label": "250m 海上过山车",
+          "detail": "Ironcycle 桁架钢轨环绕顶层甲板",
+          "anchor": [
+            -0.55,
+            1.02,
+            0.28
+          ],
+          "side": "left"
+        },
+        {
+          "label": "3×ABB 全回转吊舱",
+          "detail": "96 MW 绿色甲醇混合动力",
+          "anchor": [
+            -1.1,
+            0.25,
+            0.0
+          ],
+          "side": "left"
+        }
+      ],
+      "highlights": "畅游马六甲海峡物理海浪，6 层垂直爆炸拆解 19 层发光阳台客舱、奇想花园中庭、250 米海上过山车与水下全回转推进吊舱。",
+      "url": "./exhibits/disney-adventure.html",
+      "status": "live",
+      "iconType": "disney-adventure",
+      "timelineShort": "迪士尼探险号"
     }
   ]
 }
