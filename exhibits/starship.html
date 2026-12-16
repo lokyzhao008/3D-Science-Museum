@@ -2578,6 +2578,202 @@
       }
     }
   </script>
+
+  <style id="v171-ui-rules-style">
+    /* =========================================================================
+       V17.1 OFFICIAL MUSEUM UI RULES
+       1. Bottom Dock Bar: Centered at bottom across all 8 exhibits
+       2. Strict Zero-Border Buttons Everywhere (border: none, box-shadow: none)
+       3. Right Panel In-Stage Actions: Borderless translucent small-green secondary buttons
+       4. Right Panel Bottom Primary CTA: Single solid opaque viridian (#0F5C4D) button
+          advancing to the next stage (进入<下一关>)
+       ========================================================================= */
+
+    /* 1. Centered Bottom HUD Bar (Dock dead-center at viewport bottom) */
+    .bottom-hud-bar {
+      position: fixed !important;
+      left: calc(16px + var(--safe-left, 0px)) !important;
+      right: calc(16px + var(--safe-right, 0px)) !important;
+      bottom: calc(14px + var(--safe-bottom, 0px)) !important;
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: flex-end !important;
+      justify-content: center !important;
+      gap: 12px !important;
+      pointer-events: none !important;
+    }
+    .bottom-hud-bar > * {
+      pointer-events: auto !important;
+    }
+    .bottom-hud-bar .bottom-dock,
+    .bottom-hud-bar .cam-bar {
+      position: relative !important;
+      left: auto !important;
+      right: auto !important;
+      bottom: auto !important;
+      transform: none !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      flex: 0 1 auto !important;
+    }
+    /* Wide desktop: telemetry pinned cleanly bottom-left while dock stays mathematically dead-center */
+    @media (min-width: 1760px) {
+      .bottom-hud-bar #telemetry-bar,
+      .bottom-hud-bar #live-telemetry,
+      .bottom-hud-bar #museum-telemetry-bar {
+        position: absolute !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        max-width: calc(50vw - 445px) !important;
+        padding: 6px 10px !important;
+        gap: 10px !important;
+        justify-content: flex-start !important;
+        overflow-x: auto !important;
+        scrollbar-width: none !important;
+      }
+      .bottom-hud-bar #telemetry-bar::-webkit-scrollbar,
+      .bottom-hud-bar #live-telemetry::-webkit-scrollbar,
+      .bottom-hud-bar #museum-telemetry-bar::-webkit-scrollbar {
+        display: none !important;
+      }
+    }
+    /* Standard laptop / tablet / mobile: stack cleanly with dock dead-center at bottom and telemetry centered above */
+    @media (max-width: 1759px) {
+      .bottom-hud-bar {
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+      }
+      .bottom-hud-bar #telemetry-bar,
+      .bottom-hud-bar #live-telemetry,
+      .bottom-hud-bar #museum-telemetry-bar {
+        position: relative !important;
+        left: auto !important;
+        bottom: auto !important;
+        margin: 0 auto !important;
+        max-width: calc(100vw - 32px) !important;
+      }
+    }
+
+    /* 2. Strict Zero-Border Buttons Everywhere */
+    button,
+    .level-btn,
+    .top-stage-btn,
+    .tool-btn,
+    .env-btn,
+    .bgm-btn,
+    .icon-btn,
+    .dock-btn,
+    .back-portal-btn,
+    .stamp-counter-btn,
+    .stamp-counter-pill,
+    .action-btn,
+    .cta-primary,
+    .cta-secondary,
+    .kids-cta,
+    .f1-chip-btn,
+    .nose-stage-btn,
+    .shot-pill,
+    .pill,
+    .launch-dock-btn,
+    .close-btn,
+    .hud-detail-close,
+    .director-exit-btn,
+    .director-tour-stop,
+    .cinema-exit-btn {
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+    button:focus-visible {
+      outline: 2px solid #2EC4A6 !important;
+      outline-offset: 2px !important;
+    }
+
+    /* Active indicator for topbar & dock tabs using clean bottom bar without border */
+    .level-btn.active,
+    .top-stage-btn.active,
+    .dock-btn.active {
+      background-color: rgba(46, 196, 166, 0.22) !important;
+      background-image: linear-gradient(to top, #2EC4A6 0, #2EC4A6 2px, transparent 2px) !important;
+      color: #FFFFFF !important;
+    }
+
+    /* 3. Right Panel In-Stage Actions -> Borderless Translucent Small-Green Secondary Buttons */
+    .side-panel button:not(.v171-stage-primary-cta):not(.close-btn):not(.hud-detail-close):not(.env-btn):not(.drawer-handle-v83),
+    .panel button:not(.v171-stage-primary-cta):not(.close-btn):not(.hud-detail-close):not(.env-btn) {
+      background: rgba(46, 196, 166, 0.14) !important;
+      color: #D8F5EE !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      transition: background 0.18s ease, color 0.18s ease !important;
+    }
+    .side-panel button:not(.v171-stage-primary-cta):not(.close-btn):not(.hud-detail-close):not(.env-btn):not(.drawer-handle-v83):hover,
+    .panel button:not(.v171-stage-primary-cta):not(.close-btn):not(.hud-detail-close):not(.env-btn):hover {
+      background: rgba(46, 196, 166, 0.25) !important;
+      color: #FFFFFF !important;
+    }
+    .side-panel button:not(.v171-stage-primary-cta):not(.close-btn):not(.hud-detail-close):not(.env-btn):not(.drawer-handle-v83).active,
+    .side-panel button:not(.v171-stage-primary-cta):not(.close-btn):not(.hud-detail-close):not(.env-btn):not(.drawer-handle-v83).active-toggle,
+    .side-panel button:not(.v171-stage-primary-cta):not(.close-btn):not(.hud-detail-close):not(.env-btn):not(.drawer-handle-v83)[aria-pressed="true"],
+    .panel button:not(.v171-stage-primary-cta):not(.close-btn):not(.hud-detail-close):not(.env-btn).active,
+    .panel button:not(.v171-stage-primary-cta):not(.close-btn):not(.hud-detail-close):not(.env-btn).active-toggle,
+    .panel button:not(.v171-stage-primary-cta):not(.close-btn):not(.hud-detail-close):not(.env-btn)[aria-pressed="true"] {
+      background: rgba(46, 196, 166, 0.36) !important;
+      color: #FFFFFF !important;
+    }
+
+    /* 4. Right Panel Bottom Primary CTA: Single Solid Opaque Viridian Button (Zero Border) */
+    .v171-stage-cta-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      flex: 0 0 auto;
+      width: 100%;
+    }
+    .v171-stage-primary-cta {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 8px !important;
+      width: 100% !important;
+      min-height: 44px !important;
+      padding: 11px 16px !important;
+      background: #0F5C4D !important;
+      color: #F3F4F2 !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      font-family: inherit !important;
+      font-size: 14px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.04em !important;
+      cursor: pointer !important;
+      text-shadow: none !important;
+      transition: background 0.18s ease, color 0.18s ease !important;
+    }
+    .v171-stage-primary-cta:hover {
+      background: #147562 !important;
+      color: #FFFFFF !important;
+    }
+    .v171-stage-primary-cta:active {
+      background: #0B473B !important;
+      color: #FFFFFF !important;
+    }
+    .v171-stage-primary-cta svg {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 auto;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+    }
+  </style>
+
 </head>
 <body>
   <div id="loader">
@@ -8587,6 +8783,117 @@
       window.addEventListener('pageshow', function () {
         document.body.style.opacity = '';
       });
+    })();
+  </script>
+
+
+  <script id="v171-ui-rules-script">
+    (function () {
+      function cleanStageName(btn) {
+        if (!btn) return '';
+        const raw = (btn.textContent || '').replace(/\s+/g, ' ').trim();
+        return raw.replace(/^\d+\s*[·\-.:、]?\s*/, '').trim() || raw;
+      }
+
+      function getStageButtons() {
+        const list = Array.from(document.querySelectorAll('.level-btn, .top-stage-btn'))
+          .filter(el => !el.classList.contains('nose-stage-btn'));
+        return list;
+      }
+
+      function getActiveStageIndex(btns) {
+        let idx = btns.findIndex(b =>
+          b.classList.contains('active') ||
+          b.getAttribute('aria-pressed') === 'true' ||
+          b.getAttribute('aria-current') === 'true'
+        );
+        return idx >= 0 ? idx : 0;
+      }
+
+      function ensurePrimaryCta() {
+        const panel = document.querySelector('aside.side-panel, aside.panel, #side-panel, #panel');
+        const stageBtns = getStageButtons();
+        if (!panel || stageBtns.length < 2) return;
+
+        let footer = panel.querySelector('.v171-stage-cta-footer');
+        if (!footer) {
+          footer = document.createElement('div');
+          footer.className = 'v171-stage-cta-footer';
+          footer.innerHTML =
+            '<button type="button" class="v171-stage-primary-cta" id="v171-stage-primary-cta">' +
+              '<span class="v171-cta-label"></span>' +
+              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>' +
+            '</button>';
+          panel.appendChild(footer);
+        } else if (panel.lastElementChild !== footer) {
+          panel.appendChild(footer);
+        }
+
+        const ctaBtn = footer.querySelector('.v171-stage-primary-cta');
+        const labelEl = footer.querySelector('.v171-cta-label');
+
+        function syncLabel() {
+          const btns = getStageButtons();
+          if (btns.length < 2) return;
+          const activeIdx = getActiveStageIndex(btns);
+          const isLast = activeIdx >= btns.length - 1;
+          const nextIdx = isLast ? 0 : activeIdx + 1;
+          const nextName = cleanStageName(btns[nextIdx]);
+          labelEl.textContent = isLast
+            ? ('重温第 1 关 · ' + nextName)
+            : ('进入' + nextName);
+          ctaBtn.dataset.nextStageIndex = String(nextIdx);
+        }
+
+        if (!ctaBtn.dataset.v171Bound) {
+          ctaBtn.dataset.v171Bound = '1';
+          ctaBtn.addEventListener('click', function () {
+            const btns = getStageButtons();
+            const activeIdx = getActiveStageIndex(btns);
+            const nextIdx = activeIdx >= btns.length - 1 ? 0 : activeIdx + 1;
+            const targetBtn = btns[nextIdx];
+            if (targetBtn) {
+              targetBtn.click();
+              window.setTimeout(syncLabel, 40);
+              window.setTimeout(syncLabel, 180);
+            }
+          });
+        }
+
+        syncLabel();
+
+        if (!panel.dataset.v171Observer) {
+          panel.dataset.v171Observer = '1';
+          const stageParent = stageBtns[0].parentElement || document.body;
+          const stageObs = new MutationObserver(syncLabel);
+          stageObs.observe(stageParent, {
+            attributes: true,
+            subtree: true,
+            attributeFilter: ['class', 'aria-pressed', 'aria-current']
+          });
+
+          const panelObs = new MutationObserver(function () {
+            if (panel.lastElementChild !== footer) {
+              panel.appendChild(footer);
+            }
+            syncLabel();
+          });
+          panelObs.observe(panel, { childList: true });
+
+          stageBtns.forEach(function (b) {
+            b.addEventListener('click', function () {
+              window.setTimeout(syncLabel, 30);
+            });
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', ensurePrimaryCta);
+      } else {
+        ensurePrimaryCta();
+      }
+      window.addEventListener('load', ensurePrimaryCta);
     })();
   </script>
 

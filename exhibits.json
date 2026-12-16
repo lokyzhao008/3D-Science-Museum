@@ -2,8 +2,8 @@
   "museum": {
     "title": "给右右的科普",
     "subtitle": "3D 工程星图观测台",
-    "version": "17.0.0",
-    "edition": "V17.0 Full-Museum 8-Exhibit Cinema Edition",
+    "version": "17.1.0",
+    "edition": "V17.1 Full-Museum 8-Exhibit Cinema Edition (Centered HUD + Zero-Border CTA Rules)",
     "updated": "2026-12-15"
   },
   "exhibits": [
@@ -44,7 +44,7 @@
           "anchor": [
             0.35,
             0.85,
-            0.0
+            0
           ],
           "side": "left"
         },
@@ -64,7 +64,7 @@
           "anchor": [
             -1.85,
             0.42,
-            0.0
+            0
           ],
           "side": "left"
         }
@@ -112,7 +112,7 @@
           "anchor": [
             -0.35,
             2.35,
-            0.0
+            0
           ],
           "side": "left"
         },
@@ -153,7 +153,7 @@
       "categoryLabel": "超音速航空",
       "themeColor": "#0F5C4D",
       "secondaryColor": "#B48332",
-      "orbitRadius": 26.0,
+      "orbitRadius": 26,
       "orbitSpeed": 0.048,
       "initialAngle": 1.25,
       "specs": [
@@ -180,7 +180,7 @@
           "anchor": [
             1.45,
             0.52,
-            0.0
+            0
           ],
           "side": "right"
         },
@@ -198,7 +198,7 @@
           "label": "奥林匹斯加力引擎",
           "detail": "4 台超音速涡喷",
           "anchor": [
-            -1.0,
+            -1,
             0.45,
             -0.35
           ],
@@ -256,7 +256,7 @@
           "label": "中心加压实验舱群",
           "detail": "916 立方米微重力空间",
           "anchor": [
-            0.0,
+            0,
             1.28,
             0.15
           ],
@@ -266,7 +266,7 @@
           "label": "对接龙飞船与穹顶舱",
           "detail": "360 度俯瞰蔚蓝地球",
           "anchor": [
-            0.0,
+            0,
             1.15,
             0.95
           ],
@@ -316,7 +316,7 @@
           "anchor": [
             1.18,
             0.62,
-            0.0
+            0
           ],
           "side": "right"
         },
@@ -452,7 +452,7 @@
           "anchor": [
             1.42,
             0.34,
-            0.0
+            0
           ],
           "side": "right"
         },
@@ -462,7 +462,7 @@
           "anchor": [
             0.22,
             0.72,
-            0.0
+            0
           ],
           "side": "right"
         },
@@ -520,7 +520,7 @@
           "anchor": [
             0.15,
             1.08,
-            0.0
+            0
           ],
           "side": "right"
         },
@@ -540,7 +540,7 @@
           "anchor": [
             -1.1,
             0.25,
-            0.0
+            0
           ],
           "side": "left"
         }
