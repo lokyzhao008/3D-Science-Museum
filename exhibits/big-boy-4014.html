@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Big Boy 4014 · V6.3 BGM Museum Edition · 给右右的科普 · 轨道传奇</title>
+  <title>Big Boy 4014 · V18.0 Cinema Flagship Edition · 给右右的科普 · 轨道传奇</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5C4D'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23B48332' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23F7F5EE'/%3E%3C/svg%3E" />
   <meta name="color-scheme" content="dark" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,7 +15,7 @@
   <style>
     :root {
       /* V8.4 One Lineage, Dual Environments — Cardless Pure Optical Glass */
-      --bg-void: #0B0E0D;
+      --bg-void: #05080D;
       --glass-bg: rgba(20, 25, 24, 0.01);
       --glass-bg-elevated: rgba(20, 25, 24, 0.04);
       --glass-card: transparent;
@@ -1286,7 +1286,202 @@
     border: none !important;
     box-shadow: none !important;
   }
-</style>
+
+    /* === V18.0 CINEMA FLAGSHIP EDITION — OPTICAL GLASS ADDITIONS === */
+    @keyframes v18BodyFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    html { background: #05080D; }
+    body {
+      background: #05080D;
+      animation: v18BodyFadeIn 0.45s ease forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body { animation: none; opacity: 1; }
+    }
+    #stamp-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 10px;
+      background: transparent;
+      border: 1px solid rgba(217, 167, 74, 0.36);
+      border-radius: 0;
+      color: var(--brass-bright);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    #stamp-counter:hover {
+      background: rgba(217, 167, 74, 0.14);
+      border-color: var(--brass-bright);
+    }
+    #stamp-counter.complete {
+      background: rgba(15, 92, 77, 0.22);
+      border-color: var(--viridian-bright);
+      border-bottom: 2px solid var(--viridian-bright);
+      color: var(--viridian-bright);
+    }
+    #stamp-toast {
+      position: fixed;
+      top: calc(74px + var(--safe-top, 0px));
+      left: 50%;
+      transform: translate(-50%, -18px);
+      z-index: 80;
+      min-width: 280px;
+      max-width: min(440px, calc(100vw - 24px));
+      padding: 12px 18px;
+      background: rgba(20, 25, 24, 0.04) !important;
+      backdrop-filter: blur(18px) saturate(1.15);
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
+      border: 1px solid rgba(217, 167, 74, 0.42);
+      border-top: 2px solid var(--brass-accent, #B48332);
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    #stamp-toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    .stamp-toast-ico {
+      width: 22px; height: 22px; flex-shrink: 0;
+      color: var(--brass-bright);
+    }
+    .stamp-toast-body { display: flex; flex-direction: column; gap: 2px; }
+    .stamp-toast-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--brass-bright);
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+    }
+    .stamp-toast-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+    }
+    #director-hud {
+      position: fixed;
+      bottom: calc(20px + var(--safe-bottom, 0px));
+      left: 50%;
+      transform: translate(-50%, 140%);
+      z-index: 85;
+      width: min(640px, calc(100vw - 24px));
+      padding: 12px 16px;
+      background: rgba(20, 25, 24, 0.03) !important;
+      backdrop-filter: blur(18px) saturate(1.15);
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
+      border: 1px solid rgba(243, 244, 242, 0.16);
+      border-top: 2px solid var(--viridian-bright);
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    body.director-tour-active #director-hud {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+    body.director-tour-active .top-bar,
+    body.director-tour-active .side-panel,
+    body.director-tour-active .bottom-hud-bar,
+    body.director-tour-active #drive-hud,
+    body.director-tour-active #inspector-card,
+    body.director-tour-active #btn-exit-cinema {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    .director-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .director-caption {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+    }
+    .director-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .director-time {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brass-bright);
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+    }
+    .director-exit-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      background: transparent;
+      border: 1px solid rgba(243, 244, 242, 0.24);
+      border-radius: 0 !important;
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+    }
+    .director-exit-btn:hover {
+      background: rgba(46, 196, 166, 0.14);
+      border-color: var(--viridian-bright);
+    }
+    .director-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(243, 244, 242, 0.16);
+      overflow: hidden;
+    }
+    .director-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--viridian-bright), var(--brass-bright));
+      transition: width 0.12s linear;
+    }
+    .dock-btn.v18-active {
+      background: rgba(15, 92, 77, 0.22) !important;
+      border-bottom: 2px solid var(--viridian-bright) !important;
+      color: var(--viridian-bright) !important;
+    }
+    .callout-tag {
+      transition: opacity 0.24s ease;
+    }
+    @media (max-width: 640px) {
+      #stamp-counter { padding: 0 7px; font-size: 12px; }
+    }
+  </style>
+
   <script type="importmap">
   {
     "imports": {
@@ -1299,11 +1494,31 @@
 <body>
   <div id="loader">
     <div class="spinner"></div>
-    <div class="loader-text">正在锻造 BIG BOY 4014 V6.3 Museum Edition：谢尔曼山西部交响配乐、驾驶室锅炉后墙、14 轮蜈蚣煤水车与体积蒸汽...</div>
+    <div class="loader-text">正在锻造 BIG BOY 4014 V18.0 Cinema Flagship：2048px PBR 铸铁锅炉、谢尔曼山 IBL 光影与 60s 影院巡航...</div>
   </div>
 
   <div id="canvas-wrap"></div>
   <div id="hud-callouts"></div>
+  <div id="stamp-toast" role="status" aria-live="polite">
+    <svg class="stamp-toast-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <div class="stamp-toast-body">
+      <div class="stamp-toast-kicker" id="stamp-toast-kicker">EXPLORER STAMP UNLOCKED</div>
+      <div class="stamp-toast-title" id="stamp-toast-title">已解锁探索印章</div>
+    </div>
+  </div>
+  <div id="director-hud" aria-label="60秒影院巡航控制栏">
+    <div class="director-row">
+      <div class="director-caption" id="director-caption">影院巡航 · 谢尔曼山低角度追焦</div>
+      <div class="director-meta">
+        <span class="director-time" id="director-time">00:00 / 01:00</span>
+        <button type="button" class="director-exit-btn" id="btn-exit-director">
+          <svg class="ui-ico-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <span>退出巡航</span>
+        </button>
+      </div>
+    </div>
+    <div class="director-track"><div class="director-fill" id="director-fill"></div></div>
+  </div>
 
   <!-- Cinema Mode Exit Pill -->
   <button id="btn-exit-cinema" type="button" aria-label="退出纯净模式">
@@ -1335,7 +1550,7 @@
       </div>
       <div class="brand-meta">
         <div class="brand-sub">给右右的科普 · 轨道传奇</div>
-        <div class="brand-title">Big Boy 4014 <span class="brand-tag">V6.3 BGM</span></div>
+        <div class="brand-title">Big Boy 4014 <span class="brand-tag">V18.0 CINEMA</span></div>
       </div>
     </div>
     </div>
@@ -1349,6 +1564,10 @@
     </nav>
 
     <div class="tool-group glass-pill">
+      <button type="button" id="stamp-counter" title="探索印章进度：点击机车 3 处隐藏部件收集印章" aria-label="探索印章进度">
+        <svg class="ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span id="stamp-count-text">0/3</span>
+      </button>
       <button class="tool-btn active" type="button" id="btn-bgm" title="背景音乐开关（谢尔曼山西部原野交响）" aria-label="背景音乐开关" aria-pressed="true">
         <svg class="ui-ico" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         <span>音乐</span>
@@ -1374,7 +1593,8 @@
     <div class="panel-env-header">
       <span class="panel-env-label">场景光影</span>
       <div class="env-bar" id="env-bar" aria-label="光影场景">
-        <button class="env-btn active" type="button" data-env="golden" aria-pressed="true">落基山黄昏</button>
+        <button class="env-btn" type="button" data-env="noon" aria-pressed="false">正午晴空</button>
+        <button class="env-btn active" type="button" data-env="golden" aria-pressed="true">夕阳剪影</button>
         <button class="env-btn" type="button" data-env="studio" aria-pressed="false">展厅暗黑</button>
         <button class="env-btn" type="button" data-env="night" aria-pressed="false">极夜大灯</button>
       </div>
@@ -1462,6 +1682,18 @@
       <span id="explode-val">0%</span>
     </div>
     <div class="dock-divider" aria-hidden="true"></div>
+    <button class="dock-btn" type="button" id="btn-xray" title="锅炉 X-Ray 透视剖切（火箱/火管/过热器）" aria-pressed="false">
+      <svg class="ui-ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+      <span>透视</span>
+    </button>
+    <button class="dock-btn" type="button" id="btn-scale-ref" title="1:1 真实尺度对照（司机与儿童剪影）" aria-pressed="false">
+      <svg class="ui-ico-sm" viewBox="0 0 24 24"><path d="M21 6H3M21 18H3M7 6v4M12 6v6M17 6v4"/></svg>
+      <span>1:1 比例</span>
+    </button>
+    <button class="dock-btn" type="button" id="btn-director-tour" title="60 秒影院自动巡航（自动隐藏 HUD）" aria-pressed="false">
+      <svg class="ui-ico-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      <span>影院巡航</span>
+    </button>
     <button class="dock-btn" type="button" id="btn-reset-cam" title="复位当前镜头">
       <svg class="ui-ico-sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
       <span>复位</span>
@@ -2137,8 +2369,48 @@
     wrap.appendChild(renderer.domElement);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = 0.52;
+    let currentEnvRT = null;
+    function buildShermanIBL(mode) {
+      const iblScene = new THREE.Scene();
+      const skyGeo = new THREE.SphereGeometry(28, 24, 16);
+      const isNoon = mode === 'noon';
+      const isGolden = mode === 'golden';
+      const isNight = mode === 'night';
+      const topCol = isNoon ? new THREE.Color(0x3a7bd5) : isGolden ? new THREE.Color(0x162447) : isNight ? new THREE.Color(0x040814) : new THREE.Color(0x0e131d);
+      const midCol = isNoon ? new THREE.Color(0xbcd8f2) : isGolden ? new THREE.Color(0xd9763c) : isNight ? new THREE.Color(0x132645) : new THREE.Color(0x1d2633);
+      const botCol = isNoon ? new THREE.Color(0x524638) : isGolden ? new THREE.Color(0x352319) : isNight ? new THREE.Color(0x090d16) : new THREE.Color(0x0a0d12);
+      const skyMat = new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        uniforms: { uTop: { value: topCol }, uMid: { value: midCol }, uBot: { value: botCol } },
+        vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+        fragmentShader: 'uniform vec3 uTop,uMid,uBot; varying vec3 vP; void main(){ float h = vP.y; vec3 c = h > 0.0 ? mix(uMid, uTop, pow(h, 0.55)) : mix(uMid, uBot, pow(-h, 0.6)); gl_FragColor = vec4(c, 1.0); }'
+      });
+      iblScene.add(new THREE.Mesh(skyGeo, skyMat));
+      const sunOrb = new THREE.Mesh(
+        new THREE.SphereGeometry(isGolden ? 3.2 : 2.1, 16, 12),
+        new THREE.MeshBasicMaterial({ color: isNoon ? 0xfff8e6 : isGolden ? 0xffb35c : isNight ? 0x7cb3ff : 0xdbeafe })
+      );
+      if (isNoon) sunOrb.position.set(10, 22, 12);
+      else if (isGolden) sunOrb.position.set(20, 6.5, 14);
+      else if (isNight) sunOrb.position.set(-16, 14, -12);
+      else sunOrb.position.set(16, 16, 16);
+      iblScene.add(sunOrb);
+      const fillPanel = new THREE.Mesh(
+        new THREE.PlaneGeometry(24, 10),
+        new THREE.MeshBasicMaterial({ color: isGolden ? 0x7cc5f8 : 0x94a3b8, side: THREE.DoubleSide })
+      );
+      fillPanel.position.set(-18, 9, -12);
+      fillPanel.lookAt(0, 0, 0);
+      iblScene.add(fillPanel);
+      const rt = pmrem.fromScene(iblScene, 0.035);
+      skyGeo.dispose(); skyMat.dispose(); sunOrb.geometry.dispose(); sunOrb.material.dispose();
+      fillPanel.geometry.dispose(); fillPanel.material.dispose();
+      if (currentEnvRT) currentEnvRT.dispose();
+      currentEnvRT = rt;
+      scene.environment = rt.texture;
+    }
+    buildShermanIBL('golden');
+    scene.environmentIntensity = 0.58;
 
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
@@ -2196,7 +2468,31 @@
 
     function setEnv(mode) {
       currentEnvMode = mode;
-      if (mode === 'golden') {
+      buildShermanIBL(mode);
+      if (mode === 'noon') {
+        scene.background.setHex(0x1f3654); scene.fog.color.setHex(0x6b8cae); scene.fog.density = 0.0018;
+        sunLight.color.setHex(0xfff6e5); sunLight.intensity = 2.65; sunLight.position.set(28, 52, 34);
+        rimLight.color.setHex(0xbae6fd); rimLight.intensity = 0.92;
+        hemiLight.color.setHex(0xdbeafe); hemiLight.groundColor.setHex(0x3a3228); hemiLight.intensity = 0.62;
+        scene.environmentIntensity = 0.68;
+        renderer.toneMappingExposure = 0.94;
+        bloomPass.strength = 0.14; bloomPass.threshold = 1.12;
+        if (skyUniforms) {
+          skyUniforms.uZenith.value.setHex(0x174880);
+          skyUniforms.uHorizon.value.setHex(0x9dc2e0);
+          skyUniforms.uSunColor.value.setHex(0xfff4d6);
+          skyUniforms.uSunDir.value.set(0.45, 0.78, 0.42).normalize();
+          skyUniforms.uStarIntensity.value = 0.0;
+          skyUniforms.uStudioMix.value = 0.0;
+        }
+        if (coneUniforms) coneUniforms.uIntensity.value = 0.12;
+        if (smokeUniforms) {
+          smokeUniforms.uSunColor.value.setHex(0xfff5dc);
+          smokeUniforms.uBaseColor.value.setHex(0xe2e8f0);
+          smokeUniforms.uSunDir.value.set(0.45, 0.78, 0.42).normalize();
+        }
+        if (railHeadSpot) railHeadSpot.intensity = 8;
+      } else if (mode === 'golden') {
         scene.background.setHex(0x161925); scene.fog.color.setHex(0x1c1c28); scene.fog.density = 0.0026;
         sunLight.color.setHex(0xffc57e); sunLight.intensity = 2.35; sunLight.position.set(48, 22, 34);
         rimLight.color.setHex(0x7dd3fc); rimLight.intensity = 1.02;
@@ -4801,12 +5097,18 @@
     let bellSwingT = 0, blowdownT = 0;
     let trackScrollX = 0;
 
+    let xrayMode = false;
+    let xrayBlend = 0;
+    function syncHullXrayOpacity() {
+      const eff = Math.max(Math.min(explodeAmount * 1.35, 1), xrayBlend);
+      const op = THREE.MathUtils.lerp(1.0, 0.15, eff);
+      hullMats.forEach(m => { m.opacity = op; m.depthWrite = op > 0.82; });
+    }
     function setExplode(val) {
       explodeAmount = val;
       document.getElementById('explode-slider').value = Math.round(val * 100);
       document.getElementById('explode-val').textContent = `${Math.round(val * 100)}%`;
-      const op = THREE.MathUtils.lerp(1.0, 0.16, Math.min(val * 1.35, 1));
-      hullMats.forEach(m => { m.opacity = op; m.depthWrite = op > 0.82; });
+      syncHullXrayOpacity();
     }
 
     const sidePanel = document.getElementById('side-panel');
@@ -5195,6 +5497,9 @@
       if (e.key === 'h' || e.key === 'H') {
         sfx.click(640);
         setCinemaMode(!document.body.classList.contains('cinema-mode'));
+      } else if (e.key === 'Escape' && directorActive) {
+        sfx.click(600);
+        stopDirectorTour();
       } else if (e.key === 'Escape' && document.body.classList.contains('cinema-mode')) {
         sfx.click(600);
         setCinemaMode(false);
@@ -5245,15 +5550,20 @@
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(trainRoot.children, true);
-      const hit = hits.find(h => h.object.visible && h.object.userData.partKey);
-      if (hit && PART_INFO[hit.object.userData.partKey]) {
-        const info = PART_INFO[hit.object.userData.partKey];
-        sfx.click(740);
-        document.getElementById('insp-title').textContent = info.title;
-        document.getElementById('insp-meta').textContent = info.meta;
-        document.getElementById('insp-text').textContent = info.text;
-        document.getElementById('insp-tip').textContent = info.tip;
-        document.getElementById('inspector-card').classList.add('visible');
+      const stampHit = hits.find(h => h.object.visible && h.object.userData.stampId);
+      const hit = stampHit || hits.find(h => h.object.visible && h.object.userData.partKey);
+      if (hit) {
+        const sId = hit.object.userData.stampId || PART_TO_STAMP[hit.object.userData.partKey];
+        if (sId) unlockStamp(sId);
+        if (PART_INFO[hit.object.userData.partKey]) {
+          const info = PART_INFO[hit.object.userData.partKey];
+          sfx.click(740);
+          document.getElementById('insp-title').textContent = info.title;
+          document.getElementById('insp-meta').textContent = info.meta;
+          document.getElementById('insp-text').textContent = info.text;
+          document.getElementById('insp-tip').textContent = info.tip;
+          document.getElementById('inspector-card').classList.add('visible');
+        }
       }
     });
     document.getElementById('insp-close').onclick = () => { sfx.click(500); document.getElementById('inspector-card').classList.remove('visible'); };
@@ -5268,11 +5578,507 @@
     // =========================================================================
     // 10. CINEMA-SMOOTH ANIMATION LOOP
     // =========================================================================
+
+    // =========================================================================
+    // V18.0 CINEMA FLAGSHIP UPGRADES: 2048px ASYNC PBR, INSTANCED RIVETS,
+    // SCALE REF, EXPLORER STAMPS, 60s DIRECTOR TOUR & ADAPTIVE QUALITY ENGINE
+    // =========================================================================
+
+    // [V18-1] 3D InstancedMesh Boiler Rivet Bands (single Draw Call for 384 physical rivets)
+    (function buildBoilerRivetsInstanced() {
+      const rivetGeo = new THREE.SphereGeometry(0.022, 6, 5);
+      const rivetXs = [-4.2, -2.0, 0.4, 2.8, 5.2, 7.6, 9.8, 11.4];
+      const perRing = 48;
+      const total = rivetXs.length * perRing;
+      const rivetsInst = new THREE.InstancedMesh(rivetGeo, matDarkFrame, total);
+      const dummy = new THREE.Object3D();
+      let idx = 0;
+      rivetXs.forEach(rx => {
+        const rad = boilerRadiusAtX(rx) + 0.015;
+        for (let k = 0; k < perRing; k++) {
+          const ang = (k / perRing) * Math.PI * 2;
+          dummy.position.set(rx, Math.sin(ang) * rad, Math.cos(ang) * rad);
+          dummy.rotation.set(0, 0, 0);
+          dummy.scale.set(1, 0.75, 0.75);
+          dummy.updateMatrix();
+          rivetsInst.setMatrixAt(idx++, dummy.matrix);
+        }
+      });
+      rivetsInst.instanceMatrix.needsUpdate = true;
+      rivetsInst.castShadow = false;
+      rivetsInst.receiveShadow = true;
+      boilerShell.add(rivetsInst);
+    })();
+
+    // [V18-2] Async Chunked 2048px Multi-Channel PBR Generator (Boiler Iron, Brushed Steel Rods, Aged Brass)
+    function createBrushedSteelPBR2048() {
+      const sz = 2048;
+      const cA = document.createElement('canvas'); cA.width = cA.height = sz;
+      const ctxA = cA.getContext('2d');
+      const cR = document.createElement('canvas'); cR.width = cR.height = sz;
+      const ctxR = cR.getContext('2d');
+      ctxA.fillStyle = '#dde4ed'; ctxA.fillRect(0, 0, sz, sz);
+      ctxR.fillStyle = '#363636'; ctxR.fillRect(0, 0, sz, sz);
+      for (let y = 0; y < sz; y += 2) {
+        const v = 204 + ((y * 17) % 36);
+        ctxA.fillStyle = `rgb(${v},${v+3},${v+7})`;
+        ctxA.fillRect(0, y, sz, 2);
+        const rv = 36 + ((y * 23) % 44);
+        ctxR.fillStyle = `rgb(${rv},${rv},${rv})`;
+        ctxR.fillRect(0, y, sz, 2);
+      }
+      for (let i = 0; i < 420; i++) {
+        const x = Math.random() * sz, y = Math.random() * sz;
+        ctxA.fillStyle = 'rgba(40,46,56,0.08)';
+        ctxA.fillRect(x, y, 40 + Math.random() * 180, 2);
+        ctxR.fillStyle = 'rgba(130,130,130,0.16)';
+        ctxR.fillRect(x, y, 30 + Math.random() * 120, 3);
+      }
+      const map = new THREE.CanvasTexture(cA); map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping; map.repeat.set(3, 1);
+      const roughnessMap = new THREE.CanvasTexture(cR); roughnessMap.wrapS = roughnessMap.wrapT = THREE.RepeatWrapping; roughnessMap.repeat.set(3, 1);
+      return { map, roughnessMap };
+    }
+
+    function createBrassPatinaPBR2048() {
+      const sz = 2048;
+      const cA = document.createElement('canvas'); cA.width = cA.height = sz;
+      const ctxA = cA.getContext('2d');
+      const cR = document.createElement('canvas'); cR.width = cR.height = sz;
+      const ctxR = cR.getContext('2d');
+      const g = ctxA.createLinearGradient(0, 0, sz, sz);
+      g.addColorStop(0, '#c7962c'); g.addColorStop(0.5, '#e2b84f'); g.addColorStop(1, '#a97a22');
+      ctxA.fillStyle = g; ctxA.fillRect(0, 0, sz, sz);
+      ctxR.fillStyle = '#3c3c3c'; ctxR.fillRect(0, 0, sz, sz);
+      for (let y = 0; y < sz; y += 3) {
+        ctxA.fillStyle = y % 6 === 0 ? 'rgba(255,244,196,0.09)' : 'rgba(65,44,10,0.08)';
+        ctxA.fillRect(0, y, sz, 1.5);
+      }
+      for (let i = 0; i < 160; i++) {
+        const x = Math.random() * sz, y = Math.random() * sz, r = 18 + Math.random() * 72;
+        const pg = ctxA.createRadialGradient(x, y, 2, x, y, r);
+        pg.addColorStop(0, 'rgba(62, 54, 24, 0.22)'); pg.addColorStop(1, 'rgba(62, 54, 24, 0)');
+        ctxA.fillStyle = pg; ctxA.fillRect(x - r, y - r, r * 2, r * 2);
+        const rg = ctxR.createRadialGradient(x, y, 2, x, y, r);
+        rg.addColorStop(0, 'rgba(165,165,165,0.34)'); rg.addColorStop(1, 'rgba(60,60,60,0)');
+        ctxR.fillStyle = rg; ctxR.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+      const map = new THREE.CanvasTexture(cA); map.colorSpace = THREE.SRGBColorSpace; map.wrapS = map.wrapT = THREE.RepeatWrapping;
+      const roughnessMap = new THREE.CanvasTexture(cR); roughnessMap.wrapS = roughnessMap.wrapT = THREE.RepeatWrapping;
+      return { map, roughnessMap };
+    }
+
+    function createBoilerIron2048Chunked(onDone) {
+      const sz = 2048;
+      const cA = document.createElement('canvas'); cA.width = cA.height = sz;
+      const ctxA = cA.getContext('2d');
+      const cB = document.createElement('canvas'); cB.width = cB.height = sz;
+      const ctxB = cB.getContext('2d');
+      const cR = document.createElement('canvas'); cR.width = cR.height = sz;
+      const ctxR = cR.getContext('2d');
+      let step = 0;
+      function runChunk() {
+        if (step === 0) {
+          ctxA.fillStyle = '#1b2028'; ctxA.fillRect(0, 0, sz, sz);
+          ctxB.fillStyle = '#808080'; ctxB.fillRect(0, 0, sz, sz);
+          ctxR.fillStyle = '#6e6e6e'; ctxR.fillRect(0, 0, sz, sz);
+          for (let i = 0; i < 14000; i++) {
+            const x = Math.random() * sz, y = Math.random() * sz;
+            const v = 18 + Math.floor(Math.random() * 24);
+            ctxA.fillStyle = `rgb(${v},${v+2},${v+5})`; ctxA.fillRect(x, y, 3, 3);
+            const bv = 112 + Math.floor(Math.random() * 32);
+            ctxB.fillStyle = `rgb(${bv},${bv},${bv})`; ctxB.fillRect(x, y, 3, 3);
+          }
+        } else if (step === 1) {
+          // Coal soot weathering + hot oil sheen streaks
+          for (let i = 0; i < 130; i++) {
+            const sx = Math.random() * sz, sy = Math.random() * sz;
+            const sw = 24 + Math.random() * 88, sh = 120 + Math.random() * 360;
+            const isOil = i % 2 === 0;
+            const gR = ctxR.createLinearGradient(sx, sy, sx, sy + sh);
+            if (isOil) {
+              gR.addColorStop(0, 'rgba(28,28,28,0.68)'); gR.addColorStop(1, 'rgba(110,110,110,0)');
+              ctxA.fillStyle = 'rgba(8,10,14,0.26)'; ctxA.fillRect(sx, sy, sw * 0.5, sh);
+            } else {
+              gR.addColorStop(0, 'rgba(222,222,222,0.56)'); gR.addColorStop(1, 'rgba(110,110,110,0)');
+              ctxA.fillStyle = 'rgba(28,25,22,0.24)'; ctxA.fillRect(sx, sy, sw, sh * 0.7);
+            }
+            ctxR.fillStyle = gR; ctxR.fillRect(sx, sy, sw, sh);
+          }
+        } else if (step === 2) {
+          // 2048px crisp boiler plate weld seams & rivet rows
+          for (let p = 0; p < sz; p += 512) {
+            ctxA.fillStyle = 'rgba(6,8,12,0.86)'; ctxA.fillRect(p, 0, 10, sz); ctxA.fillRect(0, p, sz, 10);
+            ctxB.fillStyle = '#222222'; ctxB.fillRect(p, 0, 10, sz); ctxB.fillRect(0, p, sz, 10);
+            ctxR.fillStyle = '#dcdcdc'; ctxR.fillRect(p - 2, 0, 14, sz); ctxR.fillRect(0, p - 2, sz, 14);
+            for (let r = 24; r < sz; r += 48) {
+              ctxB.fillStyle = '#f6f6f6';
+              ctxB.beginPath(); ctxB.arc(p + 34, r, 9, 0, Math.PI * 2); ctxB.fill();
+              ctxB.beginPath(); ctxB.arc(r, p + 34, 9, 0, Math.PI * 2); ctxB.fill();
+              ctxA.fillStyle = '#38414e';
+              ctxA.beginPath(); ctxA.arc(p + 34, r, 7.5, 0, Math.PI * 2); ctxA.fill();
+              ctxA.beginPath(); ctxA.arc(r, p + 34, 7.5, 0, Math.PI * 2); ctxA.fill();
+              ctxR.fillStyle = '#343434';
+              ctxR.beginPath(); ctxR.arc(p + 34, r, 7, 0, Math.PI * 2); ctxR.fill();
+              ctxR.beginPath(); ctxR.arc(r, p + 34, 7, 0, Math.PI * 2); ctxR.fill();
+            }
+          }
+        } else {
+          const mk = (canvas, isSRGB) => {
+            const t = new THREE.CanvasTexture(canvas);
+            if (isSRGB) t.colorSpace = THREE.SRGBColorSpace;
+            t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 2);
+            t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+            return t;
+          };
+          onDone({ map: mk(cA, true), bumpMap: mk(cB, false), roughnessMap: mk(cR, false) });
+          return;
+        }
+        step++;
+        setTimeout(runChunk, 28);
+      }
+      setTimeout(runChunk, 120);
+    }
+
+    // Schedule non-blocking chunked 2048px PBR upgrade after first frame
+    createBoilerIron2048Chunked((pbr) => {
+      matBoiler.map = pbr.map;
+      matBoiler.bumpMap = pbr.bumpMap;
+      matBoiler.bumpScale = 0.045;
+      matBoiler.roughnessMap = pbr.roughnessMap;
+      matBoiler.needsUpdate = true;
+      setTimeout(() => {
+        const steel = createBrushedSteelPBR2048();
+        matMachinedSteel.map = steel.map;
+        matMachinedSteel.roughnessMap = steel.roughnessMap;
+        matMachinedSteel.needsUpdate = true;
+      }, 45);
+      setTimeout(() => {
+        const brass = createBrassPatinaPBR2048();
+        matBrass.map = brass.map;
+        matBrass.roughnessMap = brass.roughnessMap;
+        matBrass.needsUpdate = true;
+      }, 90);
+    });
+
+    // [V18-3] 1:1 Scale Reference Group (1.78m Engineer + 1.25m Child Silhouette + Brass Height Ruler)
+    const scaleRefGroup = new THREE.Group();
+    scaleRefGroup.position.set(5.2, 0, 3.6);
+    scaleRefGroup.visible = false;
+    (function buildScaleRef() {
+      const matEng = new THREE.MeshStandardMaterial({ color: 0x2ec4a6, emissive: 0x0f5c4d, emissiveIntensity: 0.42, roughness: 0.45, metalness: 0.25, transparent: true, opacity: 0.88 });
+      const matChild = new THREE.MeshStandardMaterial({ color: 0xd9a74a, emissive: 0x8a5e1a, emissiveIntensity: 0.48, roughness: 0.45, metalness: 0.25, transparent: true, opacity: 0.90 });
+      function makeHumanSilhouette(height, mat) {
+        const g = new THREE.Group();
+        const s = height / 1.78;
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.115 * s, 14, 12), mat);
+        head.position.y = 1.66 * s; g.add(head);
+        const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.16 * s, 0.48 * s, 6, 12), mat);
+        torso.position.y = 1.18 * s; g.add(torso);
+        [-0.09, 0.09].forEach(lx => {
+          const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.068 * s, 0.64 * s, 4, 10), mat);
+          leg.position.set(lx * s, 0.44 * s, 0); g.add(leg);
+        });
+        [-0.22, 0.22].forEach(ax => {
+          const arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.052 * s, 0.46 * s, 4, 8), mat);
+          arm.position.set(ax * s, 1.12 * s, 0); arm.rotation.z = ax > 0 ? -0.14 : 0.14; g.add(arm);
+        });
+        const baseRing = new THREE.Mesh(new THREE.RingGeometry(0.24 * s, 0.30 * s, 24), new THREE.MeshBasicMaterial({ color: mat.color, side: THREE.DoubleSide, transparent: true, opacity: 0.72 }));
+        baseRing.rotation.x = -Math.PI / 2; baseRing.position.y = 0.02; g.add(baseRing);
+        return g;
+      }
+      const engineer = makeHumanSilhouette(1.78, matEng);
+      engineer.position.set(-0.6, 0, 0);
+      scaleRefGroup.add(engineer);
+      const child = makeHumanSilhouette(1.25, matChild);
+      child.position.set(0.35, 0, 0.2);
+      scaleRefGroup.add(child);
+      // 4.95m Brass Height Pole & ticks
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 4.95, 10), matBrass);
+      pole.position.set(-1.35, 2.475, 0);
+      scaleRefGroup.add(pole);
+      [1.25, 1.78, 4.95].forEach((h, i) => {
+        const tick = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.025, 0.025), i === 2 ? matBrass : (i === 1 ? matEng : matChild));
+        tick.position.set(-1.14, h, 0);
+        scaleRefGroup.add(tick);
+      });
+      // Label sprite
+      const c = document.createElement('canvas'); c.width = 512; c.height = 192;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = 'rgba(10, 14, 18, 0.72)'; ctx.fillRect(0, 0, 512, 192);
+      ctx.strokeStyle = '#D9A74A'; ctx.lineWidth = 4; ctx.strokeRect(2, 2, 508, 188);
+      ctx.fillStyle = '#D9A74A'; ctx.font = '700 28px monospace'; ctx.fillText('1:1 SCALE REFERENCE', 24, 46);
+      ctx.fillStyle = '#F3F4F2'; ctx.font = '600 26px sans-serif'; ctx.fillText('Big Boy 4014 车高: 4.95 m', 24, 92);
+      ctx.fillStyle = '#2EC4A6'; ctx.fillText('机车司机: 1.78 m', 24, 132);
+      ctx.fillStyle = '#D9A74A'; ctx.fillText('右右小朋友: 1.25 m', 24, 170);
+      const spTex = new THREE.CanvasTexture(c); spTex.colorSpace = THREE.SRGBColorSpace;
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: spTex, transparent: true, depthTest: false }));
+      sp.scale.set(2.8, 1.05, 1);
+      sp.position.set(-0.2, 2.75, 0);
+      scaleRefGroup.add(sp);
+    })();
+    scene.add(scaleRefGroup);
+
+    // [V18-4] Explorer Stamps System (localStorage 'youyou_museum_stamps_v18', exhibitId 'big-boy-4014')
+    const STAMP_STORAGE_KEY = 'youyou_museum_stamps_v18';
+    const EXHIBIT_STAMP_ID = 'big-boy-4014';
+    const STAMP_CATALOG = {
+      'articulated-frame': { name: '铰接转向架', desc: '4-8-8-4 中心铰销让 40 米巨兽自如折腰过弯', partKey: 'front_eng' },
+      'steam-whistle': { name: '蒸汽笛', desc: 'Hancock 长钟三和弦汽笛，回荡在谢尔曼山谷', partKey: 'domes' },
+      'mechanical-stoker': { name: '机械给煤机', desc: '螺旋输送机每小时可向火箱推送 10 吨原煤', partKey: 'tender' }
+    };
+    const PART_TO_STAMP = { front_eng: 'articulated-frame', domes: 'steam-whistle', tender: 'mechanical-stoker' };
+
+    function loadMuseumStamps() {
+      try {
+        const raw = localStorage.getItem(STAMP_STORAGE_KEY);
+        const obj = raw ? JSON.parse(raw) : {};
+        return (obj && typeof obj === 'object') ? obj : {};
+      } catch (e) { return {}; }
+    }
+    function getExhibitStamps() {
+      const all = loadMuseumStamps();
+      const arr = Array.isArray(all[EXHIBIT_STAMP_ID]) ? all[EXHIBIT_STAMP_ID] : [];
+      return arr.filter(id => STAMP_CATALOG[id]);
+    }
+    let toastTimer = null;
+    function showStampToast(kicker, title) {
+      const toast = document.getElementById('stamp-toast');
+      const kEl = document.getElementById('stamp-toast-kicker');
+      const tEl = document.getElementById('stamp-toast-title');
+      if (!toast || !kEl || !tEl) return;
+      kEl.textContent = kicker;
+      tEl.textContent = title;
+      toast.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('visible'), 3600);
+    }
+    function updateStampCounterUI() {
+      const found = getExhibitStamps();
+      const txt = document.getElementById('stamp-count-text');
+      const btn = document.getElementById('stamp-counter');
+      if (txt) txt.textContent = `${found.length}/3`;
+      if (btn) btn.classList.toggle('complete', found.length >= 3);
+      stampHotspots.forEach(hs => {
+        const unlocked = found.includes(hs.userData.stampId);
+        hs.material.color.setHex(unlocked ? 0x2ec4a6 : 0xd9a74a);
+        hs.material.emissive.setHex(unlocked ? 0x0f5c4d : 0xb48332);
+      });
+    }
+    function unlockStamp(stampId) {
+      if (!STAMP_CATALOG[stampId]) return;
+      const all = loadMuseumStamps();
+      const cur = Array.isArray(all[EXHIBIT_STAMP_ID]) ? all[EXHIBIT_STAMP_ID].slice() : [];
+      const meta = STAMP_CATALOG[stampId];
+      if (!cur.includes(stampId)) {
+        cur.push(stampId);
+        all[EXHIBIT_STAMP_ID] = cur;
+        try { localStorage.setItem(STAMP_STORAGE_KEY, JSON.stringify(all)); } catch (e) {}
+        sfx.click(880);
+        setTimeout(() => sfx.click(1120), 90);
+        showStampToast(`EXPLORER STAMP ${cur.length}/3 · 探索印章已解锁`, `${meta.name} — ${meta.desc}`);
+      } else {
+        showStampToast(`STAMP COLLECTED · 已收集 (${cur.length}/3)`, `${meta.name} — ${meta.desc}`);
+      }
+      updateStampCounterUI();
+    }
+
+    // 3 Clickable 3D Pulsing Brass Easter Egg Hotspot Markers
+    const stampHotspots = [];
+    (function buildStampHotspots() {
+      const defs = [
+        { id: 'articulated-frame', parent: frontPivot, pos: [0.0, 1.35, 1.55] },
+        { id: 'steam-whistle', parent: domesGroup, pos: [2.6, 4.75, 0.72] },
+        { id: 'mechanical-stoker', parent: tenderGroup, pos: [-11.8, 1.95, 1.48] }
+      ];
+      defs.forEach(d => {
+        const m = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.24, 0),
+          new THREE.MeshStandardMaterial({ color: 0xd9a74a, emissive: 0xb48332, emissiveIntensity: 1.15, metalness: 0.85, roughness: 0.22 })
+        );
+        m.position.set(...d.pos);
+        m.userData.stampId = d.id;
+        m.userData.partKey = STAMP_CATALOG[d.id].partKey;
+        m.userData.baseY = d.pos[1];
+        d.parent.add(m);
+        stampHotspots.push(m);
+      });
+    })();
+    updateStampCounterUI();
+
+    document.getElementById('stamp-counter')?.addEventListener('click', () => {
+      sfx.click(660);
+      const found = getExhibitStamps();
+      const missing = Object.keys(STAMP_CATALOG).filter(k => !found.includes(k)).map(k => STAMP_CATALOG[k].name);
+      if (missing.length === 0) {
+        showStampToast('BIG BOY 4014 · 全部印章已集齐 (3/3)', '铰接转向架 · 蒸汽笛 · 机械给煤机');
+      } else {
+        showStampToast(`探索印章进度 (${found.length}/3) · 点击 3D 黄铜菱标`, `待发现：${missing.join(' / ')}`);
+      }
+    });
+
+    // [V18-5] Bottom Dock Interactive Toggles: X-Ray Cutaway, 1:1 Scale Reference, 60s Director Tour
+    const btnXray = document.getElementById('btn-xray');
+    if (btnXray) {
+      btnXray.addEventListener('click', () => {
+        sfx.click(660);
+        xrayMode = !xrayMode;
+        btnXray.classList.toggle('v18-active', xrayMode);
+        btnXray.setAttribute('aria-pressed', String(xrayMode));
+        if (xrayMode) {
+          targetPsi = 300;
+          focusCamera([10.5, 4.8, 14.5], [1.2, 2.9, 0], 1.5);
+        }
+      });
+    }
+    const btnScaleRef = document.getElementById('btn-scale-ref');
+    if (btnScaleRef) {
+      btnScaleRef.addEventListener('click', () => {
+        sfx.click(640);
+        scaleRefGroup.visible = !scaleRefGroup.visible;
+        btnScaleRef.classList.toggle('v18-active', scaleRefGroup.visible);
+        btnScaleRef.setAttribute('aria-pressed', String(scaleRefGroup.visible));
+        if (scaleRefGroup.visible) {
+          focusCamera([12.5, 3.2, 11.8], [4.6, 2.2, 1.5], 1.5);
+        }
+      });
+    }
+
+    // [V18-6] 60-Second Director Tour ("影院巡航")
+    let directorActive = false;
+    let directorTime = 0;
+    const DIRECTOR_DURATION = 60.0;
+    let directorSavedState = null;
+
+    function startDirectorTour() {
+      if (directorActive) { stopDirectorTour(); return; }
+      directorSavedState = {
+        level: currentLevel, env: currentEnvMode, explode: explodeAmount,
+        xray: xrayMode, curve: targetCurveDeg, speed: simSpeedMph, slow: slowMo,
+        pos: camera.position.clone(), target: controls.target.clone()
+      };
+      directorActive = true;
+      directorTime = 0;
+      camAnim = null;
+      document.body.classList.add('director-tour-active');
+      document.getElementById('btn-director-tour')?.classList.add('v18-active');
+      document.getElementById('btn-director-tour')?.setAttribute('aria-pressed', 'true');
+      setEnv('golden');
+      sfx.whistle(1.8);
+    }
+    function stopDirectorTour() {
+      if (!directorActive) return;
+      directorActive = false;
+      document.body.classList.remove('director-tour-active');
+      document.getElementById('btn-director-tour')?.classList.remove('v18-active');
+      document.getElementById('btn-director-tour')?.setAttribute('aria-pressed', 'false');
+      if (directorSavedState) {
+        xrayMode = directorSavedState.xray;
+        btnXray?.classList.toggle('v18-active', xrayMode);
+        slowMo = directorSavedState.slow;
+        targetCurveDeg = directorSavedState.curve;
+        simSpeedMph = directorSavedState.speed;
+        setExplode(directorSavedState.explode);
+        setEnv(directorSavedState.env);
+        focusCamera([directorSavedState.pos.x, directorSavedState.pos.y, directorSavedState.pos.z], [directorSavedState.target.x, directorSavedState.target.y, directorSavedState.target.z], 1.2);
+      }
+    }
+    document.getElementById('btn-director-tour')?.addEventListener('click', () => { sfx.click(700); startDirectorTour(); });
+    document.getElementById('btn-exit-director')?.addEventListener('click', () => { sfx.click(580); stopDirectorTour(); });
+
+    const _dtPosA = new THREE.Vector3(), _dtPosB = new THREE.Vector3(), _dtTgtA = new THREE.Vector3(), _dtTgtB = new THREE.Vector3();
+    function updateDirectorTour(dt) {
+      if (!directorActive) return;
+      directorTime += dt;
+      if (directorTime >= DIRECTOR_DURATION) { stopDirectorTour(); return; }
+      const p = directorTime / DIRECTOR_DURATION;
+      const fillEl = document.getElementById('director-fill');
+      const timeEl = document.getElementById('director-time');
+      const capEl = document.getElementById('director-caption');
+      if (fillEl) fillEl.style.width = `${(p * 100).toFixed(1)}%`;
+      if (timeEl) {
+        const sec = Math.floor(directorTime);
+        timeEl.textContent = `00:${String(sec).padStart(2, '0')} / 01:00`;
+      }
+      if (directorTime < 15) {
+        const k = easeInOutQuint(directorTime / 15);
+        if (capEl) capEl.textContent = '01 / 04 · 谢尔曼山低角度轨道追焦 · 夕阳剪影';
+        xrayMode = false; slowMo = false; simSpeedMph = 48; targetCurveDeg = 0;
+        _dtPosA.set(22, 2.8, 12.5); _dtPosB.set(-8, 3.8, 15.0);
+        _dtTgtA.set(4, 2.5, 0); _dtTgtB.set(-2, 2.6, 0);
+        camera.position.lerpVectors(_dtPosA, _dtPosB, k);
+        controls.target.lerpVectors(_dtTgtA, _dtTgtB, k);
+      } else if (directorTime < 30) {
+        const k = easeInOutQuint((directorTime - 15) / 15);
+        if (capEl) capEl.textContent = '02 / 04 · 1.73m Boxpok 动轮与 6 杆华氏连杆慢动作特写';
+        xrayMode = false; slowMo = true; simSpeedMph = 36; targetCurveDeg = 0;
+        _dtPosA.set(8.5, 1.55, 6.2); _dtPosB.set(-1.5, 1.75, 6.0);
+        _dtTgtA.set(4.5, 1.15, 0.7); _dtTgtB.set(-1.0, 1.2, 0.7);
+        camera.position.lerpVectors(_dtPosA, _dtPosB, k);
+        controls.target.lerpVectors(_dtTgtA, _dtTgtB, k);
+      } else if (directorTime < 45) {
+        const k = easeInOutQuint((directorTime - 30) / 15);
+        if (capEl) capEl.textContent = '03 / 04 · 锅炉 X-Ray 透视剖切 · 1500℃ 火箱与 259 根火管';
+        xrayMode = true; slowMo = false; targetPsi = 300; simSpeedMph = 24;
+        _dtPosA.set(11.0, 5.2, 13.5); _dtPosB.set(-5.0, 4.8, 13.0);
+        _dtTgtA.set(2.5, 3.0, 0); _dtTgtB.set(-3.5, 2.8, 0);
+        camera.position.lerpVectors(_dtPosA, _dtPosB, k);
+        controls.target.lerpVectors(_dtTgtA, _dtTgtB, k);
+      } else {
+        const k = easeInOutQuint((directorTime - 45) / 15);
+        if (capEl) capEl.textContent = '04 / 04 · 4-8-8-4 铰接折腰过弯 · 钢铁巨兽全景拉升';
+        xrayMode = false; slowMo = false; simSpeedMph = 32;
+        targetCurveDeg = Math.sin(k * Math.PI) * 14;
+        _dtPosA.set(14.0, 8.5, 16.5); _dtPosB.set(24.0, 8.2, 26.0);
+        _dtTgtA.set(3.0, 2.2, -0.5); _dtTgtB.set(-2.0, 2.5, 0);
+        camera.position.lerpVectors(_dtPosA, _dtPosB, k);
+        controls.target.lerpVectors(_dtTgtA, _dtTgtB, k);
+      }
+    }
+
+    // [V18-7] Adaptive Quality Engine (Rolling FPS Monitor + Visibility Pause/Resume)
+    let rafId = null;
+    let isTabPaused = false;
+    const fpsRing = [];
+    let currentDpr = Math.min(window.devicePixelRatio || 1, 2.0);
+    let adaptiveParticleScale = 1.0;
+    function updateAdaptiveQuality(rawDt) {
+      if (rawDt <= 0 || rawDt > 0.5) return;
+      fpsRing.push(1 / rawDt);
+      if (fpsRing.length < 45) return;
+      const avgFps = fpsRing.reduce((a, b) => a + b, 0) / fpsRing.length;
+      fpsRing.length = 0;
+      const maxDpr = Math.min(window.devicePixelRatio || 1, 2.0);
+      if (avgFps < 32 && currentDpr > 1.05) {
+        currentDpr = Math.max(1.0, +(currentDpr - 0.25).toFixed(2));
+        renderer.setPixelRatio(currentDpr);
+        adaptiveParticleScale = Math.max(0.55, adaptiveParticleScale - 0.15);
+        if (typeof smokeGeo !== 'undefined') smokeGeo.setDrawRange(0, Math.floor(smokeCount * adaptiveParticleScale));
+      } else if (avgFps > 52 && currentDpr < maxDpr) {
+        currentDpr = Math.min(maxDpr, +(currentDpr + 0.15).toFixed(2));
+        renderer.setPixelRatio(currentDpr);
+        adaptiveParticleScale = Math.min(1.0, adaptiveParticleScale + 0.15);
+        if (typeof smokeGeo !== 'undefined') smokeGeo.setDrawRange(0, Math.floor(smokeCount * adaptiveParticleScale));
+      }
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        isTabPaused = true;
+        if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+      } else {
+        isTabPaused = false;
+        clock.getDelta();
+        if (rafId === null) animate();
+      }
+    });
+
     const clock = new THREE.Clock();
 
+    const _occRay = new THREE.Raycaster();
+    const _occDir = new THREE.Vector3();
+    const _occWp = new THREE.Vector3();
     function updateCallouts() {
-      const cinema = document.body.classList.contains('cinema-mode');
-      const show = !cinema && (explodeAmount > 0.18 || currentLevel === 4);
+      const cinema = document.body.classList.contains('cinema-mode') || directorActive;
+      const show = !cinema && (explodeAmount > 0.18 || xrayBlend > 0.25 || currentLevel === 4);
       const w = window.innerWidth, h = window.innerHeight;
       const panelHidden = sidePanel.classList.contains('cinema-hidden');
       const maxX = panelHidden ? (w - 48) : (w - 384);
@@ -5298,15 +6104,51 @@
         }
         if (y < 86 || y > h - 108) { n.el.style.opacity = '0'; return; }
         placed.push({ x, y, halfW, halfH });
+        n.obj.getWorldPosition(_occWp); _occWp.add(n.offset);
+        const distToCam = camera.position.distanceTo(_occWp);
+        _occDir.subVectors(_occWp, camera.position).normalize();
+        _occRay.set(camera.position, _occDir);
+        const occHits = _occRay.intersectObjects([boilerShell, tenderGroup], true);
+        const isOccluded = occHits.length > 0 && occHits[0].distance < distToCam - 1.2 && xrayBlend < 0.4;
         n.el.style.left = `${x}px`; n.el.style.top = `${y}px`;
-        n.el.style.opacity = '1';
+        n.el.style.opacity = isOccluded ? '0.28' : '1';
       });
     }
 
     function animate() {
-      requestAnimationFrame(animate);
-      const dt = Math.min(clock.getDelta(), 0.05);
+      if (isTabPaused) return;
+      rafId = requestAnimationFrame(animate);
+      const rawDt = clock.getDelta();
+      updateAdaptiveQuality(rawDt);
+      const dt = Math.min(rawDt, 0.05);
       const elapsed = clock.elapsedTime;
+
+      // Smooth Boiler X-Ray Cutaway Blend
+      const prevXray = xrayBlend;
+      xrayBlend = damp(xrayBlend, xrayMode ? 1.0 : 0.0, 4.2, dt);
+      if (Math.abs(xrayBlend - prevXray) > 0.001) syncHullXrayOpacity();
+
+      // Pulse 3D Explorer Stamp Hotspots
+      stampHotspots.forEach((hs, idx) => {
+        hs.rotation.y = elapsed * 1.6 + idx * 1.1;
+        hs.position.y = hs.userData.baseY + Math.sin(elapsed * 2.8 + idx * 1.4) * 0.08;
+      });
+
+      // 60s Director Tour Choreography
+      updateDirectorTour(dt);
+
+      // Dynamic FOV Breathing + Speed Surge + Subtle Steam-Surge Camera Shake
+      const speedNorm = THREE.MathUtils.clamp(simSpeedMph / 80, 0, 1);
+      const targetFov = 36 + Math.sin(elapsed * 0.45) * 0.45 + speedNorm * 4.2 + (blowdownT > 0 ? 1.1 : 0);
+      if (Math.abs(camera.fov - targetFov) > 0.02) {
+        camera.fov = damp(camera.fov, targetFov, 3.0, dt);
+        camera.updateProjectionMatrix();
+      }
+      if (blowdownT > 0 && !camAnim && !directorActive) {
+        const sAmp = Math.min(1, blowdownT) * 0.028;
+        camera.position.x += Math.sin(elapsed * 42) * sAmp;
+        camera.position.y += Math.cos(elapsed * 51) * sAmp * 0.8;
+      }
 
       if (camAnim) {
         camAnim.elapsed += dt;

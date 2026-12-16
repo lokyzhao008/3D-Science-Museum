@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>F1 2026 极速赛车 · 亚斯码头赛道 | 给右右的 3D 科学博物馆 V3.0</title>
+  <title>F1 2026 极速赛车 · 亚斯码头赛道 | 给右右的 3D 科学博物馆 V18.0</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F5C4D'/%3E%3Cpath d='M4 19h20l4-4-6-2H10l-6 6z' fill='none' stroke='%23D9A74A' stroke-width='2'/%3E%3Ccircle cx='10' cy='21' r='3' fill='none' stroke='%23F3F4F2' stroke-width='1.8'/%3E%3Ccircle cx='23' cy='21' r='3' fill='none' stroke='%23F3F4F2' stroke-width='1.8'/%3E%3C/svg%3E" />
   <meta name="color-scheme" content="dark" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,7 +16,7 @@
 
     :root {
       /* ==================== V8.4 One Lineage, Dual Environments — Cardless Pure Optical Glass ==================== */
-      --bg-void: #0B0E0D;
+      --bg-void: #05080D;
       --glass-bg: rgba(20, 25, 24, 0.01);
       --glass-bg-elevated: rgba(20, 25, 24, 0.04);
       --glass-card: transparent;
@@ -67,7 +67,7 @@
 
     html, body {
       width: 100%; height: 100dvh; overflow: hidden;
-      background: var(--bg-void); color: var(--ink-primary);
+      background: #05080D; color: var(--ink-primary);
       font-family: var(--font-sans);
       font-size: 14px;
       -webkit-font-smoothing: antialiased; user-select: none; overscroll-behavior: none;
@@ -918,7 +918,111 @@
     border: none !important;
     box-shadow: none !important;
   }
-</style>
+
+    /* ==================== V18.0 CINEMA FLAGSHIP ADDITIONS ==================== */
+    body { opacity: 1; transition: opacity 0.5s var(--ease-swiss); }
+    .callout-tag { transition: opacity 0.25s ease; }
+
+    #v18-toast {
+      position: fixed;
+      top: calc(74px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 95;
+      padding: 10px 18px;
+      background: rgba(20, 25, 24, 0.04);
+      backdrop-filter: blur(18px) saturate(1.15);
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
+      border: 1px solid rgba(243, 244, 242, 0.16);
+      border-left: 3px solid #D9A74A;
+      border-radius: 0;
+      color: #F3F4F2;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease-swiss), transform 0.3s var(--ease-swiss);
+      max-width: min(92vw, 480px);
+    }
+    #v18-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    #v18-toast .toast-badge {
+      color: #D9A74A;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+
+    .stamp-counter-btn {
+      color: #D9A74A !important;
+      border-color: rgba(217, 167, 74, 0.35) !important;
+    }
+    .stamp-counter-btn .stamp-num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    #tour-status-pill {
+      position: fixed;
+      bottom: calc(20px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 92;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 16px;
+      background: rgba(20, 25, 24, 0.04);
+      backdrop-filter: blur(18px) saturate(1.15);
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
+      border: 1px solid rgba(243, 244, 242, 0.16);
+      border-top: 2px solid #D9A74A;
+      border-radius: 0;
+      color: #F3F4F2;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+    }
+    body.director-tour-active #tour-status-pill {
+      display: flex;
+    }
+    #tour-status-pill .tour-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #D9A74A;
+      animation: pulse-dot 1.2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+    #btn-stop-tour {
+      background: transparent;
+      border: 1px solid rgba(217, 167, 74, 0.5);
+      border-radius: 0;
+      color: #D9A74A;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      min-height: 28px;
+    }
+    #btn-stop-tour:hover { background: rgba(217, 167, 74, 0.16); }
+
+    @media (max-width: 1180px) {
+      .stamp-counter-btn .stamp-lbl-hide { display: none; }
+    }
+
+  </style>
   <script type="importmap">
   {
     "imports": {
@@ -936,6 +1040,8 @@
 
   <div id="canvas-wrap"></div>
   <div id="explode-annotations" aria-hidden="true"></div>
+  <div id="v18-toast" role="status" aria-live="polite"><span class="toast-badge">STAMP</span><span id="v18-toast-text"></span></div>
+  <div id="tour-status-pill" aria-live="polite"><span class="tour-dot"></span><span id="tour-status-text">影院巡航 · 00:00 / 01:00</span><button type="button" id="btn-stop-tour">结束巡航</button></div>
 
   <!-- Pure Cinema Mode Exit -->
   <button id="btn-exit-cinema" type="button" aria-label="退出影院模式">
@@ -961,7 +1067,7 @@
             <circle cx="17.5" cy="17" r="2.5"/>
           </svg>
         </div>
-        <div class="brand-title">F1 2026 赛车 <span class="brand-tag">V3.0</span></div>
+        <div class="brand-title">F1 2026 赛车 <span class="brand-tag">V18.0</span></div>
       </div>
     </div>
 
@@ -974,6 +1080,10 @@
     </nav>
 
     <div class="tool-group">
+      <button class="tool-btn stamp-counter-btn" type="button" id="btn-stamps-badge" title="探索印章进度（点击车身 3 处隐藏部件收集）" aria-label="探索印章进度" aria-pressed="false">
+        <svg class="ui-ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span class="stamp-num" id="stamp-count">0/3</span>
+      </button>
       <button class="tool-btn" type="button" id="btn-bgm" title="赛道氛围环境 BGM 开关" aria-label="赛道氛围环境 BGM 开关" aria-pressed="false">
         <svg class="ui-ico" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         <span>BGM</span>
@@ -1004,8 +1114,8 @@
       <span class="panel-env-label">赛道光影</span>
       <div class="env-bar" id="env-bar" aria-label="赛道光影模式">
         <button class="env-btn" type="button" data-env="day" aria-pressed="false">沙漠晴空</button>
-        <button class="env-btn active" type="button" data-env="golden" aria-pressed="true">亚斯黄昏</button>
-        <button class="env-btn" type="button" data-env="night" aria-pressed="false">夜赛泛光</button>
+        <button class="env-btn active" type="button" data-env="golden" aria-pressed="true">黄金日落</button>
+        <button class="env-btn" type="button" data-env="night" aria-pressed="false">阿布扎比夜赛</button>
       </div>
     </div>
     <div class="side-panel-content" id="side-panel-content"></div>
@@ -1042,6 +1152,14 @@
         <span id="explode-val">0%</span>
       </div>
       <div class="dock-divider" aria-hidden="true"></div>
+      <button class="dock-btn" type="button" id="btn-scale-ref" title="1:1 真实比例对照（车手 + 家用轿车）" aria-pressed="false">
+        <svg class="ui-ico-sm" viewBox="0 0 24 24"><path d="M2 12h20M6 8v8M12 9v6M18 8v8"/></svg>
+        <span>1:1比例</span>
+      </button>
+      <button class="dock-btn" type="button" id="btn-director-tour" title="60秒影院巡航自动运镜" aria-pressed="false">
+        <svg class="ui-ico-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span>影院巡航</span>
+      </button>
       <button class="dock-btn" type="button" id="btn-reset-cam" title="复位当前镜头">
         <svg class="ui-ico-sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         <span>复位</span>
@@ -1777,11 +1895,31 @@
       gd.fillStyle = gd.createPattern(tgD, 'repeat'); gd.fillRect(0, 0, S, S);
       gb.fillStyle = gb.createPattern(tgB, 'repeat'); gb.fillRect(0, 0, S, S);
 
-      // Authentic Pirelli center vulcanization mold seam + 2 faint depth-wear indicator holes
+      // V18.0 Pirelli diagonal thermal scrubbing graining + rubber pickup marbling
+      gd.save();
+      gd.strokeStyle = 'rgba(42, 46, 54, 0.35)';
+      gd.lineWidth = 2;
+      gr.strokeStyle = 'rgba(130, 130, 130, 0.45)';
+      gr.lineWidth = 2;
+      for (let i = -S; i < S * 2; i += 28) {
+        gd.beginPath(); gd.moveTo(i, 0); gd.lineTo(i + 180, S); gd.stroke();
+        gr.beginPath(); gr.moveTo(i, 0); gr.lineTo(i + 180, S); gr.stroke();
+      }
+      gd.restore();
+
+      // Authentic Pirelli center vulcanization mold seam + shoulder depth-wear indicator dimples
       gd.fillStyle = '#252930';
       gd.fillRect(0, S * 0.5 - 3, S, 6);
       gb.fillStyle = '#c8c8c8';
       gb.fillRect(0, S * 0.5 - 2, S, 4);
+      for (let x = 64; x < S; x += 128) {
+        for (const wy of [S * 0.24, S * 0.76]) {
+          gd.fillStyle = '#090a0d';
+          gd.beginPath(); gd.arc(x, wy, 5, 0, Math.PI * 2); gd.fill();
+          gb.fillStyle = '#222222';
+          gb.beginPath(); gb.arc(x, wy, 5, 0, Math.PI * 2); gb.fill();
+        }
+      }
 
       const map = new THREE.CanvasTexture(cDiff);
       const roughnessMap = new THREE.CanvasTexture(cRough);
@@ -2507,25 +2645,31 @@
         map: carbonPBR.map,
         roughnessMap: carbonPBR.roughnessMap,
         bumpMap: carbonPBR.bumpMap,
-        bumpScale: 0.018,
-        color: 0xaab4c0,
-        metalness: 0.20,
-        roughness: 0.48,
-        clearcoat: 0.78,
-        clearcoatRoughness: 0.16,
-        envMapIntensity: 1.05
+        bumpScale: 0.022,
+        color: 0xb6c0cc,
+        metalness: 0.26,
+        roughness: 0.38,
+        clearcoat: 0.96,
+        clearcoatRoughness: 0.08,
+        sheen: 0.35,
+        sheenColor: new THREE.Color(0xcbd5e1),
+        sheenRoughness: 0.30,
+        envMapIntensity: 1.48
       });
       const matCarbonFine = new THREE.MeshPhysicalMaterial({
         map: carbonFinePBR.map,
         roughnessMap: carbonFinePBR.roughnessMap,
         bumpMap: carbonFinePBR.bumpMap,
-        bumpScale: 0.015,
-        color: 0xaab4c0,
-        metalness: 0.20,
-        roughness: 0.46,
-        clearcoat: 0.78,
-        clearcoatRoughness: 0.15,
-        envMapIntensity: 1.05
+        bumpScale: 0.019,
+        color: 0xb6c0cc,
+        metalness: 0.26,
+        roughness: 0.36,
+        clearcoat: 0.96,
+        clearcoatRoughness: 0.08,
+        sheen: 0.32,
+        sheenColor: new THREE.Color(0xcbd5e1),
+        sheenRoughness: 0.32,
+        envMapIntensity: 1.48
       });
       // Satin Structural Dry-Carbon (Monocoque Survival Cell & Brake Ducts)
       const matCarbonMatte = new THREE.MeshPhysicalMaterial({
@@ -4226,19 +4370,28 @@
     }
     showroomGroup.add(gantryGroup);
 
-    // Distance marker boards along straight (100m, 200m, 300m)
+    // V18.0 Instanced Distance Floodlight Towers along straight (100m, 200m, 300m)
+    const showroomFloodMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xfde68a, emissiveIntensity: 1.1 });
+    const srLampPoleInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08, 0.1, 7.5, 8), gantryMat, 14);
+    const srFloodHeadInst = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.25, 0.4), showroomFloodMat, 14);
+    const instDummy = new THREE.Object3D();
+    let srIdx = 0;
     for (let z = 40; z <= 280; z += 40) {
       for (const sx of [-1, 1]) {
-        const lampPost = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 7.5, 8), gantryMat);
-        lampPost.position.set(sx * 11.4, 3.75, z);
-        const floodHead = new THREE.Mesh(
-          new THREE.BoxGeometry(0.9, 0.25, 0.4),
-          new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xfde68a, emissiveIntensity: 0.8 })
-        );
-        floodHead.position.set(sx * 10.6, 7.4, z);
-        showroomGroup.add(lampPost, floodHead);
+        instDummy.position.set(sx * 11.4, 3.75, z);
+        instDummy.rotation.set(0, 0, 0);
+        instDummy.scale.set(1, 1, 1);
+        instDummy.updateMatrix();
+        srLampPoleInst.setMatrixAt(srIdx, instDummy.matrix);
+        instDummy.position.set(sx * 10.6, 7.4, z);
+        instDummy.updateMatrix();
+        srFloodHeadInst.setMatrixAt(srIdx, instDummy.matrix);
+        srIdx++;
       }
     }
+    srLampPoleInst.instanceMatrix.needsUpdate = true;
+    srFloodHeadInst.instanceMatrix.needsUpdate = true;
+    showroomGroup.add(srLampPoleInst, srFloodHeadInst);
 
     // ---- STAGE 2: REAL-TIME 3D CFD WIND TUNNEL STREAMLINES ----
     const windTunnelGroup = new THREE.Group();
@@ -4405,36 +4558,69 @@
       const wHotel = new THREE.Group();
       wHotel.position.set(50, 0, -64);
       wHotel.rotation.y = 0.25;
-      const canopyMat = new THREE.MeshStandardMaterial({
+      window.__wCanopyMat = new THREE.MeshStandardMaterial({
         color: 0x2ec4a6,
         emissive: 0x14b8a6,
-        emissiveIntensity: 0.65,
+        emissiveIntensity: 0.85,
         wireframe: true
       });
       const canopyShell = new THREE.Mesh(
         new THREE.CylinderGeometry(14, 14, 34, 20, 6, true, 0, Math.PI),
-        canopyMat
+        window.__wCanopyMat
       );
       canopyShell.rotation.z = Math.PI * 0.5;
       canopyShell.position.y = 1.5;
       wHotel.add(canopyShell);
       yasGroup.add(wHotel);
-      // Trackside floodlight towers around Yas Marina Circuit
-      for (let i = 0; i < yasSamples; i += 24) {
+
+      // V18.0 Instanced Trackside Floodlight Towers + FIA TechPro Circuit Barriers
+      const towerIndices = [];
+      for (let i = 0; i < yasSamples; i += 24) towerIndices.push(i);
+      const yasPoleInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.14, 0.18, 12, 8), gantryMat, towerIndices.length);
+      const yasLampInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1.6, 0.45, 0.7), showroomFloodMat, towerIndices.length);
+      towerIndices.forEach((sampleIdx, k) => {
+        const p = pts[sampleIdx];
+        const nxt = pts[(sampleIdx + 1) % yasSamples];
+        const tan = new THREE.Vector3().subVectors(nxt, p).normalize();
+        const rgt = new THREE.Vector3(-tan.z, 0, tan.x);
+        const towerPos = p.clone().addScaledVector(rgt, 12.5);
+        instDummy.position.set(towerPos.x, 6, towerPos.z);
+        instDummy.rotation.set(0, Math.atan2(tan.x, tan.z), 0);
+        instDummy.scale.set(1, 1, 1);
+        instDummy.updateMatrix();
+        yasPoleInst.setMatrixAt(k, instDummy.matrix);
+        instDummy.position.set(towerPos.x, 12.1, towerPos.z);
+        instDummy.updateMatrix();
+        yasLampInst.setMatrixAt(k, instDummy.matrix);
+      });
+      yasPoleInst.instanceMatrix.needsUpdate = true;
+      yasLampInst.instanceMatrix.needsUpdate = true;
+      yasGroup.add(yasPoleInst, yasLampInst);
+
+      // Instanced FIA TechPro Barriers (both flanks of Yas Marina Circuit)
+      const barrierStep = 6;
+      const barrierCount = Math.floor(yasSamples / barrierStep) * 2;
+      const barrierGeo = new THREE.BoxGeometry(0.55, 1.05, 4.2);
+      const barrierMat = new THREE.MeshStandardMaterial({ color: 0x26323d, roughness: 0.65, metalness: 0.25 });
+      const yasBarrierInst = new THREE.InstancedMesh(barrierGeo, barrierMat, barrierCount);
+      let bIdx = 0;
+      for (let i = 0; i < yasSamples && bIdx + 1 < barrierCount; i += barrierStep) {
         const p = pts[i];
         const nxt = pts[(i + 1) % yasSamples];
         const tan = new THREE.Vector3().subVectors(nxt, p).normalize();
         const rgt = new THREE.Vector3(-tan.z, 0, tan.x);
-        const towerPos = p.clone().addScaledVector(rgt, 12.5);
-        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 12, 8), gantryMat);
-        pole.position.set(towerPos.x, 6, towerPos.z);
-        const lamp = new THREE.Mesh(
-          new THREE.BoxGeometry(1.6, 0.45, 0.7),
-          new THREE.MeshBasicMaterial({ color: 0xfef3c7 })
-        );
-        lamp.position.set(towerPos.x, 12.1, towerPos.z);
-        yasGroup.add(pole, lamp);
+        const yaw = Math.atan2(tan.x, tan.z);
+        for (const side of [-1, 1]) {
+          const bp = p.clone().addScaledVector(rgt, side * 10.8);
+          instDummy.position.set(bp.x, 0.52, bp.z);
+          instDummy.rotation.set(0, yaw, 0);
+          instDummy.scale.set(1, 1, 1);
+          instDummy.updateMatrix();
+          yasBarrierInst.setMatrixAt(bIdx++, instDummy.matrix);
+        }
       }
+      yasBarrierInst.instanceMatrix.needsUpdate = true;
+      yasGroup.add(yasBarrierInst);
 
       // Start/Finish Gantry on Yas Marina straight
       const yasGantry = gantryGroup.clone();
@@ -4486,21 +4672,61 @@
       }
     };
 
-    function setEnv(envKey) {
+    // V18.0 Smooth Time-of-Day Target State & Brake/Floodlight Selective Glow
+    const brakeGlowLight = new THREE.PointLight(0xff4400, 0, 5.5);
+    brakeGlowLight.position.set(0, 0.38, 1.65);
+    heroCar.root.add(brakeGlowLight);
+
+    const envTarget = {
+      bg: new THREE.Color(ENVS.golden.bg),
+      fog: new THREE.Color(ENVS.golden.fog),
+      hemiSky: new THREE.Color(ENVS.golden.hemiSky),
+      hemiGnd: new THREE.Color(ENVS.golden.hemiGnd),
+      hemiInt: ENVS.golden.hemiInt,
+      sunColor: new THREE.Color(ENVS.golden.sunColor),
+      sunInt: ENVS.golden.sunInt,
+      sunPos: new THREE.Vector3(...ENVS.golden.sunPos),
+      rimColor: new THREE.Color(ENVS.golden.rimColor),
+      rimInt: ENVS.golden.rimInt,
+      exposure: ENVS.golden.exposure,
+      floodInt: 1.15,
+      canopyInt: 0.85
+    };
+
+    function setEnv(envKey, immediate = false) {
       if (!ENVS[envKey]) return;
       state.env = envKey;
       const e = ENVS[envKey];
-      scene.background.setHex(e.bg);
-      scene.fog.color.setHex(e.fog);
-      hemiLight.color.setHex(e.hemiSky);
-      hemiLight.groundColor.setHex(e.hemiGnd);
-      hemiLight.intensity = e.hemiInt;
-      sunLight.color.setHex(e.sunColor);
-      sunLight.intensity = e.sunInt;
-      sunLight.position.set(...e.sunPos);
-      rimLight.color.setHex(e.rimColor);
-      rimLight.intensity = e.rimInt;
-      renderer.toneMappingExposure = e.exposure;
+      envTarget.bg.setHex(e.bg);
+      envTarget.fog.setHex(e.fog);
+      envTarget.hemiSky.setHex(e.hemiSky);
+      envTarget.hemiGnd.setHex(e.hemiGnd);
+      envTarget.hemiInt = e.hemiInt;
+      envTarget.sunColor.setHex(e.sunColor);
+      envTarget.sunInt = e.sunInt;
+      envTarget.sunPos.set(...e.sunPos);
+      envTarget.rimColor.setHex(e.rimColor);
+      envTarget.rimInt = e.rimInt;
+      envTarget.exposure = e.exposure;
+      envTarget.floodInt = envKey === 'night' ? 2.85 : (envKey === 'golden' ? 1.15 : 0.30);
+      envTarget.canopyInt = envKey === 'night' ? 1.85 : (envKey === 'golden' ? 0.85 : 0.35);
+
+      if (immediate) {
+        scene.background.copy(envTarget.bg);
+        scene.fog.color.copy(envTarget.fog);
+        hemiLight.color.copy(envTarget.hemiSky);
+        hemiLight.groundColor.copy(envTarget.hemiGnd);
+        hemiLight.intensity = envTarget.hemiInt;
+        sunLight.color.copy(envTarget.sunColor);
+        sunLight.intensity = envTarget.sunInt;
+        sunLight.position.copy(envTarget.sunPos);
+        rimLight.color.copy(envTarget.rimColor);
+        rimLight.intensity = envTarget.rimInt;
+        renderer.toneMappingExposure = envTarget.exposure;
+        showroomFloodMat.emissiveIntensity = envTarget.floodInt;
+        if (window.__wCanopyMat) window.__wCanopyMat.emissiveIntensity = envTarget.canopyInt;
+      }
+
       const envPalette = envKey === 'day' ? ['#8ec5fc','#e0f2fe','#334155'] : (envKey === 'night' ? ['#0b1320','#162233','#0a0f18'] : ['#1b2738','#594336','#161b26']);
       updateStudioEnvMap(...envPalette, envKey);
       document.querySelectorAll('.env-btn').forEach(b => {
@@ -4726,7 +4952,7 @@
           <div class="f1-chip-row">
             <button type="button" class="action-btn" id="btn-toggle-aero">
               <svg class="ui-ico-sm" viewBox="0 0 24 24"><path d="M2 12h20M14 5l7 7-7 7"/></svg>
-              <span>${state.aeroStraight ? '切换为：弯道高下压力模式' : '开启：直道低阻模式 (Straight Mode)'}</span>
+              <span>${state.aeroStraight ? 'X-Mode 直道低阻中 → 切回 Z-Mode 弯道模式' : 'Z-Mode 弯道高下压力 → 开启 X-Mode 直道低阻'}</span>
             </button>
           </div>
         `;
@@ -4790,6 +5016,7 @@
           <div class="f1-chip-row">
             <button type="button" class="f1-chip-btn ${state.raceCamMode === 'chase' ? 'active' : ''}" data-racecam="chase">追逐视角</button>
             <button type="button" class="f1-chip-btn ${state.raceCamMode === 'tcam' ? 'active' : ''}" data-racecam="tcam">车载 T-Cam</button>
+            <button type="button" class="f1-chip-btn ${state.raceCamMode === 'wheel' ? 'active' : ''}" data-racecam="wheel">低轮毂特写</button>
             <button type="button" class="f1-chip-btn ${state.raceCamMode === 'aerial' ? 'active' : ''}" data-racecam="aerial">赛道俯瞰</button>
           </div>
           <div class="f1-minimap-wrap">
@@ -5123,16 +5350,371 @@
       setPanelOpen(false);
     }
 
+
+    /* ============================================================================
+       V18.0 CINEMA FLAGSHIP SUBSYSTEMS:
+       - 1:1 Scale Reference (1.78m Driver + 4.65m Family Sedan Outline)
+       - Explorer Stamps (youyou_museum_stamps_v18 -> f1-racing-car)
+       - 60s Director Tour (影院巡航) with HUD Auto-Hide
+       - Adaptive Quality Engine (Rolling FPS -> PixelRatio & Streamline LOD) + visibilitychange
+       ============================================================================ */
+
+    // ---- A. 1:1 SCALE REFERENCE GROUP (Driver 1.78m + Family Sedan 4.65m x 1.82m x 1.46m) ----
+    const scaleRefGroup = new THREE.Group();
+    scaleRefGroup.visible = false;
+    scene.add(scaleRefGroup);
+    {
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0x2ec4a6, transparent: true, opacity: 0.14, roughness: 0.2, metalness: 0.1, depthWrite: false
+      });
+      const brassLineMat = new THREE.LineBasicMaterial({ color: 0xd9a74a, transparent: true, opacity: 0.85 });
+      const viridianLineMat = new THREE.LineBasicMaterial({ color: 0x2ec4a6, transparent: true, opacity: 0.72 });
+
+      // 1.78m Standing Driver Silhouette beside cockpit (x = -1.95, z = 0.25)
+      const driverRef = new THREE.Group();
+      driverRef.position.set(-1.95, 0, 0.25);
+      const dHead = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 12), glassMat);
+      dHead.position.y = 1.66;
+      const dTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.14, 0.62, 12), glassMat);
+      dTorso.position.y = 1.22;
+      const dLegs = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.11, 0.88, 12), glassMat);
+      dLegs.position.y = 0.44;
+      const dAxis = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-0.35, 0, 0), new THREE.Vector3(-0.35, 1.78, 0)]),
+        brassLineMat
+      );
+      const dTickTop = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-0.48, 1.78, 0), new THREE.Vector3(-0.22, 1.78, 0)]),
+        brassLineMat
+      );
+      driverRef.add(dHead, dTorso, dLegs, dAxis, dTickTop);
+      scaleRefGroup.add(driverRef);
+
+      // 4.65m x 1.82m x 1.46m Family Sedan Architectural Wireframe Outline (x = -3.65, z = 0)
+      const sedanRef = new THREE.Group();
+      sedanRef.position.set(-3.65, 0, 0);
+      const lowerGeo = new THREE.BoxGeometry(1.82, 0.72, 4.65);
+      const lowerMesh = new THREE.Mesh(lowerGeo, glassMat);
+      lowerMesh.position.y = 0.52;
+      const lowerEdges = new THREE.LineSegments(new THREE.EdgesGeometry(lowerGeo), brassLineMat);
+      lowerEdges.position.y = 0.52;
+
+      const cabinGeo = new THREE.BoxGeometry(1.56, 0.58, 2.35);
+      const cabinMesh = new THREE.Mesh(cabinGeo, glassMat);
+      cabinMesh.position.set(0, 1.17, -0.12);
+      const cabinEdges = new THREE.LineSegments(new THREE.EdgesGeometry(cabinGeo), viridianLineMat);
+      cabinEdges.position.set(0, 1.17, -0.12);
+
+      // 4 Sedan wheels (0.64m diameter)
+      const swGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.22, 18);
+      swGeo.rotateZ(Math.PI * 0.5);
+      for (const sx of [-0.88, 0.88]) {
+        for (const sz of [1.42, -1.42]) {
+          const sw = new THREE.LineSegments(new THREE.EdgesGeometry(swGeo), brassLineMat);
+          sw.position.set(sx, 0.32, sz);
+          sedanRef.add(sw);
+        }
+      }
+      sedanRef.add(lowerMesh, lowerEdges, cabinMesh, cabinEdges);
+      scaleRefGroup.add(sedanRef);
+    }
+
+    // ---- B. EXPLORER STAMPS (localStorage key: youyou_museum_stamps_v18) ----
+    const STAMPS_KEY = 'youyou_museum_stamps_v18';
+    const EXHIBIT_ID = 'f1-racing-car';
+    const STAMP_DEFS = [
+      { id: 'mgu-k-hybrid', name: 'MGU-K混动单元', desc: '350kW 高效能量回收电机已解锁！', pos: [0, 0.48, -0.82], parent: heroCar.parts.grpPowerUnit },
+      { id: 'venturi-tunnel', name: '文丘里通道', desc: '地面效应文丘里底板吸力通道已解锁！', pos: [0.78, 0.16, -0.35], parent: heroCar.parts.grpFloor },
+      { id: 'halo-titanium', name: 'Halo钛合金保护架', desc: '125kN 抗冲击五级钛合金护架已解锁！', pos: [0, 0.90, 0.34], parent: heroCar.parts.grpHalo }
+    ];
+
+    let v18ToastTimer = null;
+    function showV18Toast(msg, badge = 'EXPLORER STAMP') {
+      const el = document.getElementById('v18-toast');
+      const txt = document.getElementById('v18-toast-text');
+      if (!el || !txt) return;
+      el.querySelector('.toast-badge').textContent = badge;
+      txt.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(v18ToastTimer);
+      v18ToastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+    }
+
+    function readStampsStore() {
+      try {
+        const raw = localStorage.getItem(STAMPS_KEY);
+        const obj = raw ? JSON.parse(raw) : {};
+        return (obj && typeof obj === 'object') ? obj : {};
+      } catch (e) { return {}; }
+    }
+    function getUnlockedStamps() {
+      const store = readStampsStore();
+      return Array.isArray(store[EXHIBIT_ID]) ? store[EXHIBIT_ID] : [];
+    }
+    function updateStampHUD() {
+      const list = getUnlockedStamps();
+      const cntEl = document.getElementById('stamp-count');
+      if (cntEl) cntEl.textContent = `${list.length}/${STAMP_DEFS.length}`;
+      stampHotspots.forEach(h => {
+        const unlocked = list.includes(h.def.id);
+        h.ringMat.color.setHex(unlocked ? 0x2ec4a6 : 0xd9a74a);
+        h.coreMat.color.setHex(unlocked ? 0x2ec4a6 : 0xd9a74a);
+      });
+    }
+    function unlockStamp(stampId) {
+      const def = STAMP_DEFS.find(s => s.id === stampId);
+      if (!def) return false;
+      const store = readStampsStore();
+      const list = Array.isArray(store[EXHIBIT_ID]) ? [...store[EXHIBIT_ID]] : [];
+      const isNew = !list.includes(stampId);
+      if (isNew) {
+        list.push(stampId);
+        store[EXHIBIT_ID] = list;
+        try { localStorage.setItem(STAMPS_KEY, JSON.stringify(store)); } catch (e) {}
+        audio.beep(880, 0.14);
+        setTimeout(() => audio.beep(1174, 0.18), 110);
+        showV18Toast(`收集印章「${def.name}」(${list.length}/3) · ${def.desc}`, 'STAMP UNLOCKED');
+      } else {
+        audio.click(720);
+        showV18Toast(`已收集「${def.name}」(${list.length}/3)`, 'STAMP');
+      }
+      updateStampHUD();
+      return isNew;
+    }
+
+    // Build 3D interactive brass pulsing stamp hotspots on the F1 car
+    const stampHotspots = [];
+    const stampClickTargets = [];
+    STAMP_DEFS.forEach(def => {
+      const grp = new THREE.Group();
+      grp.position.set(...def.pos);
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xd9a74a, transparent: true, opacity: 0.88, side: THREE.DoubleSide });
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.085, 0.125, 24), ringMat);
+      const coreMat = new THREE.MeshBasicMaterial({ color: 0xd9a74a, transparent: true, opacity: 0.95 });
+      const core = new THREE.Mesh(new THREE.SphereGeometry(0.042, 12, 10), coreMat);
+      const hitMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.24, 10, 8),
+        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.0, depthWrite: false })
+      );
+      hitMesh.userData.stampId = def.id;
+      ring.userData.stampId = def.id;
+      core.userData.stampId = def.id;
+      grp.add(ring, core, hitMesh);
+      def.parent.add(grp);
+      stampHotspots.push({ def, grp, ring, ringMat, coreMat });
+      stampClickTargets.push(hitMesh, ring, core);
+    });
+    updateStampHUD();
+
+    // Raycast click handler on 3D canvas for Explorer Stamps
+    const f1Raycaster = new THREE.Raycaster();
+    const f1Pointer = new THREE.Vector2();
+    let f1DownXY = [0, 0];
+    renderer.domElement.addEventListener('pointerdown', e => { f1DownXY = [e.clientX, e.clientY]; });
+    renderer.domElement.addEventListener('pointerup', e => {
+      if (Math.hypot(e.clientX - f1DownXY[0], e.clientY - f1DownXY[1]) > 7) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      f1Pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      f1Pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      f1Raycaster.setFromCamera(f1Pointer, camera);
+      const hits = f1Raycaster.intersectObjects(stampClickTargets, false);
+      if (hits.length > 0 && hits[0].object.userData.stampId) {
+        unlockStamp(hits[0].object.userData.stampId);
+      }
+    });
+
+    document.getElementById('btn-stamps-badge').addEventListener('click', () => {
+      const unlocked = getUnlockedStamps();
+      const remaining = STAMP_DEFS.filter(s => !unlocked.includes(s.id)).map(s => s.name);
+      if (remaining.length === 0) {
+        showV18Toast('恭喜右右！F1 2026 全部 3 枚探索印章已集齐！', '3/3 COMPLETE');
+      } else {
+        showV18Toast(`点击车身黄铜光环收集印章 · 待发现：${remaining.join('、')}`, `STAMPS ${unlocked.length}/3`);
+      }
+      audio.click(680);
+    });
+
+    // Scale Reference toggle binding
+    let scaleRefActive = false;
+    function toggleScaleRef(force) {
+      scaleRefActive = typeof force === 'boolean' ? force : !scaleRefActive;
+      scaleRefGroup.visible = scaleRefActive && state.level !== 5;
+      const btn = document.getElementById('btn-scale-ref');
+      if (btn) {
+        btn.classList.toggle('active', scaleRefActive);
+        btn.setAttribute('aria-pressed', scaleRefActive ? 'true' : 'false');
+      }
+      if (scaleRefActive) {
+        if (state.level === 5) setLevel(1);
+        scaleRefGroup.visible = true;
+        camAnim.active = true; camAnim.t = 0;
+        camAnim.startPos.copy(camera.position);
+        camAnim.startTarget.copy(controls.target);
+        camAnim.endPos.set(-1.6, 2.55, 7.6);
+        camAnim.endTarget.set(-1.85, 0.72, 0.1);
+        showV18Toast('1:1 比例对照已开启：左侧 1.78m 车手与 4.65m 家用轿车轮廓', '1:1 SCALE');
+      }
+    }
+    document.getElementById('btn-scale-ref').addEventListener('click', () => { audio.click(640); toggleScaleRef(); });
+
+    // ---- C. 60s DIRECTOR TOUR (影院巡航) WITH HUD AUTO-HIDE ----
+    const directorTour = { active: false, t: 0, duration: 60, stageStep: -1 };
+    function setDirectorTour(on) {
+      directorTour.active = !!on;
+      directorTour.t = 0;
+      directorTour.stageStep = -1;
+      document.body.classList.toggle('director-tour-active', directorTour.active);
+      const btn = document.getElementById('btn-director-tour');
+      if (btn) {
+        btn.classList.toggle('active', directorTour.active);
+        btn.setAttribute('aria-pressed', directorTour.active ? 'true' : 'false');
+      }
+      if (directorTour.active) {
+        toggleCinemaMode(true);
+        showV18Toast('60 秒影院巡航已启动 · 自动展示主动气动、V6 混动透视与阿布扎比夜赛', 'DIRECTOR TOUR');
+      } else {
+        toggleCinemaMode(false);
+        camera.fov = 42;
+        camera.updateProjectionMatrix();
+      }
+    }
+    document.getElementById('btn-director-tour').addEventListener('click', () => { audio.click(720); setDirectorTour(!directorTour.active); });
+    document.getElementById('btn-stop-tour').addEventListener('click', () => { audio.click(540); setDirectorTour(false); });
+
+    // ---- D. ADAPTIVE QUALITY ENGINE (Rolling FPS + visibilitychange Pause/Resume) ----
+    const qualityEngine = {
+      samples: [],
+      lastCheck: performance.now(),
+      tier: 'high',
+      pixelRatio: Math.min(window.devicePixelRatio || 1, 2.0),
+      paused: false
+    };
+    function applyQualityTier(tier) {
+      qualityEngine.tier = tier;
+      const dprMax = Math.min(window.devicePixelRatio || 1, 2.0);
+      const targetPR = tier === 'low' ? 1.0 : (tier === 'mid' ? Math.min(1.5, dprMax) : dprMax);
+      if (Math.abs(qualityEngine.pixelRatio - targetPR) > 0.05) {
+        qualityEngine.pixelRatio = targetPR;
+        renderer.setPixelRatio(targetPR);
+      }
+      // Scale wind-tunnel streamline density adaptively
+      streamlines.forEach((sl, idx) => {
+        const showLine = tier === 'low' ? (idx % 2 === 1 || idx === 3) : true;
+        sl.tube.visible = showLine;
+        sl.beads.forEach((b, bi) => {
+          b.mesh.visible = showLine && (tier === 'low' ? bi < 2 : (tier === 'mid' ? bi < 3 : true));
+        });
+      });
+    }
+    document.addEventListener('visibilitychange', () => {
+      qualityEngine.paused = document.hidden;
+      if (!document.hidden) {
+        clock.getDelta();
+        requestAnimationFrame(animate);
+      }
+    });
+
     /* ============================================================================
        13. MAIN ANIMATION LOOP
        ============================================================================ */
     const clock = new THREE.Clock();
     const tmpVec = new THREE.Vector3();
 
+    const brakeColCool = new THREE.Color(0x991b00);
+    const brakeColHot = new THREE.Color(0xff3b00);
+    const brakeColPeak = new THREE.Color(0xff9b26);
+    const streamZHigh = new THREE.Color(0x2ec4a6);
+    const streamZLow = new THREE.Color(0xf59e0b);
+    const streamXHigh = new THREE.Color(0x38bdf8);
+    const streamXLow = new THREE.Color(0xd9a74a);
+
     function animate() {
+      if (qualityEngine.paused) return;
       requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.getElapsedTime();
+
+      // Adaptive Quality Engine: rolling FPS monitor
+      if (dt > 0.001) {
+        qualityEngine.samples.push(1 / dt);
+        if (qualityEngine.samples.length > 36) qualityEngine.samples.shift();
+        const nowMs = performance.now();
+        if (nowMs - qualityEngine.lastCheck > 1500 && qualityEngine.samples.length >= 20) {
+          qualityEngine.lastCheck = nowMs;
+          const avgFps = qualityEngine.samples.reduce((a, b) => a + b, 0) / qualityEngine.samples.length;
+          if (avgFps < 34 && qualityEngine.tier !== 'low') applyQualityTier('low');
+          else if (avgFps >= 36 && avgFps < 50 && qualityEngine.tier !== 'mid') applyQualityTier('mid');
+          else if (avgFps >= 52 && qualityEngine.tier !== 'high') applyQualityTier('high');
+        }
+      }
+
+      // Smooth Time-of-Day Lighting Interpolation
+      const envRate = Math.min(1, dt * 3.5);
+      scene.background.lerp(envTarget.bg, envRate);
+      scene.fog.color.lerp(envTarget.fog, envRate);
+      hemiLight.color.lerp(envTarget.hemiSky, envRate);
+      hemiLight.groundColor.lerp(envTarget.hemiGnd, envRate);
+      hemiLight.intensity += (envTarget.hemiInt - hemiLight.intensity) * envRate;
+      sunLight.color.lerp(envTarget.sunColor, envRate);
+      sunLight.intensity += (envTarget.sunInt - sunLight.intensity) * envRate;
+      sunLight.position.lerp(envTarget.sunPos, envRate);
+      rimLight.color.lerp(envTarget.rimColor, envRate);
+      rimLight.intensity += (envTarget.rimInt - rimLight.intensity) * envRate;
+      renderer.toneMappingExposure += (envTarget.exposure - renderer.toneMappingExposure) * envRate;
+      showroomFloodMat.emissiveIntensity += (envTarget.floodInt - showroomFloodMat.emissiveIntensity) * envRate;
+      if (window.__wCanopyMat) {
+        window.__wCanopyMat.emissiveIntensity += (envTarget.canopyInt - window.__wCanopyMat.emissiveIntensity) * envRate;
+      }
+
+      // 60s Director Tour Choreography
+      if (directorTour.active) {
+        directorTour.t += dt;
+        const sec = Math.min(directorTour.duration, directorTour.t);
+        const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        const ss = String(Math.floor(sec % 60)).padStart(2, '0');
+        const tourTxt = document.getElementById('tour-status-text');
+        if (tourTxt) tourTxt.textContent = `影院巡航 · ${mm}:${ss} / 01:00`;
+
+        const step = Math.min(5, Math.floor(sec / 10));
+        if (step !== directorTour.stageStep) {
+          directorTour.stageStep = step;
+          if (step === 0) { setEnv('golden'); setLevel(1); setExplode(0); }
+          else if (step === 1) { setLevel(1); flyToShot(5, false); }
+          else if (step === 2) { setLevel(2); state.aeroStraight = true; }
+          else if (step === 3) { setLevel(3); setExplode(0.92); }
+          else if (step === 4) { setEnv('night'); setLevel(5); state.raceCamMode = 'tcam'; state.raceRunning = true; }
+          else if (step === 5) { state.raceCamMode = 'wheel'; }
+        }
+        if (step === 0) {
+          const ang = sec * 0.35;
+          camera.position.set(Math.sin(ang) * 5.6, 1.85 + Math.sin(sec * 0.4) * 0.3, Math.cos(ang) * 5.6);
+          controls.target.set(0, 0.5, 0.1);
+        } else if (step === 1) {
+          camera.position.set(2.05, 0.58, 2.25 - (sec - 10) * 0.08);
+          controls.target.set(0.65, 0.36, 1.45);
+        } else if (step === 2) {
+          state.aeroStraight = ((sec - 20) % 5) > 2.4;
+          const ang = (sec - 20) * 0.32 + 0.6;
+          camera.position.set(Math.sin(ang) * 5.2, 1.6, Math.cos(ang) * 5.2);
+          controls.target.set(0, 0.48, 0.2);
+        } else if (step === 3) {
+          const ang = (sec - 30) * 0.38 - 0.5;
+          camera.position.set(Math.sin(ang) * 5.4, 2.1, Math.cos(ang) * 5.4);
+          controls.target.set(0, 0.65, -0.2);
+        }
+        if (directorTour.t >= directorTour.duration) {
+          setDirectorTour(false);
+          setLevel(1);
+        }
+      }
+
+      // Pulse 3D Explorer Stamp Hotspots
+      stampHotspots.forEach((h, i) => {
+        h.grp.visible = state.level !== 5 && !directorTour.active;
+        h.ring.lookAt(camera.position);
+        const sc = 1.0 + Math.sin(elapsed * 3.2 + i * 1.4) * 0.16;
+        h.ring.scale.set(sc, sc, 1);
+      });
 
       // Smooth Explode View
       state.explodeCurrent += (state.explodeTarget - state.explodeCurrent) * Math.min(1, dt * 7);
@@ -5143,20 +5725,24 @@
       state.aeroLerp += (aeroTarget - state.aeroLerp) * Math.min(1, dt * 10);
       heroCar.setAero(state.aeroLerp);
 
-      // Blinking FIA Rear Rain Light
-      heroCar.mats.matRainLight.emissiveIntensity = (Math.sin(elapsed * 12) > 0) ? 2.2 : 0.35;
+      // Blinking FIA Rear Rain Light (boosted selectively under night floodlights)
+      const nightBoost = state.env === 'night' ? 1.65 : 1.0;
+      heroCar.mats.matRainLight.emissiveIntensity = ((Math.sin(elapsed * 12) > 0) ? 2.4 : 0.4) * nightBoost;
 
-      // Stage 2: Wind Tunnel Streamline Animation
+      // Stage 2: Wind Tunnel X-Mode / Z-Mode Thermal Streamline Color Feedback
       if (state.level === 2) {
-        const flowSpeed = state.aeroStraight ? 1.45 : 0.92;
+        streamMatHigh.color.lerpColors(streamZHigh, streamXHigh, state.aeroLerp);
+        streamMatLow.color.lerpColors(streamZLow, streamXLow, state.aeroLerp);
+        const flowSpeed = 0.92 + state.aeroLerp * 0.72;
         streamlines.forEach(sl => {
           sl.beads.forEach(b => {
             b.phase = (b.phase + dt * flowSpeed) % 1;
             const p = sl.curve.getPointAt(b.phase);
             b.mesh.position.copy(p);
+            b.mesh.material.color.lerpColors(sl.isCenter ? streamZHigh : streamZLow, sl.isCenter ? streamXHigh : streamXLow, state.aeroLerp);
           });
         });
-        heroCar.spinWheels(dt * (state.aeroStraight ? 18 : 12), 0);
+        heroCar.spinWheels(dt * (12 + state.aeroLerp * 8), 0);
       }
 
       // Stage 4: Lights-Out Drag Sprint Simulation
@@ -5296,6 +5882,12 @@
             const desiredTgt = heroCar.root.position.clone().addScaledVector(fwd, 18.0).add(new THREE.Vector3(0, 0.65, 0));
             camera.position.lerp(desiredPos, Math.min(1, dt * 14));
             controls.target.lerp(desiredTgt, Math.min(1, dt * 14));
+          } else if (state.raceCamMode === 'wheel') {
+            const rgt = new THREE.Vector3(-fwd.z, 0, fwd.x);
+            const desiredPos = heroCar.root.position.clone().addScaledVector(rgt, 1.55).addScaledVector(fwd, 0.55).add(new THREE.Vector3(0, 0.44, 0));
+            const desiredTgt = heroCar.root.position.clone().addScaledVector(fwd, 14.0).add(new THREE.Vector3(0, 0.36, 0));
+            camera.position.lerp(desiredPos, Math.min(1, dt * 14));
+            controls.target.lerp(desiredTgt, Math.min(1, dt * 14));
           } else {
             const desiredPos = heroCar.root.position.clone().add(new THREE.Vector3(0, 52, 34));
             camera.position.lerp(desiredPos, Math.min(1, dt * 4));
@@ -5305,11 +5897,33 @@
         }
       }
 
-      // Apply Carbon-Ceramic Brake Glow
-      heroCar.mats.matBrakeDisc.emissiveIntensity = state.brakeGlow;
+      // V18.0 Dynamic Red-Hot Carbon-Ceramic Brake Disc Thermal Ramp & Selective Glow
+      const glowNorm = Math.min(1, state.brakeGlow / 2.6);
+      if (glowNorm < 0.5) {
+        heroCar.mats.matBrakeDisc.emissive.lerpColors(brakeColCool, brakeColHot, glowNorm * 2);
+      } else {
+        heroCar.mats.matBrakeDisc.emissive.lerpColors(brakeColHot, brakeColPeak, (glowNorm - 0.5) * 2);
+      }
+      heroCar.mats.matBrakeDisc.emissiveIntensity = state.brakeGlow * (state.env === 'night' ? 1.45 : 1.05);
+      brakeGlowLight.intensity = state.brakeGlow * (state.env === 'night' ? 2.2 : 1.1);
+
+      // V18.0 Speed-Linked Dynamic FOV Stretch & Subtle Asphalt Vibration (Sprint / Duel)
+      const activeSpeed = (state.level === 4 && (state.sprintPhase === 'running' || state.sprintPhase === 'braking'))
+        ? state.sprintSpeed
+        : ((state.level === 5 && state.raceRunning) ? state.raceSpeed : 0);
+      const targetFov = 42 + Math.min(12, (activeSpeed / 330) * 12);
+      if (Math.abs(camera.fov - targetFov) > 0.05) {
+        camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 5.5);
+        camera.updateProjectionMatrix();
+      }
+      if (activeSpeed > 60 && state.raceCamMode !== 'aerial') {
+        const vib = Math.pow(activeSpeed / 330, 2) * 0.016;
+        camera.position.x += (Math.sin(elapsed * 58) * vib);
+        camera.position.y += (Math.cos(elapsed * 71) * vib * 0.75);
+      }
 
       // Smooth Camera Fly-To (Stages 1–3 & idle 4)
-      if (camAnim.active && !(state.level === 5 && state.raceRunning) && state.sprintPhase !== 'running') {
+      if (camAnim.active && !(state.level === 5 && state.raceRunning) && state.sprintPhase !== 'running' && !directorTour.active) {
         camAnim.t = Math.min(1, camAnim.t + dt * 1.8);
         const ease = 1 - Math.pow(1 - camAnim.t, 3);
         camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
@@ -5319,18 +5933,21 @@
 
       controls.update();
 
-      // Update 3D Explode Callouts when explode > 35%
+      // V18.0 3D Occlusion-Fading Spatial Annotations (smooth fade when behind car body)
       const showAnn = state.explodeCurrent > 0.35 && !state.cinemaMode;
       annContainer.style.opacity = showAnn ? '1' : '0';
       if (showAnn) {
+        const carCenterDist = camera.position.distanceTo(heroCar.root.position);
         annEls.forEach(item => {
           tmpVec.set(...item.def.local).add(heroCar.root.position);
+          const ptDist = camera.position.distanceTo(tmpVec);
+          const occluded = ptDist > carCenterDist + 0.55;
           tmpVec.project(camera);
           const x = (tmpVec.x * 0.5 + 0.5) * window.innerWidth;
           const y = (-tmpVec.y * 0.5 + 0.5) * window.innerHeight;
           item.el.style.left = x + 'px';
           item.el.style.top = y + 'px';
-          item.el.style.opacity = tmpVec.z < 1 ? '1' : '0';
+          item.el.style.opacity = tmpVec.z < 1 ? (occluded ? '0.26' : '1') : '0';
         });
       }
 
@@ -5343,12 +5960,18 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    // Expose QA debug hook for multi-angle headless Chromium verification
+    // Expose V18.0 QA debug hook for multi-angle headless Chromium verification
     window.__F1_QA = {
+      version: '18.0',
       setLevel,
       setEnv,
       setExplode,
       flyToShot,
+      toggleScaleRef,
+      setDirectorTour,
+      unlockStamp,
+      getUnlockedStamps,
+      qualityEngine,
       setCamera: (px, py, pz, tx, ty, tz) => {
         camAnim.active = false;
         camera.position.set(px, py, pz);
@@ -5367,8 +5990,9 @@
     };
 
     // Initialize Exhibit
-    setEnv('golden');
+    setEnv('golden', true);
     setLevel(1);
+    document.body.classList.add('v18-ready');
     animate();
 
     // Hide loader smoothly once first frame renders

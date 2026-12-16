@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>山东舰 CV-17 · 给右右的 3D 科学博物馆 · 电影级互动剧场 V6.0</title>
+  <title>山东舰 CV-17 · V18.0 Cinema Flagship Edition · 给右右的3D科学博物馆</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F5C4D'/%3E%3Cpath d='M4 20h20l4-6h-7l-2-5h-4v5H4z' fill='none' stroke='%23D9A74A' stroke-width='2'/%3E%3C/svg%3E" />
   <meta name="color-scheme" content="dark" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -726,7 +726,166 @@
     border: none !important;
     box-shadow: none !important;
   }
-</style>
+
+    /* ==================== V18.0 CINEMA FLAGSHIP PROTOCOL ==================== */
+    body {
+      background: #05080D !important;
+      opacity: 0;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.v18-ready {
+      opacity: 1;
+    }
+
+    .stamp-counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 9px;
+      border-radius: 0;
+      border: 1px solid rgba(217, 167, 74, 0.48);
+      background: transparent;
+      color: #D9A74A;
+      font-family: var(--font-num, 'Chakra Petch', sans-serif);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .stamp-counter-pill:hover {
+      background: rgba(217, 167, 74, 0.14);
+      border-color: #D9A74A;
+    }
+    .stamp-counter-pill.complete {
+      border-color: #2EC4A6;
+      color: #2EC4A6;
+      background: rgba(15, 92, 77, 0.22);
+    }
+    .stamp-counter-pill .ui-ico {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+    }
+
+    .v18-stamp-toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 65;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 0;
+      background: rgba(20, 25, 24, 0.04);
+      backdrop-filter: blur(18px) saturate(1.15);
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
+      border: 1px solid rgba(217, 167, 74, 0.36);
+      border-left: 3px solid #D9A74A;
+      color: #F3F4F2;
+      font-size: 13px;
+      line-height: 1.35;
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: min(440px, calc(100vw - 24px));
+    }
+    .v18-stamp-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .v18-stamp-toast-icon {
+      width: 20px;
+      height: 20px;
+      color: #D9A74A;
+      flex-shrink: 0;
+    }
+    .v18-stamp-toast-title {
+      font-family: var(--font-num, 'Chakra Petch', sans-serif);
+      font-size: 13px;
+      font-weight: 700;
+      color: #D9A74A;
+      letter-spacing: 0.03em;
+    }
+    .v18-stamp-toast-sub {
+      font-size: 12px;
+      color: rgba(243, 244, 242, 0.92);
+    }
+
+    .director-tour-bar {
+      position: fixed;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 62;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      border-radius: 0;
+      background: rgba(20, 25, 24, 0.04);
+      backdrop-filter: blur(18px) saturate(1.15);
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
+      border: 1px solid rgba(243, 244, 242, 0.16);
+      border-top: 2px solid #D9A74A;
+      color: #F3F4F2;
+      font-size: 12px;
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+    }
+    body.director-tour-active .director-tour-bar {
+      display: flex;
+    }
+    .director-tour-progress {
+      width: 110px;
+      height: 3px;
+      background: rgba(243, 244, 242, 0.18);
+      overflow: hidden;
+    }
+    .director-tour-fill {
+      height: 100%;
+      width: 0%;
+      background: #2EC4A6;
+      transition: width 0.2s linear;
+    }
+    .director-tour-stop {
+      min-height: 32px;
+      padding: 0 10px;
+      border-radius: 0;
+      border: 1px solid rgba(217, 167, 74, 0.5);
+      background: transparent;
+      color: #D9A74A;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .director-tour-stop:hover {
+      background: rgba(217, 167, 74, 0.16);
+    }
+
+    .dock-btn.v18-active {
+      background: rgba(15, 92, 77, 0.24) !important;
+      border-bottom: 2px solid #2EC4A6 !important;
+      color: #F3F4F2 !important;
+    }
+
+    @media (max-width: 640px) {
+      .stamp-counter-pill {
+        min-height: 44px;
+        padding: 0 8px;
+      }
+      .v18-stamp-toast {
+        top: 108px;
+      }
+    }
+  </style>
   <script type="importmap">
   {
     "imports": {
@@ -744,6 +903,19 @@
 
   <div id="canvas-wrap"></div>
   <div id="explode-annotations" aria-hidden="true"></div>
+  <div class="v18-stamp-toast" id="v18-stamp-toast" role="status" aria-live="polite">
+    <svg class="v18-stamp-toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="12 7 13.8 10.6 17.8 11.2 14.9 14 15.6 18 12 16.1 8.4 18 9.1 14 6.2 11.2 10.2 10.6 12 7"/></svg>
+    <div>
+      <div class="v18-stamp-toast-title" id="v18-stamp-toast-title">探索印章解锁</div>
+      <div class="v18-stamp-toast-sub" id="v18-stamp-toast-sub">已收藏至右右的科学博物馆护照</div>
+    </div>
+  </div>
+  <div class="director-tour-bar" id="director-tour-bar" aria-label="60 秒影院巡航进度">
+    <span id="director-tour-label">影院巡航 · 305m 巨舰全景</span>
+    <div class="director-tour-progress"><div class="director-tour-fill" id="director-tour-fill"></div></div>
+    <span id="director-tour-time" style="font-variant-numeric:tabular-nums;">00:00 / 01:00</span>
+    <button class="director-tour-stop" id="btn-stop-director" type="button">停止巡航</button>
+  </div>
 
   <!-- Pure Cinema Mode Exit -->
   <button id="btn-exit-cinema" type="button" aria-label="退出影院模式">
@@ -768,7 +940,7 @@
             <path d="M3 19h18"/>
           </svg>
         </div>
-        <div class="brand-title">山东舰 CV-17 <span class="brand-tag">V6.0</span></div>
+        <div class="brand-title">山东舰 CV-17 <span class="brand-tag">V18.0</span></div>
       </div>
     </div>
 
@@ -781,6 +953,10 @@
     </nav>
 
     <div class="tool-group">
+      <button class="stamp-counter-pill" id="btn-stamp-counter" type="button" title="探索印章：点击 3D 14°滑跃甲板、光学助降系统、阻拦索收集" aria-label="探索印章进度">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="12 7 13.8 10.6 17.8 11.2 14.9 14 15.6 18 12 16.1 8.4 18 9.1 14 6.2 11.2 10.2 10.6 12 7"/></svg>
+        <span id="stamp-count-val">0/3</span>
+      </button>
       <button class="tool-btn" type="button" id="btn-bgm" title="海洋史诗环境 BGM 开关" aria-label="海洋史诗环境 BGM 开关" aria-pressed="false">
         <svg class="ui-ico" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         <span>BGM</span>
@@ -810,8 +986,8 @@
     <div class="panel-env-header">
       <span class="panel-env-label">海空光影</span>
       <div class="env-bar" id="env-bar" aria-label="海空光影模式">
-        <button class="env-btn" type="button" data-env="day" aria-pressed="false">南海晴空</button>
-        <button class="env-btn active" type="button" data-env="golden" aria-pressed="true">黄金日落</button>
+        <button class="env-btn" type="button" data-env="day" aria-pressed="false">晴空正午</button>
+        <button class="env-btn active" type="button" data-env="golden" aria-pressed="true">晨雾海面</button>
         <button class="env-btn" type="button" data-env="night" aria-pressed="false">夜航引导</button>
       </div>
     </div>
@@ -849,6 +1025,14 @@
         <span id="explode-val">0%</span>
       </div>
       <div class="dock-divider" aria-hidden="true"></div>
+      <button class="dock-btn" type="button" id="btn-scale-ref" title="1:1 比例尺：12m 城市公交车 + 舰员剪影对照 305m 航母" aria-label="切换 1 比 1 比例尺" aria-pressed="false">
+        <svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="10"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>
+        <span>1:1 比例</span>
+      </button>
+      <button class="dock-btn" type="button" id="btn-director-tour" title="60 秒影院巡航与起降机位演示" aria-label="启动 60 秒影院巡航" aria-pressed="false">
+        <svg class="ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span>影院巡航</span>
+      </button>
       <button class="dock-btn" type="button" id="btn-reset-cam" title="复位当前镜头">
         <svg class="ui-ico-sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         <span>复位</span>
@@ -1441,18 +1625,23 @@
       uWaveScale: { value: 1.0 }
     };
 
-    const seaGeo = new THREE.PlaneGeometry(2.0, 2.0, 224, 224);
-    const seaPosAttr = seaGeo.attributes.position;
-    for (let i = 0; i < seaPosAttr.count; i++) {
-      const ux = seaPosAttr.getX(i); // [-1, 1]
-      const uy = seaPosAttr.getY(i); // [-1, 1]
-      // High vertex density near the 305m carrier, smoothly expanding to 2850m radius
-      const sx = Math.sign(ux) * (0.28 * Math.abs(ux) + 0.72 * ux * ux) * 2850.0;
-      const sy = Math.sign(uy) * (0.28 * Math.abs(uy) + 0.72 * uy * uy) * 2850.0;
-      seaPosAttr.setXYZ(i, sx, sy, 0.0);
+    function buildOceanLODGeo(segs) {
+      const g = new THREE.PlaneGeometry(2.0, 2.0, segs, segs);
+      const posAttr = g.attributes.position;
+      for (let i = 0; i < posAttr.count; i++) {
+        const ux = posAttr.getX(i);
+        const uy = posAttr.getY(i);
+        const sx = Math.sign(ux) * (0.28 * Math.abs(ux) + 0.72 * ux * ux) * 2850.0;
+        const sy = Math.sign(uy) * (0.28 * Math.abs(uy) + 0.72 * uy * uy) * 2850.0;
+        posAttr.setXYZ(i, sx, sy, 0.0);
+      }
+      g.rotateX(-Math.PI / 2);
+      g.computeVertexNormals();
+      return g;
     }
-    seaGeo.rotateX(-Math.PI / 2);
-    seaGeo.computeVertexNormals();
+    const seaGeoHigh = buildOceanLODGeo(224);
+    const seaGeoLow = buildOceanLODGeo(128);
+    const seaGeo = seaGeoHigh;
 
     const seaMat = new THREE.ShaderMaterial({
       uniforms: seaUniforms,
@@ -1745,6 +1934,17 @@
           float expFog = 1.0 - exp(-pow(camDist * 0.00046, 2.0));
           float radialHorizon = smoothstep(950.0, 2450.0, camDist);
           float fogFactor = clamp(max(expFog, radialHorizon), 0.0, 1.0);
+          // V18.0 Enhanced Bow Breaking White Foam + Twin-Screw Prop Wake
+          float bowDx = vWorldPos.x - 148.0;
+          float bowDz = abs(vWorldPos.z);
+          float bowV = exp(-pow((bowDz - max(0.0, -bowDx) * 0.24) * 0.16, 2.0)) * smoothstep(162.0, 146.0, vWorldPos.x) * smoothstep(92.0, 146.0, vWorldPos.x);
+          float twinWakeL = exp(-pow((vWorldPos.z - 8.5) * 0.18, 2.0));
+          float twinWakeR = exp(-pow((vWorldPos.z + 8.5) * 0.18, 2.0));
+          float sternMask = smoothstep(-142.0, -158.0, vWorldPos.x) * smoothstep(-460.0, -165.0, vWorldPos.x);
+          float wakeRipple = 0.65 + 0.35 * sin(vWorldPos.x * 0.32 + uTime * 4.5 + vWorldPos.z * 0.4);
+          float v18Foam = clamp((bowV * 0.85 + (twinWakeL + twinWakeR) * sternMask * 0.65) * wakeRipple, 0.0, 1.0);
+          col = mix(col, vec3(0.92, 0.96, 0.99), v18Foam * 0.58 * (1.0 - fogFactor));
+
           col = mix(col, uHorizonColor, fogFactor);
 
           gl_FragColor = vec4(col, 1.0);
@@ -6029,9 +6229,528 @@
     let jbdAngleRad = -0.68;
     const projVec = new THREE.Vector3();
 
+
+    // =========================================================================
+    // V18.0 CINEMA FLAGSHIP ENGINE (2048px Async PBR Flight Deck & 346A Radar,
+    // InstancedMesh Deck Tie-Downs & Railings, 1:1 City Bus + Crew Scale Ref,
+    // 3D Explorer Stamps, 60s Director Tour, Under-Deck X-Ray Cutaway,
+    // Jet-Blast Camera Shake, Adaptive Quality Engine + Ocean LOD 128/224)
+    // =========================================================================
+    const v18OccRay = new THREE.Raycaster();
+    const v18OccWorld = new THREE.Vector3();
+    const v18OccDir = new THREE.Vector3();
+
+    const V18_STAMP_STORAGE_KEY = 'youyou_museum_stamps_v18';
+    const V18_EXHIBIT_ID = 'shandong-cv17';
+    const V18_STAMP_DEFS = {
+      'ski-jump-14deg': {
+        label: '14°滑跃甲板',
+        subtitle: '上翘滑跃跑道 · 无需弹射即可助歼-15 腾空起飞',
+        anchorObj: deckGroup,
+        localPos: new THREE.Vector3(128, getDeckY(128) + 2.8, 0),
+        shotPos: [178, 34, 48],
+        shotTgt: [122, 22, 0]
+      },
+      'fresnel-lens': {
+        label: '光学助降系统',
+        subtitle: '菲涅尔透镜“肉球”光束 · 精准引导舰载机下滑角',
+        anchorObj: deckGroup,
+        localPos: new THREE.Vector3(-72, DECK_BASE_Y + 4.8, getPortZ(-72) - 1.2),
+        shotPos: [-102, 28, getPortZ(-72) - 24],
+        shotTgt: [-72, DECK_BASE_Y + 2.0, getPortZ(-72)]
+      },
+      'arresting-wires': {
+        label: '阻拦索',
+        subtitle: '4 道高强度液压阻拦索 · 2.5 秒将 25 吨歼-15 刹停',
+        anchorObj: deckGroup,
+        localPos: new THREE.Vector3(-82, DECK_BASE_Y + 2.4, -7.2),
+        shotPos: [-126, 30, -34],
+        shotTgt: [-80, DECK_BASE_Y + 1.5, -7.2]
+      }
+    };
+
+    function readMuseumStamps() {
+      try {
+        const raw = localStorage.getItem(V18_STAMP_STORAGE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object') ? parsed : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function getExhibitStamps() {
+      const store = readMuseumStamps();
+      const arr = Array.isArray(store[V18_EXHIBIT_ID]) ? store[V18_EXHIBIT_ID] : [];
+      return arr.filter((id) => Boolean(V18_STAMP_DEFS[id]));
+    }
+
+    function updateStampCounterUI() {
+      const unlocked = getExhibitStamps();
+      const pill = document.getElementById('btn-stamp-counter');
+      const valEl = document.getElementById('stamp-count-val');
+      if (valEl) valEl.textContent = `${unlocked.length}/3`;
+      if (pill) pill.classList.toggle('complete', unlocked.length >= 3);
+      v18StampBeacons.forEach((b) => {
+        const isFound = unlocked.includes(b.id);
+        b.ringMat.color.setHex(isFound ? 0x2ec4a6 : 0xd9a74a);
+        b.coreMat.emissive.setHex(isFound ? 0x2ec4a6 : 0xd9a74a);
+      });
+    }
+
+    let stampToastTimer = null;
+    function showStampToast(title, subtitle) {
+      const toast = document.getElementById('v18-stamp-toast');
+      const tEl = document.getElementById('v18-stamp-toast-title');
+      const sEl = document.getElementById('v18-stamp-toast-sub');
+      if (!toast || !tEl || !sEl) return;
+      tEl.textContent = title;
+      sEl.textContent = subtitle;
+      toast.classList.add('visible');
+      clearTimeout(stampToastTimer);
+      stampToastTimer = setTimeout(() => toast.classList.remove('visible'), 3600);
+    }
+
+    function unlockExhibitStamp(stampId) {
+      const def = V18_STAMP_DEFS[stampId];
+      if (!def) return;
+      const store = readMuseumStamps();
+      const list = Array.isArray(store[V18_EXHIBIT_ID]) ? [...store[V18_EXHIBIT_ID]] : [];
+      const isNew = !list.includes(stampId);
+      if (isNew) {
+        list.push(stampId);
+        store[V18_EXHIBIT_ID] = list;
+        try {
+          localStorage.setItem(V18_STAMP_STORAGE_KEY, JSON.stringify(store));
+        } catch (_) {}
+      }
+      updateStampCounterUI();
+      if (typeof audio !== 'undefined' && audio.playClick) {
+        audio.playClick(isNew ? 1046 : 784);
+      }
+      showStampToast(
+        isNew ? `探索印章已解锁 · ${def.label} (${list.length}/3)` : `已收集印章 · ${def.label} (${list.length}/3)`,
+        def.subtitle
+      );
+    }
+
+    // 3D Clickable Explorer Stamp Brass Beacons
+    const v18StampBeacons = [];
+    const v18StampHitMeshes = [];
+    Object.entries(V18_STAMP_DEFS).forEach(([stampId, def]) => {
+      const grp = new THREE.Group();
+      grp.position.copy(def.localPos);
+      const coreMat = new THREE.MeshStandardMaterial({
+        color: 0xd9a74a,
+        emissive: 0xd9a74a,
+        emissiveIntensity: 1.5,
+        metalness: 0.72,
+        roughness: 0.22
+      });
+      const core = new THREE.Mesh(new THREE.OctahedronGeometry(1.15, 0), coreMat);
+      grp.add(core);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: 0xd9a74a,
+        transparent: true,
+        opacity: 0.78,
+        side: THREE.DoubleSide
+      });
+      const ring = new THREE.Mesh(new THREE.RingGeometry(1.75, 2.25, 24), ringMat);
+      grp.add(ring);
+      const hitMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(5.2, 10, 8),
+        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.0, depthWrite: false })
+      );
+      hitMesh.userData.stampId = stampId;
+      grp.add(hitMesh);
+      def.anchorObj.add(grp);
+      v18StampHitMeshes.push(hitMesh);
+      v18StampBeacons.push({ id: stampId, grp, core, ring, coreMat, ringMat });
+    });
+    updateStampCounterUI();
+
+    document.getElementById('btn-stamp-counter')?.addEventListener('click', () => {
+      const unlocked = getExhibitStamps();
+      const remaining = Object.keys(V18_STAMP_DEFS).filter((id) => !unlocked.includes(id));
+      if (remaining.length === 0) {
+        showStampToast('山东舰探索印章全收集 (3/3)', '14°滑跃甲板 · 光学助降系统 · 阻拦索 全部点亮');
+      } else {
+        const nextDef = V18_STAMP_DEFS[remaining[0]];
+        flyToCamera(nextDef.shotPos, nextDef.shotTgt, 1.0);
+        showStampToast(`寻找下一枚印章 · ${nextDef.label}`, '点击甲板上闪烁的黄铜探索信标即可盖章');
+      }
+    });
+
+    // Raycaster for 3D Explorer Stamps
+    const v18StampRay = new THREE.Raycaster();
+    const v18Pointer = new THREE.Vector2();
+    let v18DownPos = { x: 0, y: 0 };
+    renderer.domElement.addEventListener('pointerdown', (e) => {
+      v18DownPos = { x: e.clientX, y: e.clientY };
+    });
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if (Math.hypot(e.clientX - v18DownPos.x, e.clientY - v18DownPos.y) > 6) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      v18Pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      v18Pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      v18StampRay.setFromCamera(v18Pointer, camera);
+      const hits = v18StampRay.intersectObjects(v18StampHitMeshes, false);
+      if (hits.length > 0 && hits[0].object.userData.stampId) {
+        unlockExhibitStamp(hits[0].object.userData.stampId);
+      }
+    });
+
+    // 1. V3.0 Async 2048px Multi-Channel PBR Upgrade (Non-Skid Emery Grit, Tire Skid Marks, JBD Scorch Marks, 346A Phased Array)
+    function upgradeCV172048PBRAsync() {
+      const tasks = [
+        // Task 1: 2048px Non-Skid Flight Deck Emery Grit + Tire Skid Marks + JBD Scorch Overlay
+        () => {
+          if (!matFlightDeck || !matFlightDeck.map || !matFlightDeck.map.image) return;
+          const W = 2048, H = 1024;
+          const cA = document.createElement('canvas'); cA.width = W; cA.height = H;
+          const gA = cA.getContext('2d');
+          // Preserve all existing deck markings from baseline texture
+          gA.drawImage(matFlightDeck.map.image, 0, 0, W, H);
+          const cB = document.createElement('canvas'); cB.width = W; cB.height = H;
+          const gB = cB.getContext('2d');
+          gB.fillStyle = '#808080'; gB.fillRect(0, 0, W, H);
+          const cR = document.createElement('canvas'); cR.width = W; cR.height = H;
+          const gR = cR.getContext('2d');
+          gR.fillStyle = '#c8c8c8'; gR.fillRect(0, 0, W, H);
+
+          // Non-skid emery grit micro-aggregate
+          for (let i = 0; i < 6000; i++) {
+            const x = (i * 293 + (i % 17) * 53) % W;
+            const y = (i * 157 + (i % 11) * 37) % H;
+            const light = (i % 2 === 0);
+            gA.fillStyle = light ? 'rgba(210, 218, 226, 0.045)' : 'rgba(18, 22, 28, 0.065)';
+            gA.fillRect(x, y, 2, 2);
+            gB.fillStyle = light ? '#a4a4a4' : '#585858';
+            gB.fillRect(x, y, 2, 2);
+          }
+          // Landing-zone rubber tire skid marks (angled runway touchdown corridor)
+          gA.save();
+          gA.translate(W * 0.26, H * 0.42);
+          gA.rotate(-0.12);
+          for (let s = 0; s < 38; s++) {
+            const sy = -36 + (s % 19) * 4.1;
+            const sx = (s * 17) % 180;
+            gA.fillStyle = 'rgba(12, 14, 18, 0.16)';
+            gA.fillRect(sx, sy, 120 + (s % 5) * 35, 2.2);
+            gR.fillStyle = 'rgba(72, 72, 72, 0.35)';
+            gR.fillRect(W * 0.22 + sx, H * 0.38 + sy, 120, 3);
+          }
+          gA.restore();
+          // Jet Blast Deflector (JBD) scorch plumes behind takeoff positions 1, 2, 3
+          [[W * 0.54, H * 0.44], [W * 0.56, H * 0.58], [W * 0.38, H * 0.52]].forEach(([jx, jy]) => {
+            const sg = gA.createRadialGradient(jx, jy, 4, jx - 28, jy, 68);
+            sg.addColorStop(0, 'rgba(18, 16, 14, 0.42)');
+            sg.addColorStop(0.5, 'rgba(42, 34, 24, 0.22)');
+            sg.addColorStop(1, 'rgba(18, 16, 14, 0)');
+            gA.fillStyle = sg;
+            gA.fillRect(jx - 96, jy - 68, 130, 136);
+          });
+
+          const newMap = new THREE.CanvasTexture(cA);
+          newMap.colorSpace = THREE.SRGBColorSpace;
+          newMap.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+          const newBump = new THREE.CanvasTexture(cB);
+          const newRough = new THREE.CanvasTexture(cR);
+          matFlightDeck.map = newMap;
+          matFlightDeck.bumpMap = newBump;
+          matFlightDeck.bumpScale = 0.095;
+          matFlightDeck.roughnessMap = newRough;
+          matFlightDeck.needsUpdate = true;
+        },
+        // Task 2: 2048px Type 346A Phased-Array Radar Panel Micro-Detail
+        () => {
+          const S = 2048;
+          const cA = document.createElement('canvas'); cA.width = S; cA.height = S;
+          const gA = cA.getContext('2d');
+          const cB = document.createElement('canvas'); cB.width = S; cB.height = S;
+          const gB = cB.getContext('2d');
+          gA.fillStyle = '#5c6672'; gA.fillRect(0, 0, S, S);
+          gB.fillStyle = '#808080'; gB.fillRect(0, 0, S, S);
+          // Octagonal phased-array bezel & T/R module matrix
+          gA.strokeStyle = 'rgba(24, 30, 38, 0.72)'; gA.lineWidth = 28;
+          gA.strokeRect(44, 44, S - 88, S - 88);
+          const step = 64;
+          for (let y = 128; y < S - 128; y += step) {
+            for (let x = 128; x < S - 128; x += step) {
+              gA.fillStyle = ((x / step + y / step) % 2 === 0) ? '#687380' : '#58626e';
+              gA.fillRect(x + 3, y + 3, step - 6, step - 6);
+              gA.strokeStyle = 'rgba(30, 36, 44, 0.45)'; gA.lineWidth = 2;
+              gA.strokeRect(x + 2, y + 2, step - 4, step - 4);
+              gB.fillStyle = '#a0a0a0';
+              gB.fillRect(x + 6, y + 6, step - 12, step - 12);
+            }
+          }
+          const map = new THREE.CanvasTexture(cA); map.colorSpace = THREE.SRGBColorSpace;
+          const bump = new THREE.CanvasTexture(cB);
+          if (matRadarFace) {
+            matRadarFace.map = map;
+            matRadarFace.bumpMap = bump;
+            matRadarFace.bumpScale = 0.05;
+            matRadarFace.roughness = 0.32;
+            matRadarFace.metalness = 0.28;
+            matRadarFace.needsUpdate = true;
+          }
+        }
+      ];
+      let idx = 0;
+      function next() {
+        if (idx >= tasks.length) return;
+        try { tasks[idx++](); } catch (_) {}
+        setTimeout(next, 140);
+      }
+      setTimeout(next, 240);
+    }
+    upgradeCV172048PBRAsync();
+
+    // 2. InstancedMesh for Flight Deck Tie-Down Padeyes & Perimeter Catwalk Railings
+    (function buildCV17InstancedDeckHardware() {
+      const dummy = new THREE.Object3D();
+      // Instanced flight deck tie-down padeyes (star-pattern recessed rings)
+      const tieGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.06, 8);
+      const tieMat = new THREE.MeshStandardMaterial({ color: 0x262d35, metalness: 0.72, roughness: 0.42 });
+      const tiePositions = [];
+      for (let x = -118; x <= 96; x += 12) {
+        const zMin = getPortZ(x) + 4;
+        const zMax = getStbdZ(x) - 4;
+        for (let z = zMin; z <= zMax; z += 11) {
+          tiePositions.push([x, getDeckY(x) + 0.05, z]);
+        }
+      }
+      const tieInst = new THREE.InstancedMesh(tieGeo, tieMat, tiePositions.length);
+      tiePositions.forEach(([tx, ty, tz], i) => {
+        dummy.position.set(tx, ty, tz);
+        dummy.rotation.set(0, 0, 0);
+        dummy.scale.set(1, 1, 1);
+        dummy.updateMatrix();
+        tieInst.setMatrixAt(i, dummy.matrix);
+      });
+      tieInst.instanceMatrix.needsUpdate = true;
+      deckGroup.add(tieInst);
+
+      // Instanced perimeter catwalk safety stanchions/railings
+      const postGeo = new THREE.CylinderGeometry(0.06, 0.06, 1.35, 6);
+      const postMat = new THREE.MeshStandardMaterial({ color: 0x8c96a2, metalness: 0.65, roughness: 0.38 });
+      const postPositions = [];
+      for (let x = -132; x <= 112; x += 7.5) {
+        postPositions.push([x, getDeckY(x) + 0.65, getPortZ(x) - 0.35]);
+        postPositions.push([x, getDeckY(x) + 0.65, getStbdZ(x) + 0.35]);
+      }
+      const postInst = new THREE.InstancedMesh(postGeo, postMat, postPositions.length);
+      postPositions.forEach(([px, py, pz], i) => {
+        dummy.position.set(px, py, pz);
+        dummy.rotation.set(0, 0, 0);
+        dummy.scale.set(1, 1, 1);
+        dummy.updateMatrix();
+        postInst.setMatrixAt(i, dummy.matrix);
+      });
+      postInst.instanceMatrix.needsUpdate = true;
+      deckGroup.add(postInst);
+    })();
+
+    // 3. 1:1 Scale Reference: Standard 12m City Bus + 1.75m Crew Silhouette beside the 305m Carrier
+    const scaleRefGroup = new THREE.Group();
+    scaleRefGroup.visible = false;
+    scaleRefGroup.position.set(20, DECK_BASE_Y + 0.15, -18);
+    (function buildBusAndCrewScaleRef() {
+      const viridianLine = new THREE.LineBasicMaterial({ color: 0x2ec4a6, transparent: true, opacity: 0.95 });
+      const brassLine = new THREE.LineBasicMaterial({ color: 0xd9a74a, transparent: true, opacity: 0.95 });
+      // 12m x 2.55m x 3.2m Standard City Bus Wireframe + Translucent Shell
+      const busGeo = new THREE.BoxGeometry(12.0, 3.2, 2.55);
+      const busShell = new THREE.Mesh(
+        busGeo,
+        new THREE.MeshBasicMaterial({ color: 0x0f5c4d, transparent: true, opacity: 0.28, depthWrite: false })
+      );
+      busShell.position.set(0, 1.9, 0);
+      scaleRefGroup.add(busShell);
+      const busEdges = new THREE.LineSegments(new THREE.EdgesGeometry(busGeo), viridianLine);
+      busEdges.position.copy(busShell.position);
+      scaleRefGroup.add(busEdges);
+      // Bus wheels
+      const wheelGeo = new THREE.CylinderGeometry(0.52, 0.52, 0.32, 12);
+      wheelGeo.rotateX(Math.PI / 2);
+      const wheelMat = new THREE.MeshBasicMaterial({ color: 0xd9a74a });
+      [[-3.8, 0.52, 1.25], [3.8, 0.52, 1.25], [-3.8, 0.52, -1.25], [3.8, 0.52, -1.25]].forEach(([wx, wy, wz]) => {
+        const w = new THREE.Mesh(wheelGeo, wheelMat);
+        w.position.set(wx, wy, wz);
+        scaleRefGroup.add(w);
+      });
+      // 1.75m Crew Silhouette standing beside the bus
+      const crewBody = new THREE.Mesh(
+        new THREE.CapsuleGeometry(0.24, 1.05, 6, 10),
+        new THREE.MeshBasicMaterial({ color: 0xd9a74a, transparent: true, opacity: 0.88 })
+      );
+      crewBody.position.set(8.2, 0.9, 0);
+      scaleRefGroup.add(crewBody);
+      // 305m Carrier Length Reference Ruler Line along deck edge
+      scaleRefGroup.add(new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(-172, 0.25, -4.5),
+          new THREE.Vector3(133, 0.25, -4.5)
+        ]),
+        brassLine
+      ));
+    })();
+    deckGroup.add(scaleRefGroup);
+
+    const btnScaleRef = document.getElementById('btn-scale-ref');
+    btnScaleRef?.addEventListener('click', () => {
+      scaleRefGroup.visible = !scaleRefGroup.visible;
+      btnScaleRef.classList.toggle('v18-active', scaleRefGroup.visible);
+      btnScaleRef.setAttribute('aria-pressed', String(scaleRefGroup.visible));
+      if (typeof audio !== 'undefined' && audio.playClick) audio.playClick(scaleRefGroup.visible ? 740 : 520);
+      if (scaleRefGroup.visible) {
+        flyToCamera([46, 36, -54], [20, DECK_BASE_Y + 2.0, -18], 1.0);
+        showStampToast('1:1 比例尺已开启', '绿色 12m 标准公交车与 1.75m 舰员剪影 · 直观对比 305m 山东舰');
+      }
+    });
+
+    // 4. Smooth Under-Deck Hangar & Elevator X-Ray Cutaway synced with Explode Slider
+    function applyCV17XRayCutaway(ratio) {
+      const xrayOn = ratio > 0.22;
+      if (matFlightDeck) {
+        matFlightDeck.transparent = xrayOn;
+        matFlightDeck.opacity = xrayOn ? THREE.MathUtils.lerp(1.0, 0.56, (ratio - 0.22) / 0.78) : 1.0;
+        matFlightDeck.depthWrite = !xrayOn;
+      }
+    }
+
+    // 5. Selective Glow Boost on Fresnel Optical Landing Lens & Deck Edge Lights
+    if (typeof olsLightMat !== 'undefined' && olsLightMat) {
+      olsLightMat.emissiveIntensity = Math.max(olsLightMat.emissiveIntensity || 1.6, 2.4);
+    }
+
+    // 6. 60s Director Tour ("影院巡航") with HUD Auto-Hide
+    const DIRECTOR_TOUR_DURATION = 60.0;
+    const DIRECTOR_WAYPOINTS = [
+      { t: 0,  label: '305m 巨舰全景 · 破浪巡航', pos: [215, 76, 175], tgt: [10, 18, 0] },
+      { t: 12, label: '14° 滑跃甲板 · 舰艏破浪泡沫', pos: [188, 34, 52], tgt: [118, 22, 0] },
+      { t: 24, label: '紧凑双层舰岛 · 346A 相控阵雷达', pos: [52, 54, 78], tgt: [-12, 36, 22] },
+      { t: 36, label: '菲涅尔光学助降 · 4 道液压阻拦索', pos: [-118, 30, -48], tgt: [-76, 22, -8] },
+      { t: 48, label: '低甲板追击机位 · 歼-15 飞鲨编队', pos: [-56, 28, 32], tgt: [32, 23, 0] },
+      { t: 60, label: '南海破浪回望 · 舰尾双桨尾迹', pos: [-235, 84, -140], tgt: [0, 18, 0] }
+    ];
+    let directorTourActive = false;
+    let directorTourTime = 0;
+
+    function startDirectorTour() {
+      directorTourActive = true;
+      directorTourTime = 0;
+      camAnim = null;
+      document.body.classList.add('director-tour-active');
+      setCinemaMode(true);
+      const btn = document.getElementById('btn-director-tour');
+      if (btn) { btn.classList.add('v18-active'); btn.setAttribute('aria-pressed', 'true'); }
+    }
+    function stopDirectorTour() {
+      if (!directorTourActive) return;
+      directorTourActive = false;
+      document.body.classList.remove('director-tour-active');
+      setCinemaMode(false);
+      const btn = document.getElementById('btn-director-tour');
+      if (btn) { btn.classList.remove('v18-active'); btn.setAttribute('aria-pressed', 'false'); }
+    }
+    document.getElementById('btn-director-tour')?.addEventListener('click', () => {
+      if (directorTourActive) stopDirectorTour(); else startDirectorTour();
+    });
+    document.getElementById('btn-stop-director')?.addEventListener('click', stopDirectorTour);
+    document.getElementById('btn-exit-cinema')?.addEventListener('click', stopDirectorTour);
+
+    function updateDirectorTour(dt, elapsed) {
+      if (!directorTourActive) return;
+      directorTourTime += dt;
+      if (directorTourTime >= DIRECTOR_TOUR_DURATION) {
+        stopDirectorTour();
+        return;
+      }
+      let seg = 0;
+      for (let i = 0; i < DIRECTOR_WAYPOINTS.length - 1; i++) {
+        if (directorTourTime >= DIRECTOR_WAYPOINTS[i].t) seg = i;
+      }
+      const wA = DIRECTOR_WAYPOINTS[seg];
+      const wB = DIRECTOR_WAYPOINTS[Math.min(seg + 1, DIRECTOR_WAYPOINTS.length - 1)];
+      const u = Math.min(1, Math.max(0, (directorTourTime - wA.t) / Math.max(0.01, wB.t - wA.t)));
+      const su = u * u * (3 - 2 * u);
+      const tx = THREE.MathUtils.lerp(wA.pos[0], wB.pos[0], su) + Math.sin(elapsed * 0.4) * 2.2;
+      const ty = THREE.MathUtils.lerp(wA.pos[1], wB.pos[1], su) + Math.cos(elapsed * 0.35) * 1.1;
+      const tz = THREE.MathUtils.lerp(wA.pos[2], wB.pos[2], su);
+      const lx = THREE.MathUtils.lerp(wA.tgt[0], wB.tgt[0], su);
+      const ly = THREE.MathUtils.lerp(wA.tgt[1], wB.tgt[1], su);
+      const lz = THREE.MathUtils.lerp(wA.tgt[2], wB.tgt[2], su);
+      camera.position.lerp(new THREE.Vector3(tx, ty, tz), 1 - Math.exp(-3.0 * dt));
+      controls.target.lerp(new THREE.Vector3(lx, ly, lz), 1 - Math.exp(-3.0 * dt));
+      const phase = directorTourTime / DIRECTOR_TOUR_DURATION;
+      const lbl = document.getElementById('director-tour-label');
+      const fill = document.getElementById('director-tour-fill');
+      const tm = document.getElementById('director-tour-time');
+      if (lbl) lbl.textContent = `影院巡航 · ${wA.label}`;
+      if (fill) fill.style.width = `${(phase * 100).toFixed(1)}%`;
+      if (tm) {
+        const s = Math.floor(directorTourTime);
+        tm.textContent = `00:${String(s).padStart(2, '0')} / 01:00`;
+      }
+    }
+
+    // 7. Adaptive Quality Engine (Rolling FPS Monitor + Dynamic PixelRatio 1.0–2.0 + Adaptive Ocean LOD 128/224 + Visibility Pause/Resume)
+    let v18PageHidden = false;
+    let v18FpsAccum = 0;
+    let v18FpsFrames = 0;
+    let v18CurrentDPR = Math.min(window.devicePixelRatio || 1, 2);
+    let v18OceanHighLOD = true;
+    document.addEventListener('visibilitychange', () => {
+      v18PageHidden = document.hidden;
+      if (!v18PageHidden) {
+        clock.getDelta();
+        requestAnimationFrame(animate);
+      }
+    });
+    function updateAdaptiveQuality(dt) {
+      if (dt <= 0 || dt > 0.25) return;
+      v18FpsAccum += dt;
+      v18FpsFrames += 1;
+      if (v18FpsAccum >= 1.5) {
+        const fps = v18FpsFrames / v18FpsAccum;
+        const maxDpr = Math.min(window.devicePixelRatio || 1, 2);
+        let nextDpr = v18CurrentDPR;
+        if (fps < 28 && v18CurrentDPR > 1.0) {
+          nextDpr = Math.max(1.0, v18CurrentDPR - 0.25);
+        } else if (fps > 54 && v18CurrentDPR < maxDpr) {
+          nextDpr = Math.min(maxDpr, v18CurrentDPR + 0.15);
+        }
+        if (Math.abs(nextDpr - v18CurrentDPR) > 0.05) {
+          v18CurrentDPR = nextDpr;
+          renderer.setPixelRatio(v18CurrentDPR);
+          if (typeof composer !== 'undefined' && composer.setPixelRatio) {
+            composer.setPixelRatio(v18CurrentDPR);
+          }
+          renderer.shadowMap.enabled = v18CurrentDPR >= 1.2;
+        }
+        // Adaptive Ocean Mesh LOD (128x128 vs 224x224)
+        if (fps < 32 && v18OceanHighLOD) {
+          seaMesh.geometry = seaGeoLow;
+          v18OceanHighLOD = false;
+        } else if (fps > 50 && !v18OceanHighLOD) {
+          seaMesh.geometry = seaGeoHigh;
+          v18OceanHighLOD = true;
+        }
+        v18FpsAccum = 0;
+        v18FpsFrames = 0;
+      }
+    }
+
+    // Smooth body fade-in on ready
+    requestAnimationFrame(() => document.body.classList.add('v18-ready'));
+
     function animate() {
+      if (v18PageHidden) return;
       requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.05);
+      updateAdaptiveQuality(dt);
       const elapsed = clock.getElapsedTime();
 
       // Update V3 atmospheric sky & GLSL ocean shader time + 3D bow wave spray mist
@@ -6180,6 +6899,21 @@
         }
       }
 
+      applyCV17XRayCutaway(explodeCurrent);
+      updateDirectorTour(dt, elapsed);
+      // Jet-blast deck camera micro-shake during active J-15 launch/arrest sequences
+      if ((typeof launchSeq !== 'undefined' && launchSeq.active) || (typeof arrestSeq !== 'undefined' && arrestSeq.active)) {
+        const shakeAmp = (typeof launchSeq !== 'undefined' && launchSeq.active) ? 0.14 : 0.10;
+        camera.position.x += Math.sin(elapsed * 42.0) * shakeAmp;
+        camera.position.y += Math.cos(elapsed * 51.0) * shakeAmp * 0.7;
+      }
+      v18StampBeacons.forEach((b, idx) => {
+        b.core.rotation.y = elapsed * 1.4 + idx;
+        b.ring.lookAt(camera.position);
+        const s = 0.92 + Math.sin(elapsed * 2.8 + idx * 1.7) * 0.14;
+        b.ring.scale.set(s, s, 1);
+      });
+
       // Smooth camera transition
       if (camAnim) {
         camAnim.t += dt / camAnim.dur;
@@ -6215,8 +6949,21 @@
         const sy = THREE.MathUtils.clamp((-projVec.y * 0.5 + 0.5) * vh, 86, vh - 110);
         item.el.style.left = `${sx.toFixed(1)}px`;
         item.el.style.top = `${sy.toFixed(1)}px`;
+        // V18.0 3D Occlusion-Fading Spatial Annotation Check
+        const baseOp = THREE.MathUtils.clamp((explodeCurrent - 0.18) / 0.25, 0, 1);
+        const worldAnchor = v18OccWorld.copy(item.spec.getPos());
+        carrierRoot.localToWorld(worldAnchor);
+        const aDist = camera.position.distanceTo(worldAnchor);
+        let occMult = 1.0;
+        if (aDist > 4.0) {
+          v18OccDir.subVectors(worldAnchor, camera.position).normalize();
+          v18OccRay.set(camera.position, v18OccDir);
+          v18OccRay.far = Math.max(1.0, aDist - 6.0);
+          const occHits = v18OccRay.intersectObjects([hullGroup, islandGroup], true);
+          if (occHits.length > 0) occMult = 0.26;
+        }
         item.el.style.visibility = 'visible';
-        item.el.style.opacity = String(THREE.MathUtils.clamp((explodeCurrent - 0.18) / 0.25, 0, 1).toFixed(2));
+        item.el.style.opacity = String((baseOp * occMult).toFixed(2));
       }
 
       composer.render();

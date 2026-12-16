@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>协和号超音速客机 Concorde · 给右右的 3D 科学博物馆 · 电影级互动剧场 V1.0</title>
+  <title>协和号超音速客机 Concorde · V18.0 影院旗舰版 · 给右右的 3D 科学博物馆</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F5C4D'/%3E%3Cpath d='M28 16L6 10l4 6-4 6 22-6z' fill='none' stroke='%23D9A74A' stroke-width='2'/%3E%3C/svg%3E" />
   <meta name="color-scheme" content="dark" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -794,7 +794,253 @@
     border: none !important;
     box-shadow: none !important;
   }
-</style>
+
+    /* ==================== V18.0 CINEMA FLAGSHIP PROTOCOL (PURE OPTICAL GLASS) ==================== */
+    body {
+      background: #05080D;
+      transition: opacity 0.6s ease;
+    }
+    #canvas-wrap {
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+    body.v18-loaded #canvas-wrap {
+      opacity: 1;
+    }
+    #btn-stamps {
+      border: 1px solid rgba(217, 167, 74, 0.34);
+      color: #D9A74A;
+      font-family: var(--font-num, 'Chakra Petch', sans-serif);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      border-radius: 0 !important;
+    }
+    #btn-stamps.complete {
+      background: rgba(180, 131, 50, 0.20) !important;
+      border-color: #D9A74A !important;
+      border-bottom: 2px solid #D9A74A !important;
+    }
+    #v18-stamp-toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background: rgba(20, 25, 24, 0.04);
+      backdrop-filter: blur(18px) saturate(1.15);
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
+      border: 1px solid rgba(217, 167, 74, 0.38);
+      border-top: 2px solid #D9A74A;
+      border-radius: 0 !important;
+      color: #F3F4F2;
+      font-size: 13px;
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.32s ease, transform 0.32s ease;
+      max-width: min(92vw, 420px);
+    }
+    #v18-stamp-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    #v18-stamp-toast .toast-ico {
+      width: 18px;
+      height: 18px;
+      color: #D9A74A;
+      flex: 0 0 auto;
+    }
+    #v18-stamp-toast .toast-title {
+      font-weight: 700;
+      color: #D9A74A;
+      font-size: 13px;
+      line-height: 1.3;
+    }
+    #v18-stamp-toast .toast-sub {
+      font-size: 12px;
+      color: #E2E8F0;
+      line-height: 1.3;
+    }
+    #v18-stamp-pins-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 14;
+      overflow: hidden;
+    }
+    .v18-stamp-pin {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      min-height: 32px;
+      background: rgba(20, 25, 24, 0.04);
+      backdrop-filter: blur(18px) saturate(1.15);
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
+      border: 1px solid rgba(217, 167, 74, 0.45);
+      border-left: 2px solid #D9A74A;
+      border-radius: 0 !important;
+      color: #F3F4F2;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      pointer-events: auto;
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+      transition: opacity 0.25s ease, border-color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+    .v18-stamp-pin:hover {
+      background: rgba(180, 131, 50, 0.18);
+      border-color: #D9A74A;
+    }
+    .v18-stamp-pin.unlocked {
+      border-color: rgba(46, 196, 166, 0.55);
+      border-left-color: #2EC4A6;
+      color: #2EC4A6;
+    }
+    .v18-stamp-pin .pin-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #D9A74A;
+      flex: 0 0 auto;
+      animation: v18Pulse 1.8s infinite;
+    }
+    .v18-stamp-pin.unlocked .pin-dot {
+      background: #2EC4A6;
+      animation: none;
+    }
+    @keyframes v18Pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.38); opacity: 0.55; }
+    }
+    body.director-tour-active .top-bar,
+    body.director-tour-active .side-panel,
+    body.director-tour-active .bottom-hud-bar,
+    body.director-tour-active #explode-annotations,
+    body.director-tour-active #v18-stamp-pins-layer {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transition: opacity 0.45s ease;
+    }
+    #v18-tour-bar {
+      position: fixed;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 65;
+      display: none;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 16px;
+      background: rgba(20, 25, 24, 0.04);
+      backdrop-filter: blur(18px) saturate(1.15);
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
+      border: 1px solid rgba(243, 244, 242, 0.18);
+      border-top: 2px solid #2EC4A6;
+      border-radius: 0 !important;
+      color: #F3F4F2;
+      font-size: 13px;
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+      max-width: min(94vw, 560px);
+    }
+    body.director-tour-active #v18-tour-bar {
+      display: flex;
+    }
+    .v18-tour-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 180px;
+    }
+    .v18-tour-chapter {
+      font-size: 13px;
+      font-weight: 600;
+      color: #F3F4F2;
+    }
+    .v18-tour-track {
+      width: 100%;
+      height: 2px;
+      background: rgba(243, 244, 242, 0.16);
+      overflow: hidden;
+    }
+    .v18-tour-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2EC4A6, #D9A74A);
+      transition: width 0.2s linear;
+    }
+    .v18-tour-time {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: #D9A74A;
+      white-space: nowrap;
+    }
+    #btn-exit-tour {
+      min-height: 36px;
+      padding: 6px 12px;
+      background: rgba(15, 92, 77, 0.26);
+      border: 1px solid rgba(46, 196, 166, 0.45);
+      border-radius: 0 !important;
+      color: #F3F4F2;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88);
+    }
+    #btn-exit-tour:hover {
+      background: #0F5C4D;
+    }
+    .dock-btn.active {
+      background: rgba(15, 92, 77, 0.22) !important;
+      border-bottom: 2px solid #2EC4A6 !important;
+      color: #F3F4F2 !important;
+    }
+    #v18-scale-labels {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 13;
+      display: none;
+    }
+    .v18-scale-tag {
+      position: absolute;
+      left: 0;
+      top: 0;
+      padding: 4px 8px;
+      background: rgba(20, 25, 24, 0.04);
+      backdrop-filter: blur(18px) saturate(1.15);
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
+      border: 1px solid rgba(217, 167, 74, 0.35);
+      border-left: 2px solid #D9A74A;
+      border-radius: 0 !important;
+      color: #F3F4F2;
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 12px;
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.9);
+      transform: translate(-50%, -100%);
+    }
+    @media (max-width: 640px) {
+      #btn-stamps {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0 8px;
+      }
+      #btn-exit-tour {
+        min-height: 44px;
+      }
+    }
+  </style>
   <script type="importmap">
   {
     "imports": {
@@ -807,11 +1053,30 @@
 <body>
   <div id="loader">
     <div class="spinner"></div>
-    <div class="loader-text">正在总装 协和号 Concorde V3.0 · 2048px 航天级 PBR 陶瓷白蒙皮、16 瓣钛合金喷口与 60,000 英尺平流层光影...</div>
+    <div class="loader-text">正在总装 协和号 Concorde V18.0 影院旗舰版 · 2048px 航天级 PBR、Prandtl-Glauert 音爆云锥与 18km 平流层光影...</div>
   </div>
 
   <div id="canvas-wrap"></div>
   <div id="explode-annotations" aria-hidden="true"></div>
+  <div id="v18-stamp-pins-layer" aria-label="探索徽章3D交互点"></div>
+  <div id="v18-scale-labels" aria-hidden="true"></div>
+  <div id="v18-stamp-toast" role="status" aria-live="polite">
+    <svg class="toast-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+    </svg>
+    <div>
+      <div class="toast-title" id="v18-toast-title">探索徽章已解锁</div>
+      <div class="toast-sub" id="v18-toast-sub">已收录至博物馆档案</div>
+    </div>
+  </div>
+  <div id="v18-tour-bar" role="region" aria-label="60秒影院巡航进度">
+    <div class="v18-tour-meta">
+      <span class="v18-tour-chapter" id="v18-tour-chapter">影院巡航 · 希思罗低头起飞</span>
+      <div class="v18-tour-track"><div class="v18-tour-fill" id="v18-tour-fill"></div></div>
+    </div>
+    <span class="v18-tour-time" id="v18-tour-time">00:00 / 01:00</span>
+    <button id="btn-exit-tour" type="button">退出巡航</button>
+  </div>
 
   <!-- Pure Cinema Mode Exit -->
   <button id="btn-exit-cinema" type="button" aria-label="退出影院模式">
@@ -835,7 +1100,7 @@
             <path d="M22 12l-6-1.5L8 5H6l3 5.5-4.5.8L2.5 9.5H1.5l1 2.5-1 2.5h1l2-1.8 4.5.8L6 19h2l8-5.5L22 12z"/>
           </svg>
         </div>
-        <div class="brand-title">协和号 Concorde <span class="brand-tag">V3.0</span></div>
+        <div class="brand-title">协和号 Concorde <span class="brand-tag">V18.0</span></div>
       </div>
     </div>
 
@@ -848,6 +1113,10 @@
     </nav>
 
     <div class="tool-group">
+      <button class="tool-btn" type="button" id="btn-stamps" title="探索徽章进度：点击下垂鼻锥机构、油箱配平系统、加力喷口收集" aria-label="探索徽章进度" aria-pressed="false">
+        <svg class="ui-ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span id="stamp-count-val">0/3</span>
+      </button>
       <button class="tool-btn" type="button" id="btn-bgm" title="平流层超音速环境 BGM 开关" aria-label="平流层超音速环境 BGM 开关" aria-pressed="false">
         <svg class="ui-ico" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         <span>BGM</span>
@@ -877,8 +1146,8 @@
     <div class="panel-env-header">
       <span class="panel-env-label">大气光影</span>
       <div class="env-bar" id="env-bar" aria-label="大气光影模式">
-        <button class="env-btn active" type="button" data-env="stratosphere" aria-pressed="true">平流层蓝黑</button>
-        <button class="env-btn" type="button" data-env="golden" aria-pressed="false">大西洋日落</button>
+        <button class="env-btn active" type="button" data-env="stratosphere" aria-pressed="true">平流层巡航</button>
+        <button class="env-btn" type="button" data-env="golden" aria-pressed="false">起降黄昏</button>
         <button class="env-btn" type="button" data-env="runway" aria-pressed="false">夜航跑道</button>
       </div>
     </div>
@@ -920,6 +1189,18 @@
         <span id="explode-val">0%</span>
       </div>
       <div class="dock-divider" aria-hidden="true"></div>
+      <button class="dock-btn" type="button" id="btn-cabin-xray" aria-pressed="false" title="切换 100 座窄体超音速客舱 X-Ray 透视">
+        <svg class="ui-ico-sm" viewBox="0 0 24 24"><path d="M12 3L4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+        <span>客舱透视</span>
+      </button>
+      <button class="dock-btn" type="button" id="btn-scale-ref" aria-pressed="false" title="切换 1:1 比例参照（飞行员、右右与翼展对比轮廓）">
+        <svg class="ui-ico-sm" viewBox="0 0 24 24"><path d="M21 6H3M21 18H3M6 6v12M10 6v5M14 6v8M18 6v5"/></svg>
+        <span>1:1 比例</span>
+      </button>
+      <button class="dock-btn" type="button" id="btn-director-tour" aria-pressed="false" title="开启 60 秒电影级自动导览巡航（自动隐藏HUD）">
+        <svg class="ui-ico-sm" viewBox="0 0 24 24"><rect x="2" y="6" width="15" height="12"/><polygon points="22 8 17 12 22 16 22 8"/></svg>
+        <span>影院巡航</span>
+      </button>
       <button class="dock-btn" type="button" id="btn-reset-cam" title="复位当前镜头">
         <svg class="ui-ico-sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
         <span>复位</span>
@@ -1919,23 +2200,30 @@
     tarmacGround.position.set(0, -4.65, 0);
     runwayGroup.add(tarmacGround);
 
+    // [V18.0 STEP 5] InstancedMesh for Runway Centerline Dashes, Centerline Lights & Edge Lights
     const dashMat = new THREE.MeshBasicMaterial({ color: 0xdce4ec });
     const edgeLightMat = new THREE.MeshBasicMaterial({ color: 0xffd27a });
     const centerLightMat = new THREE.MeshBasicMaterial({ color: 0x7df5d4 });
-    for (let x = -220; x <= 220; x += 18) {
-      const dash = new THREE.Mesh(new THREE.PlaneGeometry(9, 0.65), dashMat);
-      dash.rotation.x = -Math.PI / 2;
-      dash.position.set(x, -4.52, 0);
-      runwayGroup.add(dash);
-
-      const cl = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 8), centerLightMat);
-      cl.position.set(x + 9, -4.45, 0);
-      runwayGroup.add(cl);
-
-      [-18.5, 18.5].forEach(z => {
-        const el = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 8), edgeLightMat);
-        el.position.set(x, -4.4, z);
-        runwayGroup.add(el);
+    {
+      const rXs = [];
+      for (let x = -220; x <= 220; x += 18) rXs.push(x);
+      const runwayDashInst = new THREE.InstancedMesh(new THREE.PlaneGeometry(9, 0.65), dashMat, rXs.length);
+      const runwayCenterLightInst = new THREE.InstancedMesh(new THREE.SphereGeometry(0.18, 8, 8), centerLightMat, rXs.length);
+      const runwayEdgeLightInst = new THREE.InstancedMesh(new THREE.SphereGeometry(0.24, 8, 8), edgeLightMat, rXs.length * 2);
+      const _rwD = new THREE.Object3D();
+      rXs.forEach((x, idx) => {
+        _rwD.position.set(x, -4.52, 0); _rwD.rotation.set(-Math.PI / 2, 0, 0); _rwD.scale.set(1, 1, 1); _rwD.updateMatrix();
+        runwayDashInst.setMatrixAt(idx, _rwD.matrix);
+        _rwD.position.set(x + 9, -4.45, 0); _rwD.rotation.set(0, 0, 0); _rwD.updateMatrix();
+        runwayCenterLightInst.setMatrixAt(idx, _rwD.matrix);
+        [-18.5, 18.5].forEach((z, j) => {
+          _rwD.position.set(x, -4.4, z); _rwD.updateMatrix();
+          runwayEdgeLightInst.setMatrixAt(idx * 2 + j, _rwD.matrix);
+        });
+      });
+      [runwayDashInst, runwayCenterLightInst, runwayEdgeLightInst].forEach(inst => {
+        inst.instanceMatrix.needsUpdate = true;
+        runwayGroup.add(inst);
       });
     }
     envGroup.add(runwayGroup);
@@ -2392,7 +2680,10 @@
     for (let x = -19.5; x <= 17.501; x += 1.85) {
       upperRings.push(makeOvalRing(Math.min(17.5, x), 0, Math.PI, 36));
     }
-    const upperHullMesh = new THREE.Mesh(buildLoftGeometry(upperRings, false, true, true), matWhiteDouble);
+    const matUpperCabinShell = matWhiteDouble.clone();
+    matUpperCabinShell.clearcoat = 1.0;
+    matUpperCabinShell.clearcoatRoughness = 0.055;
+    const upperHullMesh = new THREE.Mesh(buildLoftGeometry(upperRings, false, true, true), matUpperCabinShell);
     upperHullMesh.castShadow = true; upperHullMesh.receiveShadow = true;
     fuselageUpperGroup.add(upperHullMesh);
 
@@ -3053,6 +3344,17 @@
           actRod.rotation.z = -0.35;
           rampPivot.add(actRod);
         });
+        // [V18.0 STEP 1] Secondary Rear Supersonic Compression Ramp & Boundary-Layer Splitter Vane
+        const rearRampPivot = new THREE.Group();
+        rearRampPivot.position.set(-2.32, -0.05, 0);
+        const rearRampPlate = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.075, 1.30), matTitanium);
+        rearRampPlate.position.set(-0.58, 0, 0);
+        rearRampPivot.add(rearRampPlate);
+        const shockVane = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.04, 1.24), matChrome);
+        shockVane.position.set(-0.42, -0.06, 0);
+        rearRampPivot.add(shockVane);
+        rampPivot.add(rearRampPivot);
+        rampPivot.userData.rearRamp = rearRampPivot;
         nacGrp.add(rampPivot);
         intakeRamps.push(rampPivot);
 
@@ -3565,6 +3867,26 @@
     sonicBoomCone.rotation.z = -Math.PI / 2;
     sonicBoomCone.position.set(-11.0, 0.0, 0);
     concordeRoot.add(sonicBoomCone);
+
+    // [V18.0 STEP 3] Prandtl-Glauert Vapor Cone Condensation Cloud + Burst Shock Ring
+    const pgVaporGroup = new THREE.Group();
+    pgVaporGroup.position.set(-4.5, 0.2, 0);
+    const pgInnerMat = new THREE.MeshBasicMaterial({
+      color: 0xf4fbff, transparent: true, opacity: 0.0,
+      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+    });
+    const pgInnerCone = new THREE.Mesh(new THREE.ConeGeometry(11.8, 14.5, 42, 1, true), pgInnerMat);
+    pgInnerCone.rotation.z = -Math.PI / 2;
+    pgVaporGroup.add(pgInnerCone);
+    const pgDiscMat = new THREE.MeshBasicMaterial({
+      color: 0xdcf4ff, transparent: true, opacity: 0.0,
+      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+    });
+    const pgShockRing = new THREE.Mesh(new THREE.RingGeometry(2.8, 12.6, 48), pgDiscMat);
+    pgShockRing.rotation.y = Math.PI / 2;
+    pgShockRing.position.x = -7.0;
+    pgVaporGroup.add(pgShockRing);
+    concordeRoot.add(pgVaporGroup);
 
     const vortexLines = [];
     [-1, 1].forEach(side => {
@@ -4230,14 +4552,402 @@
     });
 
     // ==================== 11. ANIMATION LOOP (PHYSICS, KINEMATICS, TELEMETRY) ====================
+
+    // ==================== V18.0 CINEMA FLAGSHIP SUBSYSTEMS (STAMPS, CABIN X-RAY, 1:1 SCALE, DIRECTOR TOUR, ADAPTIVE QUALITY) ====================
+    // 1. Explorer Stamps (localStorage key: youyou_museum_stamps_v18)
+    const STAMP_STORAGE_KEY = 'youyou_museum_stamps_v18';
+    const EXHIBIT_STAMP_ID = 'concorde';
+    const CONCORDE_STAMPS = [
+      { id: 'droop-snoot', label: '下垂鼻锥机构', desc: '发现 12.5° 液压下垂机鼻与可伸缩耐高温风挡', part: droopNosePivot, local: new THREE.Vector3(3.4, 0.2, 0) },
+      { id: 'fuel-trim', label: '油箱配平系统', desc: '发现 13 组机翼/机尾配平油箱 · 自动后移重心 2 米', part: concordeRoot, local: new THREE.Vector3(-11.5, 1.4, 0) },
+      { id: 'olympus-afterburner', label: '加力喷口', desc: '发现 4 台奥林匹斯 593 钛合金 16 瓣加力喷口', part: concordeRoot, local: new THREE.Vector3(-19.5, -1.2, 5.2) }
+    ];
+    let unlockedStamps = [];
+    function loadStamps() {
+      try {
+        const raw = localStorage.getItem(STAMP_STORAGE_KEY);
+        const obj = raw ? JSON.parse(raw) : {};
+        unlockedStamps = Array.isArray(obj[EXHIBIT_STAMP_ID]) ? obj[EXHIBIT_STAMP_ID] : [];
+      } catch (e) { unlockedStamps = []; }
+    }
+    function saveStamps() {
+      try {
+        const raw = localStorage.getItem(STAMP_STORAGE_KEY);
+        const obj = raw ? JSON.parse(raw) : {};
+        obj[EXHIBIT_STAMP_ID] = unlockedStamps;
+        localStorage.setItem(STAMP_STORAGE_KEY, JSON.stringify(obj));
+      } catch (e) {}
+    }
+    let toastTimer = null;
+    function showStampToast(title, sub) {
+      const toast = document.getElementById('v18-stamp-toast');
+      const tTitle = document.getElementById('v18-toast-title');
+      const tSub = document.getElementById('v18-toast-sub');
+      if (!toast || !tTitle || !tSub) return;
+      tTitle.textContent = title;
+      tSub.textContent = sub;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3800);
+    }
+    const stampPinsLayer = document.getElementById('v18-stamp-pins-layer');
+    const stampPinNodes = [];
+    function syncStampUI() {
+      const cntEl = document.getElementById('stamp-count-val');
+      const btnEl = document.getElementById('btn-stamps');
+      if (cntEl) cntEl.textContent = `${unlockedStamps.length}/${CONCORDE_STAMPS.length}`;
+      if (btnEl) btnEl.classList.toggle('complete', unlockedStamps.length >= CONCORDE_STAMPS.length);
+      stampPinNodes.forEach(({ def, el }) => {
+        el.classList.toggle('unlocked', unlockedStamps.includes(def.id));
+      });
+    }
+    function unlockExplorerStamp(stampId) {
+      const def = CONCORDE_STAMPS.find(s => s.id === stampId);
+      if (!def) return;
+      const isNew = !unlockedStamps.includes(stampId);
+      if (isNew) {
+        unlockedStamps.push(stampId);
+        saveStamps();
+        audio.playClick();
+        showStampToast(`探索徽章已解锁 (${unlockedStamps.length}/${CONCORDE_STAMPS.length}) · ${def.label}`, def.desc);
+      } else {
+        showStampToast(`已收集徽章 · ${def.label}`, def.desc);
+      }
+      syncStampUI();
+    }
+    loadStamps();
+    if (stampPinsLayer) {
+      CONCORDE_STAMPS.forEach(def => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'v18-stamp-pin';
+        btn.dataset.stamp = def.id;
+        btn.innerHTML = `<span class="pin-dot"></span><span>${def.label}</span>`;
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          unlockExplorerStamp(def.id);
+          if (def.id === 'droop-snoot') { setDroopNose(state.noseTargetDeg > 0 ? 0 : 12.5); flyTo([34, 4.5, 16], [24, 0.5, 0], 0.9); }
+          else if (def.id === 'fuel-trim') { toggleCabinXray(true); flyTo([-4, 14, 24], [-9, 1.0, 0], 0.9); }
+          else if (def.id === 'olympus-afterburner') { toggleAfterburner(true); flyTo([-32, 3.5, 18], [-18, -0.5, 2], 0.9); }
+        });
+        stampPinsLayer.appendChild(btn);
+        stampPinNodes.push({ def, el: btn, v: new THREE.Vector3(), wPos: new THREE.Vector3() });
+      });
+    }
+    syncStampUI();
+    const btnStampsEl = document.getElementById('btn-stamps');
+    if (btnStampsEl) {
+      btnStampsEl.addEventListener('click', () => {
+        const nextMissing = CONCORDE_STAMPS.find(s => !unlockedStamps.includes(s.id)) || CONCORDE_STAMPS[0];
+        showStampToast(`协和号探索徽章 ${unlockedStamps.length}/${CONCORDE_STAMPS.length}`, `下一目标：点击 3D 模型上的「${nextMissing.label}」`);
+        if (nextMissing.id === 'droop-snoot') flyTo([34, 4.5, 16], [24, 0.5, 0], 0.9);
+        else if (nextMissing.id === 'fuel-trim') flyTo([-4, 14, 24], [-9, 1.0, 0], 0.9);
+        else flyTo([-32, 3.5, 18], [-18, -0.5, 2], 0.9);
+      });
+    }
+
+    // 3D Raycaster on Concorde airframe for direct 3D clicking of stamp parts
+    const stampRaycaster = new THREE.Raycaster();
+    const stampPointer = new THREE.Vector2();
+    let stampDownPos = { x: 0, y: 0 };
+    renderer.domElement.addEventListener('pointerdown', (e) => { stampDownPos = { x: e.clientX, y: e.clientY }; });
+    renderer.domElement.addEventListener('pointerup', (e) => {
+      if (Math.hypot(e.clientX - stampDownPos.x, e.clientY - stampDownPos.y) > 6) return;
+      stampPointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      stampPointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      stampRaycaster.setFromCamera(stampPointer, camera);
+      const targets = [droopNosePivot, fuelSystemGroup, ...nacelleGroups];
+      const hits = stampRaycaster.intersectObjects(targets, true);
+      if (hits.length > 0) {
+        let obj = hits[0].object;
+        while (obj) {
+          if (obj === droopNosePivot) { unlockExplorerStamp('droop-snoot'); break; }
+          if (obj === fuelSystemGroup) { unlockExplorerStamp('fuel-trim'); break; }
+          if (nacelleGroups.includes(obj)) { unlockExplorerStamp('olympus-afterburner'); break; }
+          obj = obj.parent;
+        }
+      }
+    });
+
+    function updateStampPins() {
+      if (!stampPinsLayer) return;
+      const showPins = (!directorTourActive && !state.cinemaMode && !state.flightRunning);
+      stampPinsLayer.style.display = showPins ? 'block' : 'none';
+      if (!showPins) return;
+      const W = window.innerWidth, H = window.innerHeight;
+      const rightLimit = (W > 900 && state.panelOpen) ? W - 376 : W - 16;
+      stampPinNodes.forEach(({ def, el, v, wPos }) => {
+        def.part.updateWorldMatrix(true, false);
+        wPos.copy(def.local).applyMatrix4(def.part.matrixWorld);
+        v.copy(wPos).project(camera);
+        if (v.z > 1 || v.z < -1) { el.style.opacity = '0'; el.style.pointerEvents = 'none'; return; }
+        const x = (v.x * 0.5 + 0.5) * W;
+        const y = (-v.y * 0.5 + 0.5) * H;
+        if (x < 16 || x > rightLimit || y < 64 || y > H - 96) {
+          el.style.opacity = '0'; el.style.pointerEvents = 'none'; return;
+        }
+        const toCam = camera.position.clone().sub(wPos).normalize();
+        const radial = new THREE.Vector3(0, wPos.y - concordeRoot.position.y, wPos.z);
+        const occDot = radial.lengthSq() > 0.05 ? radial.normalize().dot(toCam) : 1.0;
+        const alpha = THREE.MathUtils.clamp(0.32 + (occDot + 0.35) * 0.9, 0.28, 1.0);
+        el.style.opacity = alpha.toFixed(2);
+        el.style.pointerEvents = alpha > 0.4 ? 'auto' : 'none';
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      });
+    }
+
+    // 2. Smooth 100-Seat Narrow-Fuselage Cabin X-Ray Cutaway Toggle
+    let cabinXrayTarget = 0.0, cabinXrayCurrent = 0.0;
+    function toggleCabinXray(forceState) {
+      const on = typeof forceState === 'boolean' ? forceState : (cabinXrayTarget < 0.5);
+      cabinXrayTarget = on ? 1.0 : 0.0;
+      if (on) fuelSystemGroup.visible = true;
+      const btn = document.getElementById('btn-cabin-xray');
+      if (btn) { btn.classList.toggle('active', on); btn.setAttribute('aria-pressed', String(on)); }
+      audio.playClick();
+    }
+    const btnCabinXray = document.getElementById('btn-cabin-xray');
+    if (btnCabinXray) btnCabinXray.addEventListener('click', () => toggleCabinXray());
+
+    // 3. 1:1 Scale Reference Toggle (Pilot + Child Silhouette + Wingspan Comparison Outline)
+    const scaleRefGroup = new THREE.Group();
+    scaleRefGroup.visible = false;
+    {
+      const scaleBrassMat = new THREE.MeshStandardMaterial({
+        color: 0xD9A74A, emissive: 0xB48332, emissiveIntensity: 0.6,
+        roughness: 0.35, metalness: 0.5, transparent: true, opacity: 0.88
+      });
+      const scaleViridianMat = new THREE.MeshStandardMaterial({
+        color: 0x2EC4A6, emissive: 0x0F5C4D, emissiveIntensity: 0.45,
+        roughness: 0.4, metalness: 0.3, transparent: true, opacity: 0.72
+      });
+      const floorY = -4.45;
+      // 1.80m Pilot silhouette near nose gear
+      const pilotGrp = new THREE.Group();
+      pilotGrp.position.set(17.5, floorY, 6.2);
+      const pBody = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 1.15, 10), scaleBrassMat);
+      pBody.position.y = 0.88; pilotGrp.add(pBody);
+      const pHead = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 10), scaleBrassMat);
+      pHead.position.y = 1.62; pilotGrp.add(pHead);
+      scaleRefGroup.add(pilotGrp);
+
+      // 1.35m Child silhouette ("右右") beside pilot
+      const childGrp = new THREE.Group();
+      childGrp.position.set(19.2, floorY, 6.2);
+      const cBody = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.84, 10), scaleViridianMat);
+      cBody.position.y = 0.62; childGrp.add(cBody);
+      const cHead = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 10), scaleViridianMat);
+      cHead.position.y = 1.20; childGrp.add(cHead);
+      scaleRefGroup.add(childGrp);
+
+      // Concorde 61.66m x 25.60m bounding wingspan outline vs 28m x 15m standard basketball court outline
+      const mkRectLine = (cx, lenX, spanZ, y, hex) => {
+        const hx = lenX * 0.5, hz = spanZ * 0.5;
+        const pts = [
+          new THREE.Vector3(cx - hx, y, -hz), new THREE.Vector3(cx + hx, y, -hz),
+          new THREE.Vector3(cx + hx, y, hz),  new THREE.Vector3(cx - hx, y, hz),
+          new THREE.Vector3(cx - hx, y, -hz)
+        ];
+        return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: hex, transparent: true, opacity: 0.75 }));
+      };
+      scaleRefGroup.add(mkRectLine(-0.5, 61.66, 25.60, floorY + 0.08, 0xD9A74A));
+      scaleRefGroup.add(mkRectLine(-2.0, 28.0, 15.0, floorY + 0.12, 0x2EC4A6));
+      concordeRoot.add(scaleRefGroup);
+    }
+    const scaleLabelsLayer = document.getElementById('v18-scale-labels');
+    const SCALE_TAG_DEFS = [
+      { label: '协和号翼展 25.6 m × 机身长 61.66 m', local: new THREE.Vector3(-4, -4.1, 13.4) },
+      { label: '标准篮球场对比 (28 m × 15 m)', local: new THREE.Vector3(-2, -4.1, -8.2) },
+      { label: '飞行员 1.80 m & 右右 1.35 m', local: new THREE.Vector3(18.3, -2.0, 6.2) }
+    ];
+    const scaleTagNodes = SCALE_TAG_DEFS.map(def => {
+      const el = document.createElement('div');
+      el.className = 'v18-scale-tag';
+      el.textContent = def.label;
+      if (scaleLabelsLayer) scaleLabelsLayer.appendChild(el);
+      return { def, el, v: new THREE.Vector3() };
+    });
+    function toggleScaleReference(forceState) {
+      const on = typeof forceState === 'boolean' ? forceState : !scaleRefGroup.visible;
+      scaleRefGroup.visible = on;
+      if (scaleLabelsLayer) scaleLabelsLayer.style.display = on ? 'block' : 'none';
+      const btn = document.getElementById('btn-scale-ref');
+      if (btn) { btn.classList.toggle('active', on); btn.setAttribute('aria-pressed', String(on)); }
+      if (on) flyTo([36, 22, 46], [0, -1.5, 0], 0.95);
+    }
+    const btnScaleRef = document.getElementById('btn-scale-ref');
+    if (btnScaleRef) btnScaleRef.addEventListener('click', () => toggleScaleReference());
+    function updateScaleLabels() {
+      if (!scaleRefGroup.visible || !scaleLabelsLayer) return;
+      const W = window.innerWidth, H = window.innerHeight;
+      concordeRoot.updateWorldMatrix(true, false);
+      scaleTagNodes.forEach(({ def, el, v }) => {
+        v.copy(def.local).applyMatrix4(concordeRoot.matrixWorld).project(camera);
+        if (v.z > 1 || v.z < -1) { el.style.opacity = '0'; return; }
+        el.style.opacity = '1';
+        el.style.left = ((v.x * 0.5 + 0.5) * W).toFixed(1) + 'px';
+        el.style.top = ((-v.y * 0.5 + 0.5) * H).toFixed(1) + 'px';
+      });
+    }
+
+    // 4. 60s Director Tour (Droop-snoot takeoff -> Supersonic Mach 1.0 Prandtl-Glauert burst -> Mach 2.04 cruise) with HUD Auto-Hide
+    let directorTourActive = false;
+    let directorTourT = 0;
+    const DIRECTOR_TOUR_DURATION = 60.0;
+    let lastTourStage = -1;
+    let cameraShockT = -1;
+    let targetFov = 42;
+    function startDirectorTour() {
+      if (directorTourActive) { stopDirectorTour(); return; }
+      directorTourActive = true;
+      directorTourT = 0;
+      lastTourStage = -1;
+      state.flightRunning = false;
+      state.camAnim = null;
+      setExplodeValue(0, true);
+      document.body.classList.add('director-tour-active');
+      const btn = document.getElementById('btn-director-tour');
+      if (btn) { btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true'); }
+      audio.playAfterburner();
+    }
+    function stopDirectorTour() {
+      if (!directorTourActive) return;
+      directorTourActive = false;
+      document.body.classList.remove('director-tour-active');
+      toggleCabinXray(false);
+      state.thermalMode = false;
+      state.afterburnerOn = false;
+      afterburnerPlumes.forEach(p => { p.visible = false; });
+      const btn = document.getElementById('btn-director-tour');
+      if (btn) { btn.classList.remove('active'); btn.setAttribute('aria-pressed', 'false'); }
+      applyEnvironment('stratosphere');
+      flyTo([36, 12, 38], [0, 1.2, 0], 1.0);
+    }
+    const btnTour = document.getElementById('btn-director-tour');
+    if (btnTour) btnTour.addEventListener('click', startDirectorTour);
+    const btnExitTour = document.getElementById('btn-exit-tour');
+    if (btnExitTour) btnExitTour.addEventListener('click', stopDirectorTour);
+
+    // 5. Adaptive Quality Engine (Rolling 30/60fps -> PixelRatio 1.0-2.0 + Particle Scaling) & visibilitychange
+    let isTabHidden = false;
+    let adaptivePixelRatio = Math.min(window.devicePixelRatio || 1, 2.0);
+    let adaptiveParticleScale = 1.0;
+    const fpsRing = [];
+    let fpsAccumTime = 0;
+    document.addEventListener('visibilitychange', () => {
+      isTabHidden = document.hidden;
+      if (!isTabHidden) clock.getDelta();
+    });
+    function updateAdaptiveQuality(dt) {
+      if (dt <= 0.0001) return;
+      fpsRing.push(1 / dt);
+      if (fpsRing.length > 30) fpsRing.shift();
+      fpsAccumTime += dt;
+      if (fpsAccumTime < 1.5 || fpsRing.length < 15) return;
+      fpsAccumTime = 0;
+      const avgFps = fpsRing.reduce((a, b) => a + b, 0) / fpsRing.length;
+      const maxDpr = Math.min(window.devicePixelRatio || 1, 2.0);
+      if (avgFps < 28 && adaptivePixelRatio > 1.0) {
+        adaptivePixelRatio = Math.max(1.0, +(adaptivePixelRatio - 0.25).toFixed(2));
+        adaptiveParticleScale = Math.max(0.45, adaptiveParticleScale - 0.2);
+        renderer.setPixelRatio(adaptivePixelRatio);
+      } else if (avgFps > 54 && adaptivePixelRatio < maxDpr) {
+        adaptivePixelRatio = Math.min(maxDpr, +(adaptivePixelRatio + 0.15).toFixed(2));
+        adaptiveParticleScale = Math.min(1.0, adaptiveParticleScale + 0.15);
+        renderer.setPixelRatio(adaptivePixelRatio);
+      }
+    }
+
     const clock = new THREE.Clock();
     const tmpV = new THREE.Vector3();
     let sonicBoomTriggered = false;
 
     function animate() {
       requestAnimationFrame(animate);
+      if (isTabHidden) return;
       const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.getElapsedTime();
+      updateAdaptiveQuality(dt);
+
+      // Smooth 100-seat narrow-fuselage cabin X-Ray cutaway damping
+      if (Math.abs(cabinXrayCurrent - cabinXrayTarget) > 0.002) {
+        cabinXrayCurrent += (cabinXrayTarget - cabinXrayCurrent) * Math.min(1, dt * 5.8);
+        const tr = cabinXrayCurrent > 0.02;
+        matUpperCabinShell.transparent = tr;
+        matUpperCabinShell.opacity = THREE.MathUtils.lerp(1.0, 0.14, cabinXrayCurrent);
+        matUpperCabinShell.depthWrite = !tr;
+        matUpperCabinShell.needsUpdate = true;
+        if (!tr && cabinXrayTarget < 0.01 && state.targetExplode <= 0.05 && !state.thermalMode) {
+          fuelSystemGroup.visible = false;
+        }
+      }
+
+      // 60s Director Tour Choreography (Droop-snoot takeoff -> Supersonic Mach 1.0 -> Mach 2.04 cruise)
+      targetFov = state.afterburnerOn ? 46 : 42;
+      if (directorTourActive) {
+        directorTourT += dt;
+        if (directorTourT >= DIRECTOR_TOUR_DURATION) {
+          stopDirectorTour();
+        } else {
+          const chEl = document.getElementById('v18-tour-chapter');
+          const fillEl = document.getElementById('v18-tour-fill');
+          const timeEl = document.getElementById('v18-tour-time');
+          if (fillEl) fillEl.style.width = ((directorTourT / DIRECTOR_TOUR_DURATION) * 100).toFixed(1) + '%';
+          if (timeEl) timeEl.textContent = `00:${String(Math.floor(directorTourT)).padStart(2, '0')} / 01:00`;
+          const dampK = 1 - Math.exp(-2.1 * dt);
+          if (directorTourT < 15) {
+            if (lastTourStage !== 0) {
+              lastTourStage = 0; applyEnvironment('golden'); state.noseTargetDeg = 12.5; state.gearDown = true;
+              state.afterburnerOn = true; afterburnerPlumes.forEach(p => { p.visible = true; });
+              landingGearGroup.visible = true; toggleCabinXray(false);
+              if (chEl) chEl.textContent = '影院巡航 · 01 下垂机鼻 12.5° 加力起飞';
+            }
+            const u = directorTourT / 15;
+            state.mach = 0.24 + u * 0.42; state.altKm = u * 3.8; state.noseTempC = 22 + u * 18;
+            if (u > 0.55) { state.noseTargetDeg = 5; state.gearDown = false; landingGearGroup.visible = false; }
+            camera.position.lerp(new THREE.Vector3(34 - u * 10, 6 + u * 5, 28 + u * 10), dampK);
+            controls.target.lerp(new THREE.Vector3(6 * (1 - u), 1.0, 0), dampK);
+            targetFov = 45;
+          } else if (directorTourT < 30) {
+            if (lastTourStage !== 1) {
+              lastTourStage = 1; applyEnvironment('stratosphere'); state.noseTargetDeg = 0; state.gearDown = false;
+              landingGearGroup.visible = false; state.afterburnerOn = true; sonicBoomTriggered = false;
+              afterburnerPlumes.forEach(p => { p.visible = true; });
+              if (chEl) chEl.textContent = '影院巡航 · 02 突破音障 Mach 1.00 音爆云锥';
+            }
+            const u = (directorTourT - 15) / 15;
+            state.mach = 0.68 + u * 0.78; state.altKm = 3.8 + u * 9.8; state.noseTempC = 40 + u * 50;
+            if (state.mach >= 0.98 && !sonicBoomTriggered) {
+              sonicBoomTriggered = true; cameraShockT = 0.0; audio.playSonicBoom();
+            }
+            camera.position.lerp(new THREE.Vector3(24 - u * 18, 9 + u * 4, 38 - u * 6), dampK);
+            controls.target.lerp(new THREE.Vector3(-4, 1.0, 0), dampK);
+            targetFov = 48;
+          } else if (directorTourT < 46) {
+            if (lastTourStage !== 2) {
+              lastTourStage = 2; state.thermalMode = true; toggleCabinXray(true);
+              state.afterburnerOn = false; afterburnerPlumes.forEach(p => { p.visible = false; });
+              if (chEl) chEl.textContent = '影院巡航 · 03 2.04 马赫平流层巡航与客舱透视';
+            }
+            const u = (directorTourT - 30) / 16;
+            state.mach = 2.04; state.altKm = 18.3; state.noseTempC = 127;
+            camera.position.lerp(new THREE.Vector3(14 - u * 26, 13, 28), dampK);
+            controls.target.lerp(new THREE.Vector3(-4, 1.2, 0), dampK);
+            targetFov = 38;
+          } else {
+            if (lastTourStage !== 3) {
+              lastTourStage = 3; state.thermalMode = false; toggleCabinXray(false); applyEnvironment('golden');
+              if (chEl) chEl.textContent = '影院巡航 · 04 大西洋黄昏 360° 英雄环绕';
+            }
+            const u = (directorTourT - 46) / 14;
+            const ang = u * Math.PI * 1.35;
+            state.mach = 2.04; state.altKm = 18.3; state.noseTempC = 127;
+            camera.position.lerp(new THREE.Vector3(Math.cos(ang) * 44, 12 + Math.sin(u * Math.PI) * 6, Math.sin(ang) * 44), dampK);
+            controls.target.lerp(new THREE.Vector3(0, 1.2, 0), dampK);
+            targetFov = 42;
+          }
+        }
+      }
 
       // Smooth camera fly-to
       if (state.camAnim) {
@@ -4282,7 +4992,10 @@
       nacelleCovers.forEach(c => { c.position.y = -0.635 - state.explode * 1.15; });
 
       // Flight Mission Sequence (Level 5)
-      if (state.flightRunning) {
+      if (directorTourActive) {
+        // Driven by 60s Director Tour
+        concordeRoot.position.y = 1.8 + Math.sin(t * 0.9) * 0.18;
+      } else if (state.flightRunning) {
         state.flightT = (state.flightT + dt * 0.048) % 1.0;
         const ft = state.flightT;
         let phaseLabel = '';
@@ -4307,6 +5020,7 @@
           concordeRoot.rotation.z = THREE.MathUtils.degToRad(7 * (1 - sub));
           if (state.mach >= 0.98 && !sonicBoomTriggered) {
             sonicBoomTriggered = true;
+            cameraShockT = 0.0;
             audio.playSonicBoom();
           }
         } else if (ft < 0.72) {
@@ -4365,13 +5079,25 @@
         }
       }
 
-      // Sonic Boom Cone pulse near Mach 0.95 – 1.15
+      // [V18.0 STEP 3] Prandtl-Glauert Vapor Cone Condensation Burst + Camera Shock Impulse near Mach 1.0
       const boomStrength = (state.mach >= 0.92 && state.mach <= 1.22)
-        ? Math.sin(((state.mach - 0.92) / 0.30) * Math.PI) * 0.42 : 0.0;
+        ? Math.sin(((state.mach - 0.92) / 0.30) * Math.PI) * 0.46 : 0.0;
       sonicBoomCone.material.opacity = boomStrength;
+      pgInnerMat.opacity = boomStrength * 1.15;
+      pgDiscMat.opacity = boomStrength * 0.95;
       if (boomStrength > 0.01) {
-        const s = 0.92 + Math.sin(t * 14) * 0.04;
+        const s = 0.92 + Math.sin(t * 16) * 0.05;
         sonicBoomCone.scale.set(1, s, s);
+        pgVaporGroup.scale.set(0.95 + boomStrength * 0.45, s * 1.06, s * 1.06);
+        pgShockRing.rotation.z = t * 4.5;
+      }
+      if (cameraShockT >= 0) {
+        cameraShockT += dt;
+        const shockEnv = Math.exp(-cameraShockT * 7.5);
+        camera.position.x += Math.sin(cameraShockT * 62) * shockEnv * 0.42;
+        camera.position.y += Math.cos(cameraShockT * 54) * shockEnv * 0.36;
+        targetFov += shockEnv * 4.5;
+        if (cameraShockT > 0.85) cameraShockT = -1;
       }
 
       // Wingtip Vortices on high-AoA approach
@@ -4396,7 +5122,13 @@
 
       // Variable-Geometry Intake Ramps, Bleed Doors, Clam-Shell Thrust Reversers & Afterburner Flicker
       const rampAngle = state.mach > 1.2 ? 0.30 : 0.07;
-      intakeRamps.forEach(r => { r.rotation.z += (rampAngle - r.rotation.z) * Math.min(1, dt * 4); });
+      const rampVib = state.afterburnerOn ? Math.sin(t * 48) * 0.008 : 0;
+      intakeRamps.forEach(r => {
+        r.rotation.z += (rampAngle + rampVib - r.rotation.z) * Math.min(1, dt * 4);
+        if (r.userData.rearRamp) {
+          r.userData.rearRamp.rotation.z += (-rampAngle * 0.55 - r.userData.rearRamp.rotation.z) * Math.min(1, dt * 4.5);
+        }
+      });
       const bleedAngle = state.mach < 0.65 ? -0.34 : 0.0;
       bleedDoors.forEach(b => { b.rotation.z += (bleedAngle - b.rotation.z) * Math.min(1, dt * 4); });
 
@@ -4424,9 +5156,14 @@
       // Drifting curved Earth cloud deck & high-altitude wisps
       earthUniforms.uTime.value = t;
       const cloudSpeed = state.env === 'runway' ? 0 : (14 + state.mach * 22);
-      for (const cm of cloudStreaks) {
-        cm.position.x -= dt * cloudSpeed;
-        if (cm.position.x < -210) cm.position.x = 210;
+      const activeClouds = Math.max(8, Math.floor(cloudStreaks.length * adaptiveParticleScale));
+      for (let ci = 0; ci < cloudStreaks.length; ci++) {
+        const cm = cloudStreaks[ci];
+        cm.visible = ci < activeClouds;
+        if (cm.visible) {
+          cm.position.x -= dt * cloudSpeed;
+          if (cm.position.x < -210) cm.position.x = 210;
+        }
       }
 
       // Live Telemetry Readouts
@@ -4449,15 +5186,28 @@
         const y = Math.max(82, Math.min(window.innerHeight - 105, (-tmpV.y * 0.5 + 0.5) * window.innerHeight));
         el.style.left = x + 'px';
         el.style.top = y + 'px';
-        el.style.opacity = String(Math.min(1, (state.explode - 0.16) * 3.0));
+        // V18.0 3D occlusion-fading for spatial annotations
+        const _wP = a.local.clone().applyMatrix4(a.part.matrixWorld);
+        const _toCam = camera.position.clone().sub(_wP).normalize();
+        const _rad = new THREE.Vector3(0, _wP.y - concordeRoot.position.y, _wP.z);
+        const occDot = _rad.lengthSq() > 0.05 ? _rad.normalize().dot(_toCam) : 1.0;
+        const occFade = THREE.MathUtils.clamp(0.25 + (occDot + 0.35) * 0.95, 0.24, 1.0);
+        el.style.opacity = String((Math.min(1, (state.explode - 0.16) * 3.0) * occFade).toFixed(2));
       });
 
+      if (Math.abs(camera.fov - targetFov) > 0.05) {
+        camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 3.6);
+        camera.updateProjectionMatrix();
+      }
+      updateStampPins();
+      updateScaleLabels();
       renderer.render(scene, camera);
     }
 
     // ==================== 12. QA DEBUG HOOK & BOOT ====================
     window.__CONCORDE_QA__ = {
-      version: '3.0-pbr-detail',
+      version: '18.0-cinema-flagship',
+      unlockExplorerStamp, getStamps: () => [...unlockedStamps], toggleCabinXray, toggleScaleReference, startDirectorTour, stopDirectorTour, getAdaptiveState: () => ({ adaptivePixelRatio, adaptiveParticleScale, isTabHidden }),
       setLevel, selectCameraShot, setDroopNose, toggleAfterburner, toggleThermalMode,
       setExplodeValue, applyEnvironment, startFlightMission, setPanelOpen, toggleCinema,
       setGearDown: (down) => { state.gearDown = Boolean(down); landingGearGroup.visible = state.gearDown; },
@@ -4508,6 +5258,7 @@
 
     // Fade out loader once first frame renders
     requestAnimationFrame(() => {
+      document.body.classList.add('v18-loaded');
       const ld = document.getElementById('loader');
       if (ld) {
         ld.style.opacity = '0';

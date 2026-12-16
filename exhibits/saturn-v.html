@@ -15,7 +15,7 @@
   <style>
     :root {
       /* V8.4 One Lineage, Dual Environments — Cardless Pure Optical Glass */
-      --bg-void: #0B0E0D;
+      --bg-void: #05080D;
       --glass-bg: rgba(20, 25, 24, 0.01);
       --glass-bg-elevated: rgba(20, 25, 24, 0.04);
       --glass-card: transparent;
@@ -1180,11 +1180,225 @@
     border: none !important;
     box-shadow: none !important;
   }
+
+    /* === V18.0 CINEMA FLAGSHIP EDITION — OPTICAL GLASS ADDITIONS === */
+    @keyframes v18BodyFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    html { background: #05080D; }
+    body {
+      background: #05080D;
+      animation: v18BodyFadeIn 0.45s ease forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body { animation: none; opacity: 1; }
+    }
+    #stamp-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 10px;
+      background: transparent;
+      border: 1px solid rgba(217, 167, 74, 0.36);
+      border-radius: 0;
+      color: var(--brass-bright);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    #stamp-counter:hover {
+      background: rgba(217, 167, 74, 0.14);
+      border-color: var(--brass-bright);
+    }
+    #stamp-counter.complete {
+      background: rgba(15, 92, 77, 0.22);
+      border-color: var(--viridian-bright);
+      border-bottom: 2px solid var(--viridian-bright);
+      color: var(--viridian-bright);
+    }
+    #stamp-toast {
+      position: fixed;
+      top: calc(74px + var(--safe-top, 0px));
+      left: 50%;
+      transform: translate(-50%, -18px);
+      z-index: 80;
+      min-width: 280px;
+      max-width: min(440px, calc(100vw - 24px));
+      padding: 12px 18px;
+      background: rgba(20, 25, 24, 0.04) !important;
+      backdrop-filter: blur(18px) saturate(1.15);
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
+      border: 1px solid rgba(217, 167, 74, 0.42);
+      border-top: 2px solid var(--brass-accent, #B48332);
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    #stamp-toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    .stamp-toast-ico {
+      width: 22px; height: 22px; flex-shrink: 0;
+      color: var(--brass-bright);
+    }
+    .stamp-toast-body { display: flex; flex-direction: column; gap: 2px; }
+    .stamp-toast-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--brass-bright);
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+    }
+    .stamp-toast-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+    }
+    #director-hud {
+      position: fixed;
+      bottom: calc(20px + var(--safe-bottom, 0px));
+      left: 50%;
+      transform: translate(-50%, 140%);
+      z-index: 85;
+      width: min(640px, calc(100vw - 24px));
+      padding: 12px 16px;
+      background: rgba(20, 25, 24, 0.03) !important;
+      backdrop-filter: blur(18px) saturate(1.15);
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
+      border: 1px solid rgba(243, 244, 242, 0.16);
+      border-top: 2px solid var(--viridian-bright);
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    body.director-tour-active #director-hud {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+    body.director-tour-active .top-bar,
+    body.director-tour-active .side-panel,
+    body.director-tour-active .bottom-hud-bar,
+    body.director-tour-active #inspector-card,
+    body.director-tour-active .cinema-exit-btn {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    .director-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .director-caption {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+    }
+    .director-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .director-time {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brass-bright);
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+    }
+    .director-exit-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      background: transparent;
+      border: 1px solid rgba(243, 244, 242, 0.24);
+      border-radius: 0 !important;
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+    }
+    .director-exit-btn:hover {
+      background: rgba(46, 196, 166, 0.14);
+      border-color: var(--viridian-bright);
+    }
+    .director-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(243, 244, 242, 0.16);
+      overflow: hidden;
+    }
+    .director-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--viridian-bright), var(--brass-bright));
+      transition: width 0.12s linear;
+    }
+    .dock-btn.v18-active {
+      background: rgba(15, 92, 77, 0.22) !important;
+      border-bottom: 2px solid var(--viridian-bright) !important;
+      color: var(--viridian-bright) !important;
+    }
+    .callout-tag {
+      transition: opacity 0.24s ease;
+    }
+    @media (max-width: 640px) {
+      #stamp-counter { padding: 0 7px; font-size: 12px; }
+    }
 </style>
+
 </head>
 <body>
   <div id="canvas-container"></div>
   <div id="hud-callouts"></div>
+  <div id="stamp-toast" role="status" aria-live="polite">
+    <svg class="stamp-toast-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <div class="stamp-toast-body">
+      <div class="stamp-toast-kicker" id="stamp-toast-kicker">EXPLORER STAMP UNLOCKED</div>
+      <div class="stamp-toast-title" id="stamp-toast-title">已解锁探索印章</div>
+    </div>
+  </div>
+  <div id="director-hud" aria-label="60秒影院巡航控制栏">
+    <div class="director-row">
+      <div class="director-caption" id="director-caption">影院巡航 · LC-39A 发射台晨光与 F-1 点火</div>
+      <div class="director-meta">
+        <span class="director-time" id="director-time">00:00 / 01:00</span>
+        <button type="button" class="director-exit-btn" id="btn-exit-director">
+          <svg class="ui-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <span>退出巡航</span>
+        </button>
+      </div>
+    </div>
+    <div class="director-track"><div class="director-fill" id="director-fill"></div></div>
+  </div>
 
   <button class="cinema-exit-btn" id="btn-exit-cinema" type="button" aria-label="退出纯净模式">
     <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
@@ -1206,7 +1420,7 @@
         <div class="brand-kicker">给右右的科普 · 登月史诗</div>
         <div class="brand-title-row">
           <div class="brand-title">Saturn V 土星五号</div>
-          <span class="brand-version">V6.1 BGM</span>
+          <span class="brand-version">V18.0 CINEMA</span>
         </div>
       </div>
     </div>
@@ -1221,6 +1435,10 @@
     </nav>
 
     <div class="top-tools glass-pill" role="toolbar" aria-label="视图与音效工具">
+      <button type="button" id="stamp-counter" title="探索印章进度：点击土星五号 3 处隐藏部件收集印章" aria-label="探索印章进度">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span id="stamp-count-text">0/3</span>
+      </button>
       <button class="tool-btn bgm-btn active" id="btn-bgm" type="button" title="开关阿波罗太空背景音乐 (BGM)" aria-label="关闭背景音乐" aria-pressed="true">
         <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         <span class="tool-kbd">BGM</span>
@@ -1282,6 +1500,22 @@
       <input type="range" id="explode-slider" min="0" max="100" value="0" aria-label="爆炸图展开比例" />
       <span id="explode-val" style="min-width:38px;color:var(--brass-bright);font-family:var(--font-mono);font-weight:700;font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;">0%</span>
     </div>
+    <button class="dock-btn" id="btn-env-toggle" type="button" title="切换光影环境：发射台晨光 / 高空深空" aria-pressed="false">
+      <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <span id="env-toggle-label">发射台晨光</span>
+    </button>
+    <button class="dock-btn" id="btn-xray" type="button" title="S-IC/S-II/S-IVB 液氧液氢贮箱 X-Ray 透视剖切" aria-pressed="false">
+      <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+      <span>透视</span>
+    </button>
+    <button class="dock-btn" id="btn-scale-ref" type="button" title="1:1 真实尺度对照（自由女神像 93m 与儿童 1.25m）" aria-pressed="false">
+      <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6H3M21 18H3M7 6v4M12 6v6M17 6v4"/></svg>
+      <span>1:1 比例</span>
+    </button>
+    <button class="dock-btn" id="btn-director-tour" type="button" title="60 秒影院自动巡航（点火/分级/登月舱提取）" aria-pressed="false">
+      <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      <span>影院巡航</span>
+    </button>
     <button class="dock-btn" id="btn-reset-cam" type="button" title="复位当前镜头">
       <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
       <span>复位</span>
@@ -2032,8 +2266,45 @@
 
     const pmrem = new PMREMGeneratorSafe(renderer);
     function PMREMGeneratorSafe(r) { return new THREE.PMREMGenerator(r); }
-    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = 0.44; // Controlled metallic reflections without washing out shadows
+    let saturnEnvRT = null;
+    let envLightMode = 'dawn';
+    function buildSaturnIBL(mode) {
+      const iblScene = new THREE.Scene();
+      const skyGeo = new THREE.SphereGeometry(32, 24, 16);
+      const isDawn = mode === 'dawn' || mode === 'default';
+      const isMoon = mode === 'moon';
+      const topCol = isDawn ? new THREE.Color(0x1b3c6e) : isMoon ? new THREE.Color(0x020307) : new THREE.Color(0x030714);
+      const midCol = isDawn ? new THREE.Color(0xd99b66) : isMoon ? new THREE.Color(0x090b10) : new THREE.Color(0x133668);
+      const botCol = isDawn ? new THREE.Color(0x1c3148) : isMoon ? new THREE.Color(0x2d2f34) : new THREE.Color(0x081a38);
+      const skyMat = new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        uniforms: { uTop: { value: topCol }, uMid: { value: midCol }, uBot: { value: botCol } },
+        vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+        fragmentShader: 'uniform vec3 uTop,uMid,uBot; varying vec3 vP; void main(){ float h = vP.y; vec3 c = h > 0.0 ? mix(uMid, uTop, pow(h, 0.52)) : mix(uMid, uBot, pow(-h, 0.6)); gl_FragColor = vec4(c, 1.0); }'
+      });
+      iblScene.add(new THREE.Mesh(skyGeo, skyMat));
+      const sunOrb = new THREE.Mesh(
+        new THREE.SphereGeometry(isDawn ? 3.2 : 2.2, 16, 12),
+        new THREE.MeshBasicMaterial({ color: isDawn ? 0xffd29d : 0xfff8eb })
+      );
+      sunOrb.position.set(18, isDawn ? 12 : 20, 14);
+      iblScene.add(sunOrb);
+      const earthBounce = new THREE.Mesh(
+        new THREE.PlaneGeometry(26, 12),
+        new THREE.MeshBasicMaterial({ color: isDawn ? 0x6ba3d6 : 0x2a69b8, side: THREE.DoubleSide })
+      );
+      earthBounce.position.set(-18, -6, -12);
+      earthBounce.lookAt(0, 0, 0);
+      iblScene.add(earthBounce);
+      const rt = pmrem.fromScene(iblScene, 0.035);
+      skyGeo.dispose(); skyMat.dispose(); sunOrb.geometry.dispose(); sunOrb.material.dispose();
+      earthBounce.geometry.dispose(); earthBounce.material.dispose();
+      if (saturnEnvRT) saturnEnvRT.dispose();
+      saturnEnvRT = rt;
+      scene.environment = rt.texture;
+    }
+    buildSaturnIBL('dawn');
+    scene.environmentIntensity = 0.52;
 
     const composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
@@ -2092,6 +2363,7 @@
     scene.add(engineGlowLight);
 
     function setLightingProfile(mode) {
+      buildSaturnIBL(mode);
       if (mode === 'moon') {
         // Dramatic low-angle Apollo 11 Hasselblad raking sunlight + deep black shadows
         sunLight.position.set(118, 34, 72);
@@ -4469,12 +4741,18 @@
       }
     }
 
+    let xrayMode = false;
+    let xrayBlend = 0;
+    function syncHullXrayOpacity() {
+      const eff = Math.max(Math.min(explodeAmount * 1.35, 1), xrayBlend);
+      const hullOpacity = THREE.MathUtils.lerp(1.0, 0.15, eff);
+      hullMaterials.forEach(m => { m.opacity = hullOpacity; m.depthWrite = hullOpacity > 0.85; });
+    }
     function setExplode(val) {
       explodeAmount = val;
       document.getElementById('explode-slider').value = Math.round(val * 100);
       document.getElementById('explode-val').textContent = `${Math.round(val * 100)}%`;
-      const hullOpacity = THREE.MathUtils.lerp(1.0, 0.18, Math.min(val * 1.35, 1));
-      hullMaterials.forEach(m => { m.opacity = hullOpacity; m.depthWrite = hullOpacity > 0.85; });
+      syncHullXrayOpacity();
     }
 
     function resetRocketState() {
@@ -4887,8 +5165,11 @@
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
       const hits = raycaster.intersectObjects(rocketRoot.children, true);
-      const hit = hits.find(h => h.object.visible && h.object.userData.partKey);
+      const stampHit = hits.find(h => h.object.visible && h.object.userData.stampId);
+      const hit = stampHit || hits.find(h => h.object.visible && h.object.userData.partKey);
       if (hit) {
+        const sId = hit.object.userData.stampId || PART_TO_STAMP[hit.object.userData.partKey];
+        if (sId) unlockStamp(sId);
         const info = PART_INFO[hit.object.userData.partKey];
         if (info) {
           sfx.playClick(740);
@@ -5011,6 +5292,8 @@
       if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
       if (e.key === 'h' || e.key === 'H') {
         toggleCinemaMode();
+      } else if (e.key === 'Escape' && directorActive) {
+        stopDirectorTour();
       } else if (e.key === 'Escape' && document.body.classList.contains('cinema-mode')) {
         toggleCinemaMode(false);
       }
@@ -5027,10 +5310,497 @@
     // =========================================================================
     // 11. CINEMA-SMOOTH ANIMATION LOOP
     // =========================================================================
+
+    // =========================================================================
+    // V18.0 CINEMA FLAGSHIP UPGRADES: 2048px ASYNC PBR (CORRUGATED SKIN, SOFI
+    // FOAM, NASA ROLL PATTERNS, F-1 REGEN NOZZLES), SCALE REF, EXPLORER STAMPS,
+    // 60s DIRECTOR TOUR & ADAPTIVE QUALITY ENGINE
+    // =========================================================================
+
+    // [V18-1] Async Chunked 2048px Multi-Channel PBR Upgrade
+    function scheduleAsyncSaturnPBR2048() {
+      // Chunk 1: 2048px Corrugated Interstage Aluminum Skin Bump + Roughness
+      setTimeout(() => {
+        const sz = 2048;
+        const cB = document.createElement('canvas'); cB.width = cB.height = sz;
+        const ctxB = cB.getContext('2d');
+        const cR = document.createElement('canvas'); cR.width = cR.height = sz;
+        const ctxR = cR.getContext('2d');
+        ctxB.fillStyle = '#808080'; ctxB.fillRect(0, 0, sz, sz);
+        ctxR.fillStyle = '#8a8a8a'; ctxR.fillRect(0, 0, sz, sz);
+        for (let x = 0; x < sz; x += 16) {
+          ctxB.fillStyle = '#dadada'; ctxB.fillRect(x, 0, 6, sz);
+          ctxB.fillStyle = '#323232'; ctxB.fillRect(x + 6, 0, 4, sz);
+          ctxR.fillStyle = '#6e6e6e'; ctxR.fillRect(x, 0, 6, sz);
+          ctxR.fillStyle = '#b4b4b4'; ctxR.fillRect(x + 6, 0, 4, sz);
+        }
+        for (let y = 0; y < sz; y += 256) {
+          ctxB.fillStyle = '#1f1f1f'; ctxB.fillRect(0, y, sz, 6);
+          ctxB.fillStyle = '#ededed'; ctxB.fillRect(0, y + 6, sz, 4);
+        }
+        const bumpTex = new THREE.CanvasTexture(cB); bumpTex.wrapS = bumpTex.wrapT = THREE.RepeatWrapping; bumpTex.repeat.set(4, 2);
+        const roughTex = new THREE.CanvasTexture(cR); roughTex.wrapS = roughTex.wrapT = THREE.RepeatWrapping; roughTex.repeat.set(4, 2);
+        const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        bumpTex.anisotropy = roughTex.anisotropy = maxAniso;
+        hullMaterials.forEach(m => {
+          m.bumpMap = bumpTex;
+          m.bumpScale = 0.032;
+          m.roughnessMap = roughTex;
+          m.needsUpdate = true;
+        });
+      }, 120);
+
+      // Chunk 2: 2048px Spray-On Foam Insulation (SOFI) + Crisp NASA Roll Pattern on S-IC / S-II / S-IVB
+      setTimeout(() => {
+        const w = 2048, h = 1024;
+        const cS1 = document.createElement('canvas'); cS1.width = w; cS1.height = h;
+        const ctx1 = cS1.getContext('2d');
+        ctx1.fillStyle = '#d4dae2'; ctx1.fillRect(0, 0, w, h);
+        // Crisp Saturn V S-IC Black/White Roll Pattern
+        ctx1.fillStyle = '#12161f';
+        ctx1.fillRect(0, h * 0.72, w, h * 0.28);
+        ctx1.fillRect(0, 0, w * 0.25, h * 0.32);
+        ctx1.fillRect(w * 0.50, 0, w * 0.25, h * 0.32);
+        ctx1.fillRect(w * 0.25, h * 0.32, w * 0.25, h * 0.40);
+        ctx1.fillRect(w * 0.75, h * 0.32, w * 0.25, h * 0.40);
+        // Red USA Markings
+        ctx1.fillStyle = '#b91c1c';
+        ctx1.font = '800 132px "Helvetica Neue", Arial, sans-serif';
+        ctx1.textAlign = 'center'; ctx1.textBaseline = 'middle';
+        [w * 0.125, w * 0.375, w * 0.625, w * 0.875].forEach(cx => {
+          ctx1.fillText('U', cx, h * 0.42);
+          ctx1.fillText('S', cx, h * 0.54);
+          ctx1.fillText('A', cx, h * 0.66);
+        });
+        // Subtle cryogenic frost & panel weld lines
+        ctx1.strokeStyle = 'rgba(20, 26, 36, 0.22)'; ctx1.lineWidth = 3;
+        for (let y = 128; y < h; y += 128) { ctx1.beginPath(); ctx1.moveTo(0, y); ctx1.lineTo(w, y); ctx1.stroke(); }
+        const texS1 = new THREE.CanvasTexture(cS1);
+        texS1.colorSpace = THREE.SRGBColorSpace;
+        texS1.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        if (typeof s1Hull !== 'undefined' && s1Hull.material) {
+          s1Hull.material.map = texS1;
+          s1Hull.material.needsUpdate = true;
+        }
+      }, 210);
+
+      // Chunk 3: 2048px Spray-On Foam Insulation (SOFI) texture on S-IVB interstage taper
+      setTimeout(() => {
+        const sz = 2048;
+        const cF = document.createElement('canvas'); cF.width = cF.height = sz;
+        const ctxF = cF.getContext('2d');
+        const g = ctxF.createLinearGradient(0, 0, 0, sz);
+        g.addColorStop(0, '#c8cdd6'); g.addColorStop(0.55, '#d1d6df'); g.addColorStop(0.65, '#8f582a'); g.addColorStop(1, '#141923');
+        ctxF.fillStyle = g; ctxF.fillRect(0, 0, sz, sz);
+        for (let i = 0; i < 16000; i++) {
+          const x = Math.random() * sz, y = sz * 0.58 + Math.random() * sz * 0.40;
+          const r = 2 + Math.random() * 6;
+          ctxF.fillStyle = i % 3 === 0 ? 'rgba(196,128,64,0.22)' : 'rgba(42,24,10,0.22)';
+          ctxF.fillRect(x, y, r, r);
+        }
+        const sofiTex = new THREE.CanvasTexture(cF); sofiTex.colorSpace = THREE.SRGBColorSpace;
+        if (typeof s3Taper !== 'undefined' && s3Taper.material) {
+          s3Taper.material.map = sofiTex;
+          s3Taper.material.roughness = 0.78;
+          s3Taper.material.needsUpdate = true;
+        }
+      }, 300);
+
+      // Chunk 4: 2048px F-1 Engine Regenerative Cooling Tubes & Ablative Nozzle PBR
+      setTimeout(() => {
+        const sz = 2048;
+        const cA = document.createElement('canvas'); cA.width = cA.height = sz;
+        const ctxA = cA.getContext('2d');
+        const cB = document.createElement('canvas'); cB.width = cB.height = sz;
+        const ctxB = cB.getContext('2d');
+        const grad = ctxA.createLinearGradient(0, 0, 0, sz);
+        grad.addColorStop(0, '#3a4250'); grad.addColorStop(0.42, '#2a303b');
+        grad.addColorStop(0.46, '#525b6a'); grad.addColorStop(0.52, '#22262e');
+        grad.addColorStop(1, '#121419');
+        ctxA.fillStyle = grad; ctxA.fillRect(0, 0, sz, sz);
+        ctxB.fillStyle = '#808080'; ctxB.fillRect(0, 0, sz, sz);
+        // 178 Fine Vertical Regenerative Cooling Tubes
+        for (let x = 0; x < sz; x += 10) {
+          ctxA.fillStyle = 'rgba(205,215,230,0.14)'; ctxA.fillRect(x, 0, 4, sz * 0.48);
+          ctxB.fillStyle = '#e8e8e8'; ctxB.fillRect(x, 0, 5, sz * 0.48);
+          ctxB.fillStyle = '#242424'; ctxB.fillRect(x + 5, 0, 3, sz * 0.48);
+        }
+        // Horizontal stiffening bands & ablative char rings
+        [sz * 0.22, sz * 0.46, sz * 0.68, sz * 0.88].forEach(ry => {
+          ctxA.fillStyle = 'rgba(180,192,208,0.22)'; ctxA.fillRect(0, ry, sz, 18);
+          ctxB.fillStyle = '#ffffff'; ctxB.fillRect(0, ry, sz, 18);
+        });
+        const f1Map = new THREE.CanvasTexture(cA); f1Map.colorSpace = THREE.SRGBColorSpace;
+        const f1Bump = new THREE.CanvasTexture(cB);
+        const f1Mat2048 = new THREE.MeshStandardMaterial({
+          map: f1Map, bumpMap: f1Bump, bumpScale: 0.06,
+          metalness: 0.84, roughness: 0.44
+        });
+        f1Nozzles.forEach(eng => {
+          eng.traverse(ch => {
+            if (ch.isMesh && ch.material === matMetalDark) {
+              ch.material = f1Mat2048;
+            }
+          });
+        });
+      }, 390);
+    }
+    scheduleAsyncSaturnPBR2048();
+
+    // [V18-2] 1:1 Scale Reference Group (110.6m Saturn V vs 93m Statue of Liberty + 1.25m Child Silhouette)
+    const scaleRefGroup = new THREE.Group();
+    scaleRefGroup.position.set(-22, 0, 8);
+    scaleRefGroup.visible = false;
+    (function buildSaturnScaleRef() {
+      const matLiberty = new THREE.MeshStandardMaterial({ color: 0x2ec4a6, emissive: 0x0f5c4d, emissiveIntensity: 0.35, roughness: 0.55, metalness: 0.3, transparent: true, opacity: 0.86 });
+      const matPedestal = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.72, metalness: 0.15, transparent: true, opacity: 0.82 });
+      const matChild = new THREE.MeshStandardMaterial({ color: 0xd9a74a, emissive: 0xb48332, emissiveIntensity: 0.65, roughness: 0.4, metalness: 0.2 });
+      // Pedestal (47m)
+      const pedBase = new THREE.Mesh(new THREE.BoxGeometry(14, 16, 14), matPedestal);
+      pedBase.position.y = 8; scaleRefGroup.add(pedBase);
+      const pedShaft = new THREE.Mesh(new THREE.BoxGeometry(9.2, 31, 9.2), matPedestal);
+      pedShaft.position.y = 31.5; scaleRefGroup.add(pedShaft);
+      // Statue of Liberty body (46m -> total 93m)
+      const robe = new THREE.Mesh(new THREE.ConeGeometry(4.4, 34, 10), matLiberty);
+      robe.position.y = 64; scaleRefGroup.add(robe);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(2.1, 14, 12), matLiberty);
+      head.position.y = 82.5; scaleRefGroup.add(head);
+      const crown = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 2.1, 1.2, 7), matLiberty);
+      crown.position.y = 84.4; scaleRefGroup.add(crown);
+      const torchArm = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.95, 11.5, 8), matLiberty);
+      torchArm.position.set(2.8, 86.2, 0); torchArm.rotation.z = -0.18; scaleRefGroup.add(torchArm);
+      const torchFlame = new THREE.Mesh(new THREE.SphereGeometry(1.15, 10, 8), matChild);
+      torchFlame.position.set(3.8, 92.6, 0); scaleRefGroup.add(torchFlame);
+      // 1.25m Child Silhouette ("右右") standing beside the pedestal base
+      const childBody = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.72, 4, 8), matChild);
+      childBody.position.set(10.5, 0.62, 2.0); scaleRefGroup.add(childBody);
+      const childRing = new THREE.Mesh(new THREE.RingGeometry(0.6, 1.1, 24), new THREE.MeshBasicMaterial({ color: 0xd9a74a, side: THREE.DoubleSide }));
+      childRing.rotation.x = -Math.PI / 2; childRing.position.set(10.5, 0.08, 2.0); scaleRefGroup.add(childRing);
+      // 110.6m Brass Height Ruler Pole
+      const poleMat = new THREE.MeshStandardMaterial({ color: 0xd9a74a, emissive: 0xb48332, emissiveIntensity: 0.45, metalness: 0.85, roughness: 0.25 });
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 110.6, 10), poleMat);
+      pole.position.set(9.5, 55.3, 0); scaleRefGroup.add(pole);
+      [1.25, 93.0, 110.6].forEach(h => {
+        const tick = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.25, 0.25), poleMat);
+        tick.position.set(7.6, h, 0); scaleRefGroup.add(tick);
+      });
+      // Label sprite
+      const c = document.createElement('canvas'); c.width = 512; c.height = 192;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = 'rgba(10, 14, 18, 0.76)'; ctx.fillRect(0, 0, 512, 192);
+      ctx.strokeStyle = '#D9A74A'; ctx.lineWidth = 4; ctx.strokeRect(2, 2, 508, 188);
+      ctx.fillStyle = '#D9A74A'; ctx.font = '700 26px monospace'; ctx.fillText('1:1 SCALE REFERENCE', 24, 44);
+      ctx.fillStyle = '#F3F4F2'; ctx.font = '600 25px sans-serif'; ctx.fillText('Saturn V 土星五号: 110.6 m', 24, 90);
+      ctx.fillStyle = '#2EC4A6'; ctx.fillText('自由女神像(含基座): 93.0 m', 24, 130);
+      ctx.fillStyle = '#D9A74A'; ctx.fillText('右右小朋友: 1.25 m (约 1/88)', 24, 170);
+      const spTex = new THREE.CanvasTexture(c); spTex.colorSpace = THREE.SRGBColorSpace;
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: spTex, transparent: true, depthTest: false }));
+      sp.scale.set(24, 9, 1);
+      sp.position.set(0, 102, 0);
+      scaleRefGroup.add(sp);
+    })();
+    scene.add(scaleRefGroup);
+
+    // [V18-3] Explorer Stamps System (localStorage 'youyou_museum_stamps_v18', exhibitId 'saturn-v')
+    const STAMP_STORAGE_KEY = 'youyou_museum_stamps_v18';
+    const EXHIBIT_STAMP_ID = 'saturn-v';
+    const STAMP_CATALOG = {
+      'launch-escape-tower': { name: '逃逸塔', desc: '650 kN 固体救生火箭，2 秒内拉走指令舱', partKey: 'les' },
+      'instrument-unit': { name: '仪器单元', desc: '仅 72 KB 内存的 IBM LVDC 飞控大脑，零失误导航 38 万公里', partKey: 'iu' },
+      'lunar-module': { name: '登月舱', desc: '人类首艘纯太空飞船“鹰号”，25 层镀金 Kapton 隔热箔', partKey: 'lm' }
+    };
+    const PART_TO_STAMP = { les: 'launch-escape-tower', iu: 'instrument-unit', lm: 'lunar-module' };
+
+    function loadMuseumStamps() {
+      try {
+        const raw = localStorage.getItem(STAMP_STORAGE_KEY);
+        const obj = raw ? JSON.parse(raw) : {};
+        return (obj && typeof obj === 'object') ? obj : {};
+      } catch (e) { return {}; }
+    }
+    function getExhibitStamps() {
+      const all = loadMuseumStamps();
+      const arr = Array.isArray(all[EXHIBIT_STAMP_ID]) ? all[EXHIBIT_STAMP_ID] : [];
+      return arr.filter(id => STAMP_CATALOG[id]);
+    }
+    let toastTimer = null;
+    function showStampToast(kicker, title) {
+      const toast = document.getElementById('stamp-toast');
+      const kEl = document.getElementById('stamp-toast-kicker');
+      const tEl = document.getElementById('stamp-toast-title');
+      if (!toast || !kEl || !tEl) return;
+      kEl.textContent = kicker;
+      tEl.textContent = title;
+      toast.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('visible'), 3600);
+    }
+    function updateStampCounterUI() {
+      const found = getExhibitStamps();
+      const txt = document.getElementById('stamp-count-text');
+      const btn = document.getElementById('stamp-counter');
+      if (txt) txt.textContent = `${found.length}/3`;
+      if (btn) btn.classList.toggle('complete', found.length >= 3);
+      stampHotspots.forEach(hs => {
+        const unlocked = found.includes(hs.userData.stampId);
+        hs.material.color.setHex(unlocked ? 0x2ec4a6 : 0xd9a74a);
+        hs.material.emissive.setHex(unlocked ? 0x0f5c4d : 0xb48332);
+      });
+    }
+    function unlockStamp(stampId) {
+      if (!STAMP_CATALOG[stampId]) return;
+      const all = loadMuseumStamps();
+      const cur = Array.isArray(all[EXHIBIT_STAMP_ID]) ? all[EXHIBIT_STAMP_ID].slice() : [];
+      const meta = STAMP_CATALOG[stampId];
+      if (!cur.includes(stampId)) {
+        cur.push(stampId);
+        all[EXHIBIT_STAMP_ID] = cur;
+        try { localStorage.setItem(STAMP_STORAGE_KEY, JSON.stringify(all)); } catch (e) {}
+        sfx.playClick(880);
+        setTimeout(() => sfx.playClick(1140), 90);
+        showStampToast(`EXPLORER STAMP ${cur.length}/3 · 探索印章已解锁`, `${meta.name} — ${meta.desc}`);
+      } else {
+        showStampToast(`STAMP COLLECTED · 已收集 (${cur.length}/3)`, `${meta.name} — ${meta.desc}`);
+      }
+      updateStampCounterUI();
+    }
+
+    // 3 Clickable 3D Pulsing Brass Easter Egg Hotspot Markers
+    const stampHotspots = [];
+    (function buildStampHotspots() {
+      const defs = [
+        { id: 'launch-escape-tower', parent: lesGroup, pos: [1.65, 5.2, 0.4] },
+        { id: 'instrument-unit', parent: iuGroup, pos: [3.85, 0.45, 0.8] },
+        { id: 'lunar-module', parent: lmGroup, pos: [3.65, 3.6, 1.2] }
+      ];
+      defs.forEach(d => {
+        const m = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.72, 0),
+          new THREE.MeshStandardMaterial({ color: 0xd9a74a, emissive: 0xb48332, emissiveIntensity: 1.2, metalness: 0.85, roughness: 0.22 })
+        );
+        m.position.set(...d.pos);
+        m.userData.stampId = d.id;
+        m.userData.partKey = STAMP_CATALOG[d.id].partKey;
+        m.userData.baseY = d.pos[1];
+        d.parent.add(m);
+        stampHotspots.push(m);
+      });
+    })();
+    updateStampCounterUI();
+
+    document.getElementById('stamp-counter')?.addEventListener('click', () => {
+      sfx.playClick(660);
+      const found = getExhibitStamps();
+      const missing = Object.keys(STAMP_CATALOG).filter(k => !found.includes(k)).map(k => STAMP_CATALOG[k].name);
+      if (missing.length === 0) {
+        showStampToast('SATURN V · 全部印章已集齐 (3/3)', '逃逸塔 · 仪器单元 · 登月舱');
+      } else {
+        showStampToast(`探索印章进度 (${found.length}/3) · 点击 3D 黄铜菱标`, `待发现：${missing.join(' / ')}`);
+      }
+    });
+
+    // [V18-4] Bottom Dock Controls: Time-of-Day/Env Toggle, X-Ray Cutaway, 1:1 Scale Ref, 60s Director Tour
+    const btnEnvToggle = document.getElementById('btn-env-toggle');
+    const envToggleLabel = document.getElementById('env-toggle-label');
+    if (btnEnvToggle) {
+      btnEnvToggle.addEventListener('click', () => {
+        sfx.playClick(640);
+        envLightMode = (envLightMode === 'dawn') ? 'space' : 'dawn';
+        const isSpace = envLightMode === 'space';
+        btnEnvToggle.classList.toggle('v18-active', isSpace);
+        btnEnvToggle.setAttribute('aria-pressed', String(isSpace));
+        if (envToggleLabel) envToggleLabel.textContent = isSpace ? '高空深空' : '发射台晨光';
+        if (isSpace) {
+          scene.background.setHex(0x03050c);
+          setLightingProfile('space');
+        } else {
+          scene.background.setHex(0x0c1b30);
+          setLightingProfile('default');
+        }
+      });
+    }
+
+    const btnXray = document.getElementById('btn-xray');
+    if (btnXray) {
+      btnXray.addEventListener('click', () => {
+        sfx.playClick(660);
+        xrayMode = !xrayMode;
+        btnXray.classList.toggle('v18-active', xrayMode);
+        btnXray.setAttribute('aria-pressed', String(xrayMode));
+        if (xrayMode) {
+          focusCamera([64, 54, 96], [0, 48, 0], 1.5);
+        }
+      });
+    }
+
+    const btnScaleRef = document.getElementById('btn-scale-ref');
+    if (btnScaleRef) {
+      btnScaleRef.addEventListener('click', () => {
+        sfx.playClick(640);
+        scaleRefGroup.visible = !scaleRefGroup.visible;
+        btnScaleRef.classList.toggle('v18-active', scaleRefGroup.visible);
+        btnScaleRef.setAttribute('aria-pressed', String(scaleRefGroup.visible));
+        if (scaleRefGroup.visible) {
+          focusCamera([42, 56, 152], [-8, 52, 0], 1.5);
+        }
+      });
+    }
+
+    // [V18-5] 60-Second Director Tour ("影院巡航")
+    let directorActive = false;
+    let directorTime = 0;
+    const DIRECTOR_DURATION = 60.0;
+    let directorSavedState = null;
+    let directorPhase = -1;
+
+    function startDirectorTour() {
+      if (directorActive) { stopDirectorTour(); return; }
+      directorSavedState = {
+        level: currentLevel, explode: explodeAmount, xray: xrayMode,
+        pos: camera.position.clone(), target: controls.target.clone()
+      };
+      directorActive = true;
+      directorTime = 0;
+      directorPhase = -1;
+      camAnim = null;
+      document.body.classList.add('director-tour-active');
+      document.getElementById('btn-director-tour')?.classList.add('v18-active');
+      document.getElementById('btn-director-tour')?.setAttribute('aria-pressed', 'true');
+    }
+    function stopDirectorTour() {
+      if (!directorActive) return;
+      directorActive = false;
+      directorPhase = -1;
+      document.body.classList.remove('director-tour-active');
+      document.getElementById('btn-director-tour')?.classList.remove('v18-active');
+      document.getElementById('btn-director-tour')?.setAttribute('aria-pressed', 'false');
+      if (directorSavedState) {
+        xrayMode = directorSavedState.xray;
+        btnXray?.classList.toggle('v18-active', xrayMode);
+        loadLevel(directorSavedState.level);
+        setExplode(directorSavedState.explode);
+        focusCamera([directorSavedState.pos.x, directorSavedState.pos.y, directorSavedState.pos.z], [directorSavedState.target.x, directorSavedState.target.y, directorSavedState.target.z], 1.2);
+      }
+    }
+    document.getElementById('btn-director-tour')?.addEventListener('click', () => { sfx.playClick(700); startDirectorTour(); });
+    document.getElementById('btn-exit-director')?.addEventListener('click', () => { sfx.playClick(580); stopDirectorTour(); });
+
+    const _dtPosA = new THREE.Vector3(), _dtPosB = new THREE.Vector3(), _dtTgtA = new THREE.Vector3(), _dtTgtB = new THREE.Vector3();
+    function updateDirectorTour(dt) {
+      if (!directorActive) return;
+      directorTime += dt;
+      if (directorTime >= DIRECTOR_DURATION) { stopDirectorTour(); return; }
+      const p = directorTime / DIRECTOR_DURATION;
+      const fillEl = document.getElementById('director-fill');
+      const timeEl = document.getElementById('director-time');
+      const capEl = document.getElementById('director-caption');
+      if (fillEl) fillEl.style.width = `${(p * 100).toFixed(1)}%`;
+      if (timeEl) timeEl.textContent = `00:${String(Math.floor(directorTime)).padStart(2, '0')} / 01:00`;
+
+      if (directorTime < 15) {
+        if (directorPhase !== 0) {
+          directorPhase = 0;
+          loadLevel(2);
+          xrayMode = false;
+          isFiring = true; fireTimer = 0; fuelPercent = 100;
+          flamePoints.visible = true; steamWallGroup.visible = true;
+          f1Plumes.forEach(pl => { pl.visible = true; });
+          sfx.setRumble(true);
+        }
+        const k = easeInOutQuint(directorTime / 15);
+        if (capEl) capEl.textContent = '01 / 04 · LC-39A 发射台晨光 · 5× F-1 巨兽点火与导流槽水雾';
+        _dtPosA.set(42, 12, 48); _dtPosB.set(66, 36, 86);
+        _dtTgtA.set(0, 8, 0); _dtTgtB.set(0, 28, 0);
+        camera.position.lerpVectors(_dtPosA, _dtPosB, k);
+        controls.target.lerpVectors(_dtTgtA, _dtTgtB, k);
+      } else if (directorTime < 30) {
+        if (directorPhase !== 1) {
+          directorPhase = 1;
+          isFiring = false; sfx.setRumble(false); flamePoints.visible = false; steamWallGroup.visible = false;
+          f1Plumes.forEach(pl => { pl.visible = false; });
+          loadLevel(1);
+          xrayMode = true;
+        }
+        const k = easeInOutQuint((directorTime - 15) / 15);
+        if (capEl) capEl.textContent = '02 / 04 · S-IC / S-II / S-IVB 液氧液氢贮箱 X-Ray 透视剖切';
+        _dtPosA.set(58, 28, 86); _dtPosB.set(52, 74, 82);
+        _dtTgtA.set(0, 26, 0); _dtTgtB.set(0, 68, 0);
+        camera.position.lerpVectors(_dtPosA, _dtPosB, k);
+        controls.target.lerpVectors(_dtTgtA, _dtTgtB, k);
+      } else if (directorTime < 45) {
+        if (directorPhase !== 2) {
+          directorPhase = 2;
+          xrayMode = false;
+          loadLevel(3);
+          stageStep = 2; sep2Timer = 0;
+          triggerSepBurst(42, 5.2);
+        }
+        const k = easeInOutQuint((directorTime - 30) / 15);
+        if (directorTime > 38 && stageStep < 3) { stageStep = 3; triggerSepBurst(66.9, 5.0); }
+        if (capEl) capEl.textContent = '03 / 04 · 高空深空级间分离 · 逃逸塔抛离与 J-2 氢氧点火';
+        _dtPosA.set(66, 54, 96); _dtPosB.set(54, 78, 84);
+        _dtTgtA.set(0, 52, 0); _dtTgtB.set(0, 74, 0);
+        camera.position.lerpVectors(_dtPosA, _dtPosB, k);
+        controls.target.lerpVectors(_dtTgtA, _dtTgtB, k);
+      } else {
+        if (directorPhase !== 3) {
+          directorPhase = 3;
+          loadLevel(4);
+          dockStep = 2;
+        }
+        const k = easeInOutQuint((directorTime - 45) / 15);
+        if (directorTime > 53) dockStep = 3;
+        if (capEl) capEl.textContent = '04 / 04 · SLA 花苞展开 · 180° 太空对接与鹰号登月舱提取';
+        _dtPosA.set(22, 96, 28); _dtPosB.set(-20, 104, 30);
+        _dtTgtA.set(0, 94, 0); _dtTgtB.set(0, 96, 0);
+        camera.position.lerpVectors(_dtPosA, _dtPosB, k);
+        controls.target.lerpVectors(_dtTgtA, _dtTgtB, k);
+      }
+    }
+
+    // [V18-6] Adaptive Quality Engine (Rolling FPS Monitor + Visibility Pause/Resume)
+    let rafId = null;
+    let isTabPaused = false;
+    const fpsRing = [];
+    let currentDpr = Math.min(window.devicePixelRatio || 1, 2.0);
+    let adaptiveParticleScale = 1.0;
+    function updateAdaptiveQuality(rawDt) {
+      if (rawDt <= 0 || rawDt > 0.5) return;
+      fpsRing.push(1 / rawDt);
+      if (fpsRing.length < 45) return;
+      const avgFps = fpsRing.reduce((a, b) => a + b, 0) / fpsRing.length;
+      fpsRing.length = 0;
+      const maxDpr = Math.min(window.devicePixelRatio || 1, 2.0);
+      if (avgFps < 32 && currentDpr > 1.05) {
+        currentDpr = Math.max(1.0, +(currentDpr - 0.25).toFixed(2));
+        renderer.setPixelRatio(currentDpr);
+        adaptiveParticleScale = Math.max(0.55, adaptiveParticleScale - 0.15);
+        if (typeof flameGeo !== 'undefined') flameGeo.setDrawRange(0, Math.floor(flameCount * adaptiveParticleScale));
+      } else if (avgFps > 52 && currentDpr < maxDpr) {
+        currentDpr = Math.min(maxDpr, +(currentDpr + 0.15).toFixed(2));
+        renderer.setPixelRatio(currentDpr);
+        adaptiveParticleScale = Math.min(1.0, adaptiveParticleScale + 0.15);
+        if (typeof flameGeo !== 'undefined') flameGeo.setDrawRange(0, Math.floor(flameCount * adaptiveParticleScale));
+      }
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        isTabPaused = true;
+        if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+      } else {
+        isTabPaused = false;
+        clock.getDelta();
+        if (rafId === null) animate();
+      }
+    });
+
     const clock = new THREE.Clock();
 
+    const _occRay = new THREE.Raycaster();
+    const _occDir = new THREE.Vector3();
+    const _occWp = new THREE.Vector3();
     function updateCallouts() {
-      const showTags = explodeAmount > 0.14;
+      const showTags = !directorActive && (explodeAmount > 0.14 || xrayBlend > 0.25);
       const w = window.innerWidth, h = window.innerHeight;
       const panelVisible = !document.body.classList.contains('panel-collapsed') && !document.body.classList.contains('cinema-mode');
       const safeLeft = 115;
@@ -5057,9 +5827,16 @@
           }
         }
         placed.push({ x: sx, y: sy });
+        node.obj.getWorldPosition(_occWp); _occWp.add(node.offset);
+        const distToCam = camera.position.distanceTo(_occWp);
+        _occDir.subVectors(_occWp, camera.position).normalize();
+        _occRay.set(camera.position, _occDir);
+        const occHits = _occRay.intersectObjects([s1Hull, s2Hull, s3Hull], false);
+        const isOccluded = occHits.length > 0 && occHits[0].distance < distToCam - 2.0 && xrayBlend < 0.4;
+        const baseOp = Math.min(1, Math.max((explodeAmount - 0.14) * 3.2, xrayBlend * 1.4));
         node.el.style.left = `${sx}px`;
         node.el.style.top = `${sy}px`;
-        node.el.style.opacity = String(Math.min(1, (explodeAmount - 0.14) * 3.2));
+        node.el.style.opacity = String(isOccluded ? (baseOp * 0.28) : baseOp);
       });
     }
 
@@ -5128,9 +5905,41 @@
     }
 
     function animate() {
-      requestAnimationFrame(animate);
-      const dt = Math.min(clock.getDelta(), 0.05);
+      if (isTabPaused) return;
+      rafId = requestAnimationFrame(animate);
+      const rawDt = clock.getDelta();
+      updateAdaptiveQuality(rawDt);
+      const dt = Math.min(rawDt, 0.05);
       const elapsed = clock.getElapsedTime();
+
+      // Smooth S-IC / S-II / S-IVB LOX/LH2 Tank X-Ray Cutaway
+      const prevXray = xrayBlend;
+      xrayBlend = damp(xrayBlend, xrayMode ? 1.0 : 0.0, 4.2, dt);
+      if (Math.abs(xrayBlend - prevXray) > 0.001) syncHullXrayOpacity();
+
+      // Pulse 3D Explorer Stamp Hotspots
+      stampHotspots.forEach((hs, idx) => {
+        hs.rotation.y = elapsed * 1.5 + idx * 1.1;
+        hs.position.y = hs.userData.baseY + Math.sin(elapsed * 2.6 + idx * 1.4) * 0.16;
+      });
+
+      // 60s Director Tour Choreography
+      updateDirectorTour(dt);
+
+      // Dynamic FOV Widening on Liftoff + Selective Ignition Bloom + Low-Frequency Pre-Ignition Rumble Shake
+      const liftoffBoost = (currentLevel === 2 && isFiring) ? THREE.MathUtils.clamp(fireTimer / 5.5, 0, 1) : 0;
+      const targetFov = 38 + liftoffBoost * 10.0 + Math.sin(elapsed * 0.4) * 0.35;
+      if (Math.abs(camera.fov - targetFov) > 0.02) {
+        camera.fov = damp(camera.fov, targetFov, 2.8, dt);
+        camera.updateProjectionMatrix();
+      }
+      bloomPass.strength = damp(bloomPass.strength, (currentLevel === 2 && isFiring) ? 0.30 : 0.16, 3.5, dt);
+      if (currentLevel === 2 && isFiring && !camAnim && !directorActive) {
+        const rumbleRamp = THREE.MathUtils.clamp(fireTimer / 2.2, 0.25, 1.0);
+        const lowFreq = Math.sin(elapsed * 38) * 0.55 + Math.sin(elapsed * 86) * 0.30 + Math.cos(elapsed * 165) * 0.15;
+        camera.position.x += lowFreq * 0.085 * rumbleRamp;
+        camera.position.y += (Math.cos(elapsed * 42) * 0.6 + Math.sin(elapsed * 94) * 0.4) * 0.065 * rumbleRamp;
+      }
 
       if (camAnim) {
         camAnim.elapsed += dt;

@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>迪士尼探险号 Disney Adventure · 给右右的 3D 科学博物馆 V3.0</title>
+  <title>迪士尼探险号 Disney Adventure · 给右右的 3D 科学博物馆 V18.0</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F5C4D'/%3E%3Cpath d='M4 21h22l3-5H7l-3 5zm5-5V11h3v5m4 0V10h3v6m4 0V11h3v5' fill='none' stroke='%23D9A74A' stroke-width='1.8'/%3E%3C/svg%3E" />
   <meta name="color-scheme" content="dark" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,7 +15,7 @@
   <style>
     :root {
       /* V8.4 One Lineage, Dual Environments — Cardless Pure Optical Glass */
-      --bg-void: #0B0E0D;
+      --bg-void: #05080D;
       --glass-bg: rgba(20, 25, 24, 0.01);
       --glass-bg-elevated: rgba(20, 25, 24, 0.04);
       --glass-card: transparent;
@@ -66,7 +66,7 @@
       width: 100%;
       height: 100dvh;
       overflow: hidden;
-      background: var(--bg-void);
+      background: #05080D;
       color: var(--ink-primary);
       font-family: var(--font-sans);
       font-size: 14px;
@@ -664,7 +664,107 @@
     border: none !important;
     box-shadow: none !important;
   }
-</style>
+
+    /* ==================== V18.0 CINEMA FLAGSHIP ADDITIONS ==================== */
+    body { opacity: 1; transition: opacity 0.5s var(--ease-swiss); }
+    .callout-tag { transition: opacity 0.28s ease; }
+
+    #v18-toast {
+      position: fixed;
+      top: calc(74px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 95;
+      padding: 10px 18px;
+      background: rgba(20, 25, 24, 0.04);
+      backdrop-filter: blur(18px) saturate(1.15);
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
+      border: 1px solid rgba(243, 244, 242, 0.16);
+      border-left: 3px solid #D9A74A;
+      border-radius: 0;
+      color: #F3F4F2;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease-swiss), transform 0.3s var(--ease-swiss);
+      max-width: min(92vw, 500px);
+    }
+    #v18-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    #v18-toast .toast-badge {
+      color: #D9A74A;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+
+    .stamp-counter-btn {
+      color: #D9A74A !important;
+      border-color: rgba(217, 167, 74, 0.35) !important;
+    }
+    .stamp-counter-btn .stamp-num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    #tour-status-pill {
+      position: fixed;
+      bottom: calc(20px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 92;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 16px;
+      background: rgba(20, 25, 24, 0.04);
+      backdrop-filter: blur(18px) saturate(1.15);
+      -webkit-backdrop-filter: blur(18px) saturate(1.15);
+      border: 1px solid rgba(243, 244, 242, 0.16);
+      border-top: 2px solid #D9A74A;
+      border-radius: 0;
+      color: #F3F4F2;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      text-shadow: 0 1px 10px rgba(6, 8, 13, 0.88), 0 0 2px rgba(6, 8, 13, 0.95);
+    }
+    body.director-tour-active #tour-status-pill {
+      display: flex;
+    }
+    #tour-status-pill .tour-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #D9A74A;
+      animation: pulse-dot 1.2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+    #btn-stop-tour {
+      background: transparent;
+      border: 1px solid rgba(217, 167, 74, 0.5);
+      border-radius: 0;
+      color: #D9A74A;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      min-height: 28px;
+    }
+    #btn-stop-tour:hover { background: rgba(217, 167, 74, 0.16); }
+
+  </style>
 
   <script type="importmap">
   {
@@ -684,6 +784,8 @@
   <div id="canvas-wrap"></div>
   <div id="explode-annotations" aria-hidden="true"></div>
   <div id="toast-msg" role="status" aria-live="polite"></div>
+  <div id="v18-toast" role="status" aria-live="polite"><span class="toast-badge">STAMP</span><span id="v18-toast-text"></span></div>
+  <div id="tour-status-pill" aria-live="polite"><span class="tour-dot"></span><span id="tour-status-text">影院巡航 · 00:00 / 01:00</span><button type="button" id="btn-stop-tour">结束巡航</button></div>
 
   <button id="btn-exit-cinema" type="button" aria-label="退出影院模式">
     <svg class="ui-ico" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
@@ -708,7 +810,7 @@
             <path d="M2 20c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/>
           </svg>
         </div>
-        <div class="brand-title">迪士尼探险号 <span class="brand-tag">208,108 GT</span></div>
+        <div class="brand-title">迪士尼探险号 <span class="brand-tag">V18.0 · 208,108 GT</span></div>
       </div>
     </div>
 
@@ -721,6 +823,10 @@
     </nav>
 
     <div class="tool-group">
+      <button class="tool-btn stamp-counter-btn" type="button" id="btn-stamps-badge" title="探索印章进度（点击邮轮 3 处隐藏部件收集）" aria-label="探索印章进度" aria-pressed="false">
+        <svg class="ui-ico" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span class="stamp-num" id="stamp-count">0/3</span>
+      </button>
       <button class="tool-btn" type="button" id="btn-bgm" title="海洋航行钢琴环境 BGM" aria-label="海洋航行环境 BGM 开关" aria-pressed="false">
         <svg class="ui-ico" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
         <span>BGM</span>
@@ -750,9 +856,9 @@
     <div class="panel-env-header">
       <span class="panel-env-label">海空光影</span>
       <div class="env-bar" id="env-bar" aria-label="海空光影模式">
-        <button class="env-btn" type="button" data-env="day" aria-pressed="false">新加坡晴空</button>
+        <button class="env-btn" type="button" data-env="day" aria-pressed="false">蔚蓝晴空</button>
         <button class="env-btn active" type="button" data-env="golden" aria-pressed="true">马六甲日落</button>
-        <button class="env-btn" type="button" data-env="night" aria-pressed="false">海上星夜</button>
+        <button class="env-btn" type="button" data-env="night" aria-pressed="false">星空烟花灯光秀</button>
       </div>
     </div>
     <div class="side-panel-content" id="side-panel-content"></div>
@@ -789,6 +895,14 @@
         <span id="explode-val">0%</span>
       </div>
       <div class="dock-divider" aria-hidden="true"></div>
+      <button class="dock-btn" type="button" id="btn-scale-ref" title="1:1 真实比例对照（标准足球场 + 城市公交车）" aria-pressed="false">
+        <svg class="ui-ico-sm" viewBox="0 0 24 24"><path d="M2 12h20M6 8v8M12 9v6M18 8v8"/></svg>
+        <span>1:1比例</span>
+      </button>
+      <button class="dock-btn" type="button" id="btn-director-tour" title="60秒影院巡航自动运镜" aria-pressed="false">
+        <svg class="ui-ico-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span>影院巡航</span>
+      </button>
       <button class="dock-btn" type="button" id="btn-reset-cam" title="复位当前视角与爆炸状态">
         <svg class="ui-ico-sm" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
         <span>复位</span>
@@ -1752,14 +1866,18 @@
     const stars = new THREE.Points(starGeo, starMat);
     scene.add(stars);
 
-    // ==================== SHANDONG CV-17 GRADE GLSL PHYSICAL GERSTNER OCEAN (224x224) ====================
-    const oceanGeo = new THREE.PlaneGeometry(620, 620, 224, 224);
-    oceanGeo.rotateX(-Math.PI / 2);
+    // ==================== V18.0 ADAPTIVE LOD GLSL PHYSICAL GERSTNER OCEAN (224x224 / 128x128) ====================
+    const oceanGeoHi = new THREE.PlaneGeometry(620, 620, 224, 224);
+    oceanGeoHi.rotateX(-Math.PI / 2);
+    const oceanGeoLo = new THREE.PlaneGeometry(620, 620, 128, 128);
+    oceanGeoLo.rotateX(-Math.PI / 2);
+    const oceanGeo = oceanGeoHi;
     const oceanMat = new THREE.ShaderMaterial({
       uniforms: {
         uTime: { value: 0.0 },
         uCruiseSpeed: { value: 1.0 },
         uWakeIntensity: { value: 0.95 },
+        uNightGlow: { value: 0.20 },
         uSunDir: { value: new THREE.Vector3(70, 34, 44).normalize() },
         uSunColor: { value: new THREE.Color(0xffc98b) },
         uDeepColor: { value: new THREE.Color(0x041529) },
@@ -1832,6 +1950,7 @@
         uniform float uTime;
         uniform float uCruiseSpeed;
         uniform float uWakeIntensity;
+        uniform float uNightGlow;
         uniform vec3 uSunDir;
         uniform vec3 uSunColor;
         uniform vec3 uDeepColor;
@@ -1964,6 +2083,13 @@
             foam = max(foam, washMask * propTurbulence * uWakeIntensity * 0.85);
           }
 
+          // V18.0 Ocean Starlight & Warm Atrium Waterline Shimmer at Night
+          if (uNightGlow > 0.05) {
+            float starGlint = pow(max(0.0, sin(vWorldPos.x * 1.45 + uTime * 2.1) * cos(vWorldPos.z * 1.65 - uTime * 1.7)), 14.0);
+            float hullGlowBand = smoothstep(42.0, 26.0, abs(vWorldPos.x)) * smoothstep(22.0, 5.2, abs(vWorldPos.z));
+            col += vec3(0.85, 0.92, 1.0) * starGlint * uNightGlow * 0.38;
+            col += vec3(1.0, 0.74, 0.36) * hullGlowBand * uNightGlow * (0.14 + 0.10 * sin(vWorldPos.x * 0.8 + uTime * 1.8));
+          }
           vec3 foamCol = mix(vec3(0.76, 0.86, 0.92), vec3(0.97, 0.98, 1.0), clamp(dot(L, vec3(0.0, 1.0, 0.0)) + 0.35, 0.0, 1.0));
           col = mix(col, foamCol, clamp(foam * 0.88, 0.0, 0.88));
 
@@ -2052,8 +2178,9 @@
       color: 0xdfa944, roughness: 0.20, metalness: 0.90,
       polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2
     });
-    const matSteel = new THREE.MeshStandardMaterial({
-      color: 0xa4b2c2, roughness: 0.26, metalness: 0.86
+    const matSteel = new THREE.MeshPhysicalMaterial({
+      color: 0xb6c4d4, roughness: 0.19, metalness: 0.94,
+      clearcoat: 0.65, clearcoatRoughness: 0.14, envMapIntensity: 1.65
     });
     const matDarkSteel = new THREE.MeshStandardMaterial({
       color: 0x2b3645, roughness: 0.40, metalness: 0.78
@@ -2063,13 +2190,15 @@
       roughnessMap: funnelPBR.roughnessMap,
       bumpMap: funnelPBR.bumpMap,
       bumpScale: 0.055,
-      roughness: 0.88,
-      metalness: 0.32,
-      clearcoat: 0.45,
-      clearcoatRoughness: 0.22
+      roughness: 0.72,
+      metalness: 0.38,
+      clearcoat: 0.94,
+      clearcoatRoughness: 0.09,
+      envMapIntensity: 1.55
     });
     const matFunnelSolidRed = new THREE.MeshPhysicalMaterial({
-      color: 0xb0171f, roughness: 0.30, metalness: 0.28, clearcoat: 0.45, clearcoatRoughness: 0.20
+      color: 0xb51820, roughness: 0.24, metalness: 0.34,
+      clearcoat: 0.94, clearcoatRoughness: 0.09, envMapIntensity: 1.55
     });
     const matFunnelBlack = new THREE.MeshStandardMaterial({
       color: 0x12161e, roughness: 0.52, metalness: 0.42
@@ -2093,14 +2222,15 @@
       color: 0xffd79a, emissive: new THREE.Color(0xffb44c), emissiveIntensity: 1.15, roughness: 0.35
     });
     const matBalconyGlass = new THREE.MeshPhysicalMaterial({
-      color: 0x4ca8cf, roughness: 0.12, metalness: 0.35,
-      clearcoat: 0.9, clearcoatRoughness: 0.08,
-      transparent: true, opacity: 0.48, depthWrite: false,
+      color: 0x58b6dc, roughness: 0.06, metalness: 0.44,
+      clearcoat: 1.0, clearcoatRoughness: 0.04, reflectivity: 1.0, envMapIntensity: 1.85,
+      transparent: true, opacity: 0.50, depthWrite: false,
       polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1
     });
     const matAtriumGlass = new THREE.MeshPhysicalMaterial({
-      color: 0x8ec5e8, roughness: 0.08, metalness: 0.20,
-      clearcoat: 0.85, transparent: true, opacity: 0.56, side: THREE.DoubleSide
+      color: 0x98cef0, roughness: 0.05, metalness: 0.28,
+      clearcoat: 1.0, clearcoatRoughness: 0.05, envMapIntensity: 1.75,
+      transparent: true, opacity: 0.56, side: THREE.DoubleSide
     });
     const matPool = new THREE.MeshStandardMaterial({
       map: poolTex, roughness: 0.10, metalness: 0.18,
@@ -2112,9 +2242,9 @@
       polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2
     });
     const matCoasterRed = new THREE.MeshPhysicalMaterial({
-      color: 0xb81d24, roughness: 0.22, metalness: 0.78,
-      clearcoat: 0.6, clearcoatRoughness: 0.15,
-      emissive: new THREE.Color(0x3a0508), emissiveIntensity: 0.16
+      color: 0xc21f27, roughness: 0.16, metalness: 0.86,
+      clearcoat: 0.92, clearcoatRoughness: 0.09, envMapIntensity: 1.65,
+      emissive: new THREE.Color(0x3a0508), emissiveIntensity: 0.18
     });
     const matArcCyan = new THREE.MeshStandardMaterial({
       color: 0x38bdf8, emissive: new THREE.Color(0x38bdf8), emissiveIntensity: 1.75, roughness: 0.15
@@ -2738,34 +2868,40 @@
       layerPublic.add(promRail);
     }
 
-    // 18 Recessed Sculpted Yellow-Orange Tender Lifeboats under Curved Steel Davits (Deck 6/7)
-    const matLifeboatHull = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.32, metalness: 0.14 });
-    const matLifeboatTop = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35, metalness: 0.10 });
+    // V18.0 Instanced 18 Tender Lifeboats + 36 Curved Steel Davits + 36 Steel Fall Wires
+    const matLifeboatHull = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.30, metalness: 0.16 });
+    const matLifeboatTop = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.34, metalness: 0.12 });
     const davitGeo = new THREE.BoxGeometry(0.11, 0.68, 0.38);
     const davitInst = new THREE.InstancedMesh(davitGeo, matSuperWhite, 36);
+    const lbHullInst = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.28, 1.48, 6, 12), matLifeboatHull, 18);
+    const lbTopInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1.15, 0.22, 0.42), matLifeboatTop, 18);
+    const lbWinInst = new THREE.InstancedMesh(new THREE.BoxGeometry(0.95, 0.08, 0.44), matBridgeGlass, 18);
+    const fallWireInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.016, 0.016, 0.46, 6), matSteel, 36);
     const dummyObj = new THREE.Object3D();
     let dIdx = 0;
+    let lbIdx = 0;
 
     for (const side of [-1, 1]) {
       for (let i = 0; i < 9; i++) {
         const lx = -16.8 + i * 3.85;
-        const lbGroup = new THREE.Group();
-        lbGroup.position.set(lx, 3.92, side * 4.28);
+        const lz = side * 4.28;
 
-        const hullB = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 1.48, 6, 12), matLifeboatHull);
-        hullB.rotation.z = Math.PI / 2;
-        hullB.scale.set(1, 0.85, 1.05);
-        lbGroup.add(hullB);
+        dummyObj.position.set(lx, 3.92, lz);
+        dummyObj.rotation.set(0, 0, Math.PI / 2);
+        dummyObj.scale.set(1, 0.85, 1.05);
+        dummyObj.updateMatrix();
+        lbHullInst.setMatrixAt(lbIdx, dummyObj.matrix);
 
-        const cabinTop = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.22, 0.42), matLifeboatTop);
-        cabinTop.position.y = 0.16;
-        lbGroup.add(cabinTop);
+        dummyObj.position.set(lx, 4.08, lz);
+        dummyObj.rotation.set(0, 0, 0);
+        dummyObj.scale.set(1, 1, 1);
+        dummyObj.updateMatrix();
+        lbTopInst.setMatrixAt(lbIdx, dummyObj.matrix);
 
-        const winStrip = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.08, 0.44), matBridgeGlass);
-        winStrip.position.y = 0.18;
-        lbGroup.add(winStrip);
-
-        layerPublic.add(lbGroup);
+        dummyObj.position.set(lx, 4.10, lz);
+        dummyObj.updateMatrix();
+        lbWinInst.setMatrixAt(lbIdx, dummyObj.matrix);
+        lbIdx++;
 
         // Twin curved gravity davit arms + vertical steel wire falls suspending each tender boat
         for (const dx of [-0.78, 0.78]) {
@@ -2773,16 +2909,20 @@
           dummyObj.rotation.set(side * 0.24, 0, 0);
           dummyObj.scale.set(1, 1, 1);
           dummyObj.updateMatrix();
-          davitInst.setMatrixAt(dIdx++, dummyObj.matrix);
+          davitInst.setMatrixAt(dIdx, dummyObj.matrix);
 
-          const fallWire = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.46, 6), matSteel);
-          fallWire.position.set(lx + dx, 4.16, side * 4.30);
-          layerPublic.add(fallWire);
+          dummyObj.position.set(lx + dx, 4.16, side * 4.30);
+          dummyObj.rotation.set(0, 0, 0);
+          dummyObj.updateMatrix();
+          fallWireInst.setMatrixAt(dIdx, dummyObj.matrix);
+          dIdx++;
         }
       }
     }
-    davitInst.instanceMatrix.needsUpdate = true;
-    layerPublic.add(davitInst);
+    [davitInst, lbHullInst, lbTopInst, lbWinInst, fallWireInst].forEach(inst => {
+      inst.instanceMatrix.needsUpdate = true;
+      layerPublic.add(inst);
+    });
 
     // Walt Disney Theatre (Forward Decks 5-7, revealed when exploded)
     const theatreGroup = new THREE.Group();
@@ -4055,6 +4195,7 @@
         matCabinFacade.emissiveIntensity = 0.22;
         matPromenadeFacade.emissiveIntensity = 0.35;
         matBridgeInteriorGlow.emissiveIntensity = 0.55;
+        oceanMat.uniforms.uNightGlow.value = 0.0;
         starMat.opacity = 0.0;
         renderer.toneMappingExposure = 1.06;
       } else if (envKey === 'golden') {
@@ -4086,6 +4227,7 @@
         matCabinFacade.emissiveIntensity = 0.85;
         matPromenadeFacade.emissiveIntensity = 1.05;
         matBridgeInteriorGlow.emissiveIntensity = 1.35;
+        oceanMat.uniforms.uNightGlow.value = 0.24;
         starMat.opacity = 0.22;
         renderer.toneMappingExposure = 1.12;
       } else {
@@ -4117,8 +4259,10 @@
         matCabinFacade.emissiveIntensity = 1.65;
         matPromenadeFacade.emissiveIntensity = 1.85;
         matBridgeInteriorGlow.emissiveIntensity = 2.05;
-        starMat.opacity = 0.90;
-        renderer.toneMappingExposure = 1.24;
+        oceanMat.uniforms.uNightGlow.value = 1.0;
+        starMat.opacity = 0.92;
+        renderer.toneMappingExposure = 1.26;
+        if (typeof triggerFireworkShow === "function") setTimeout(() => triggerFireworkShow(), 220);
       }
 
       const sDir = sunLight.position.clone().normalize();
@@ -4440,6 +4584,11 @@
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
+      const stampHits = raycaster.intersectObjects(stampClickTargets, false);
+      if (stampHits.length > 0 && stampHits[0].object.userData.stampId) {
+        unlockStamp(stampHits[0].object.userData.stampId);
+        return;
+      }
       const hits = raycaster.intersectObjects(shipRoot.children, true);
       if (hits.length > 0 && hits[0].object.userData.partKey) {
         const key = hits[0].object.userData.partKey;
@@ -4453,6 +4602,223 @@
       camera.aspect = wrap.clientWidth / wrap.clientHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    });
+
+
+    // ==================== V18.0 CINEMA FLAGSHIP SUBSYSTEMS ====================
+    // A. 1:1 SCALE REFERENCE (FIFA Football Field 105m x 68m = 21u x 13.6u + City Bus 12m x 2.55m x 3.2m = 2.4u x 0.51u x 0.64u)
+    const scaleRefGroup = new THREE.Group();
+    scaleRefGroup.visible = false;
+    scaleRefGroup.position.set(0, 0.35, 16.8);
+    scene.add(scaleRefGroup);
+    {
+      const brassLineMat = new THREE.LineBasicMaterial({ color: 0xd9a74a, transparent: true, opacity: 0.9 });
+      const viridianLineMat = new THREE.LineBasicMaterial({ color: 0x2ec4a6, transparent: true, opacity: 0.8 });
+      const pitchMat = new THREE.MeshPhysicalMaterial({
+        color: 0x0f5c4d, transparent: true, opacity: 0.30, roughness: 0.5, metalness: 0.1, depthWrite: false
+      });
+
+      // Standard FIFA Football Field (105m x 68m -> 21.0u x 13.6u)
+      const pitchW = 21.0, pitchD = 13.6;
+      const pitchPlate = new THREE.Mesh(new THREE.BoxGeometry(pitchW, 0.18, pitchD), pitchMat);
+      const pitchOutline = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(pitchW, 0.18, pitchD)), brassLineMat);
+      const midLine = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0.11, -pitchD * 0.5), new THREE.Vector3(0, 0.11, pitchD * 0.5)]),
+        viridianLineMat
+      );
+      // Center circle (9.15m radius -> 1.83u)
+      const cPts = [];
+      for (let i = 0; i <= 32; i++) {
+        const a = (i / 32) * Math.PI * 2;
+        cPts.push(new THREE.Vector3(Math.cos(a) * 1.83, 0.11, Math.sin(a) * 1.83));
+      }
+      const centerCircle = new THREE.Line(new THREE.BufferGeometry().setFromPoints(cPts), viridianLineMat);
+      scaleRefGroup.add(pitchPlate, pitchOutline, midLine, centerCircle);
+
+      // Standard 12m City Bus alongside the football field (2.4u x 0.64u x 0.51u)
+      const busGroup = new THREE.Group();
+      busGroup.position.set(13.8, 0.36, -2.5);
+      const busGeo = new THREE.BoxGeometry(2.4, 0.64, 0.51);
+      const busBody = new THREE.Mesh(busGeo, new THREE.MeshPhysicalMaterial({
+        color: 0xd9a74a, transparent: true, opacity: 0.38, roughness: 0.25, metalness: 0.3
+      }));
+      const busEdges = new THREE.LineSegments(new THREE.EdgesGeometry(busGeo), brassLineMat);
+      busGroup.add(busBody, busEdges);
+      scaleRefGroup.add(busGroup);
+    }
+
+    // B. EXPLORER STAMPS (localStorage key: youyou_museum_stamps_v18 -> disney-adventure)
+    const STAMPS_KEY = 'youyou_museum_stamps_v18';
+    const EXHIBIT_ID = 'disney-adventure';
+    const STAMP_DEFS = [
+      { id: 'ironcycle-launch', name: 'Ironcycle弹射轨', desc: '250 米漫威海上过山车电磁弹射轨道已解锁！', pos: [-9.5, 13.0, 2.8], parent: layerTopLeisure },
+      { id: 'lifeboat-davits', name: '救生艇吊架', desc: '18 艘重力式救生艇与钢索吊架系统已解锁！', pos: [-1.4, 4.35, 4.55], parent: layerPublic },
+      { id: 'bridge-wings', name: '驾驶台翼桥', desc: '悬挑式全景航海驾驶台翼桥已解锁！', pos: [23.8, 10.1, 5.1], parent: layerFunnelsCrown }
+    ];
+
+    let v18ToastTimer = null;
+    function showV18Toast(msg, badge = 'EXPLORER STAMP') {
+      const el = document.getElementById('v18-toast');
+      const txt = document.getElementById('v18-toast-text');
+      if (!el || !txt) return;
+      el.querySelector('.toast-badge').textContent = badge;
+      txt.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(v18ToastTimer);
+      v18ToastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+    }
+
+    function readStampsStore() {
+      try {
+        const raw = localStorage.getItem(STAMPS_KEY);
+        const obj = raw ? JSON.parse(raw) : {};
+        return (obj && typeof obj === 'object') ? obj : {};
+      } catch (e) { return {}; }
+    }
+    function getUnlockedStamps() {
+      const store = readStampsStore();
+      return Array.isArray(store[EXHIBIT_ID]) ? store[EXHIBIT_ID] : [];
+    }
+    function updateStampHUD() {
+      const list = getUnlockedStamps();
+      const cntEl = document.getElementById('stamp-count');
+      if (cntEl) cntEl.textContent = `${list.length}/${STAMP_DEFS.length}`;
+      stampHotspots.forEach(h => {
+        const unlocked = list.includes(h.def.id);
+        h.ringMat.color.setHex(unlocked ? 0x2ec4a6 : 0xd9a74a);
+        h.coreMat.color.setHex(unlocked ? 0x2ec4a6 : 0xd9a74a);
+      });
+    }
+    function unlockStamp(stampId) {
+      const def = STAMP_DEFS.find(s => s.id === stampId);
+      if (!def) return false;
+      const store = readStampsStore();
+      const list = Array.isArray(store[EXHIBIT_ID]) ? [...store[EXHIBIT_ID]] : [];
+      const isNew = !list.includes(stampId);
+      if (isNew) {
+        list.push(stampId);
+        store[EXHIBIT_ID] = list;
+        try { localStorage.setItem(STAMPS_KEY, JSON.stringify(store)); } catch (e) {}
+        audio.chime(783.99);
+        setTimeout(() => audio.chime(1046.5), 110);
+        showV18Toast(`收集印章「${def.name}」(${list.length}/3) · ${def.desc}`, 'STAMP UNLOCKED');
+      } else {
+        audio.chime(659.25);
+        showV18Toast(`已收集「${def.name}」(${list.length}/3)`, 'STAMP');
+      }
+      updateStampHUD();
+      return isNew;
+    }
+
+    const stampHotspots = [];
+    const stampClickTargets = [];
+    STAMP_DEFS.forEach(def => {
+      const grp = new THREE.Group();
+      grp.position.set(...def.pos);
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xd9a74a, transparent: true, opacity: 0.9, side: THREE.DoubleSide });
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.58, 0.84, 24), ringMat);
+      const coreMat = new THREE.MeshBasicMaterial({ color: 0xd9a74a, transparent: true, opacity: 0.95 });
+      const core = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 10), coreMat);
+      const hitMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(1.65, 10, 8),
+        new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.0, depthWrite: false })
+      );
+      hitMesh.userData.stampId = def.id;
+      ring.userData.stampId = def.id;
+      core.userData.stampId = def.id;
+      grp.add(ring, core, hitMesh);
+      def.parent.add(grp);
+      stampHotspots.push({ def, grp, ring, ringMat, coreMat });
+      stampClickTargets.push(hitMesh, ring, core);
+    });
+    updateStampHUD();
+
+    document.getElementById('btn-stamps-badge').addEventListener('click', () => {
+      const unlocked = getUnlockedStamps();
+      const remaining = STAMP_DEFS.filter(s => !unlocked.includes(s.id)).map(s => s.name);
+      if (remaining.length === 0) {
+        showV18Toast('恭喜右右！迪士尼探险号全部 3 枚探索印章已集齐！', '3/3 COMPLETE');
+      } else {
+        showV18Toast(`点击邮轮黄铜光环收集印章 · 待发现：${remaining.join('、')}`, `STAMPS ${unlocked.length}/3`);
+      }
+      audio.chime(587.33);
+    });
+
+    // Scale Reference Toggle
+    let scaleRefActive = false;
+    function toggleScaleRef(force) {
+      scaleRefActive = typeof force === 'boolean' ? force : !scaleRefActive;
+      scaleRefGroup.visible = scaleRefActive;
+      const btn = document.getElementById('btn-scale-ref');
+      if (btn) {
+        btn.classList.toggle('active', scaleRefActive);
+        btn.setAttribute('aria-pressed', scaleRefActive ? 'true' : 'false');
+      }
+      if (scaleRefActive) {
+        state.coasterMode = 'orbit';
+        controls.enabled = true;
+        flyCameraTo([36, 26, 52], [2, 4, 8]);
+        showV18Toast('1:1 比例对照已开启：船侧 105m 标准足球场与 12m 城市公交车', '1:1 SCALE');
+      }
+    }
+    document.getElementById('btn-scale-ref').addEventListener('click', () => { audio.chime(622.25); toggleScaleRef(); });
+
+    // C. 60s DIRECTOR TOUR (影院巡航: bow wave -> Ironcycle flyby -> 7 themed zones -> 6-layer explode -> night fireworks)
+    const directorTour = { active: false, t: 0, duration: 60, stageStep: -1 };
+    function setDirectorTour(on) {
+      directorTour.active = !!on;
+      directorTour.t = 0;
+      directorTour.stageStep = -1;
+      document.body.classList.toggle('director-tour-active', directorTour.active);
+      const btn = document.getElementById('btn-director-tour');
+      if (btn) {
+        btn.classList.toggle('active', directorTour.active);
+        btn.setAttribute('aria-pressed', directorTour.active ? 'true' : 'false');
+      }
+      if (directorTour.active) {
+        state.coasterMode = 'orbit';
+        controls.enabled = true;
+        toggleCinemaMode(true);
+        showV18Toast('60 秒影院巡航已启动 · 船艏破浪 → Ironcycle 飞跃 → 7大主题区 → 6层透视 → 星空烟花', 'DIRECTOR TOUR');
+      } else {
+        toggleCinemaMode(false);
+        state.coasterMode = 'orbit';
+        controls.enabled = true;
+      }
+    }
+    document.getElementById('btn-director-tour').addEventListener('click', () => { audio.chime(740); setDirectorTour(!directorTour.active); });
+    document.getElementById('btn-stop-tour').addEventListener('click', () => { audio.chime(493.88); setDirectorTour(false); });
+
+    // D. ADAPTIVE QUALITY ENGINE (Rolling FPS -> PixelRatio & Ocean LOD 128x128 / 224x224 + visibilitychange)
+    const qualityEngine = {
+      samples: [],
+      lastCheck: performance.now(),
+      tier: 'high',
+      pixelRatio: Math.min(window.devicePixelRatio || 1, 2.0),
+      oceanLod: '224x224',
+      paused: false
+    };
+    function applyQualityTier(tier) {
+      qualityEngine.tier = tier;
+      const dprMax = Math.min(window.devicePixelRatio || 1, 2.0);
+      const targetPR = tier === 'low' ? 1.0 : (tier === 'mid' ? Math.min(1.5, dprMax) : dprMax);
+      if (Math.abs(qualityEngine.pixelRatio - targetPR) > 0.05) {
+        qualityEngine.pixelRatio = targetPR;
+        renderer.setPixelRatio(targetPR);
+      }
+      const wantLo = (tier === 'low');
+      const nextLod = wantLo ? '128x128' : '224x224';
+      if (qualityEngine.oceanLod !== nextLod) {
+        qualityEngine.oceanLod = nextLod;
+        ocean.geometry = wantLo ? oceanGeoLo : oceanGeoHi;
+      }
+    }
+    document.addEventListener('visibilitychange', () => {
+      qualityEngine.paused = document.hidden;
+      if (!document.hidden) {
+        clock.getDelta();
+        requestAnimationFrame(animate);
+      }
     });
 
     // ==================== TELEMETRY DOM REFS ====================
@@ -4473,10 +4839,77 @@
     const tempQuat = new THREE.Quaternion();
     const tempMat = new THREE.Matrix4();
 
+    let prevExplodeTarget = 0;
     function animate() {
+      if (qualityEngine.paused) return;
       requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.elapsedTime;
+
+      // Adaptive Quality Engine: rolling FPS monitor -> pixelRatio & Ocean LOD
+      if (dt > 0.001) {
+        qualityEngine.samples.push(1 / dt);
+        if (qualityEngine.samples.length > 36) qualityEngine.samples.shift();
+        const nowMs = performance.now();
+        if (nowMs - qualityEngine.lastCheck > 1500 && qualityEngine.samples.length >= 20) {
+          qualityEngine.lastCheck = nowMs;
+          const avgFps = qualityEngine.samples.reduce((a, b) => a + b, 0) / qualityEngine.samples.length;
+          if (avgFps < 34 && qualityEngine.tier !== 'low') applyQualityTier('low');
+          else if (avgFps >= 36 && avgFps < 50 && qualityEngine.tier !== 'mid') applyQualityTier('mid');
+          else if (avgFps >= 52 && qualityEngine.tier !== 'high') applyQualityTier('high');
+        }
+      }
+
+      // 60s Director Tour Choreography (bow wave -> Ironcycle -> 7 themed zones -> 6-layer explode -> night fireworks)
+      if (directorTour.active) {
+        directorTour.t += dt;
+        const sec = Math.min(directorTour.duration, directorTour.t);
+        const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        const ss = String(Math.floor(sec % 60)).padStart(2, '0');
+        const tourTxt = document.getElementById('tour-status-text');
+        if (tourTxt) tourTxt.textContent = `影院巡航 · ${mm}:${ss} / 01:00`;
+
+        const step = Math.min(4, Math.floor(sec / 12));
+        if (step !== directorTour.stageStep) {
+          directorTour.stageStep = step;
+          if (step === 0) { applyEnv('golden'); setExplodePercent(0); state.coasterMode = 'orbit'; }
+          else if (step === 1) { state.coasterMode = 'chase'; state.coasterRunning = true; }
+          else if (step === 2) { state.coasterMode = 'orbit'; applyEnv('day'); }
+          else if (step === 3) { state.coasterMode = 'orbit'; applyEnv('golden'); setExplodePercent(92); }
+          else if (step === 4) { setExplodePercent(0); applyEnv('night'); triggerFireworkShow(); }
+        }
+        if (step === 0) {
+          const p = sec / 12;
+          camera.position.set(46 - p * 12, 8.5 + p * 6, 22 + p * 18);
+          controls.target.set(20 - p * 14, 5.5, 0);
+        } else if (step === 2) {
+          const p = (sec - 24) / 12;
+          const ang = -0.5 + p * 1.4;
+          camera.position.set(Math.sin(ang) * 44, 24, Math.cos(ang) * 44);
+          controls.target.set(0, 9.5, 0);
+        } else if (step === 3) {
+          const p = (sec - 36) / 12;
+          const ang = 0.6 + p * 1.2;
+          camera.position.set(Math.sin(ang) * 68, 30, Math.cos(ang) * 68);
+          controls.target.set(0, 14.5, 0);
+        } else if (step === 4) {
+          const p = (sec - 48) / 12;
+          camera.position.set(40 - p * 14, 16 + p * 8, 48);
+          controls.target.set(0, 11, 0);
+        }
+        if (directorTour.t >= directorTour.duration) {
+          setDirectorTour(false);
+          setLevel(1);
+        }
+      }
+
+      // Pulse 3D Explorer Stamp Hotspots
+      stampHotspots.forEach((h, i) => {
+        h.grp.visible = state.coasterMode === 'orbit' && !directorTour.active;
+        h.ring.lookAt(camera.position);
+        const sc = 1.0 + Math.sin(elapsed * 3.0 + i * 1.3) * 0.16;
+        h.ring.scale.set(sc, sc, 1);
+      });
 
       // 1. GPU GLSL Gerstner Ocean Waves, Kelvin Wake & Ship Gentle Buoyancy (Zero CPU Vertex Loop!)
       const speedFactor = 0.15 + (state.cruiseKnots / 24.3) * 1.15;
@@ -4493,11 +4926,22 @@
       shipRoot.position.y = Math.sin(elapsed * 0.9) * 0.10 * stability;
       shipRoot.rotation.z = Math.sin(elapsed * 0.65) * 0.007 * stability;
 
-      // 2. Smooth 6-Layer Explode Interpolation
-      state.explodeCurrent += (state.explodeTarget - state.explodeCurrent) * Math.min(1, dt * 6.5);
+      // 2. Smooth 6-Layer Explode Interpolation + Auto-Framing
+      const prevExp = state.explodeCurrent;
+      state.explodeCurrent += (state.explodeTarget - state.explodeCurrent) * Math.min(1, dt * 6.0);
       explodeLayers.forEach(layer => {
         layer.position.y = layer.userData.baseY + layer.userData.explodeY * state.explodeCurrent;
       });
+      if (Math.abs(state.explodeTarget - prevExplodeTarget) > 0.01 && state.coasterMode === 'orbit' && !directorTour.active) {
+        prevExplodeTarget = state.explodeTarget;
+        if (state.explodeTarget > 0.15) {
+          const desiredY = 7.5 + state.explodeTarget * 9.5;
+          controls.target.y += (desiredY - controls.target.y) * Math.min(1, dt * 4.0);
+        }
+      } else if (Math.abs(state.explodeCurrent - prevExp) > 0.002 && state.coasterMode === 'orbit' && !directorTour.active && !camAnim.active) {
+        const desiredY = 7.5 + state.explodeCurrent * 9.5;
+        controls.target.y += (desiredY - controls.target.y) * Math.min(1, dt * 3.5);
+      }
 
       // 3. Azipod Propeller Spin & Steering
       const propRpm = 2.0 + (state.cruiseKnots / 24.3) * 14.0;
@@ -4625,20 +5069,25 @@
         }
       }
 
-      // 7. Update 3D Projected Callout Tags (visible when exploded > 12% and not in POV/cinema)
+      // 7. V18.0 3D Occlusion-Fading Projected Callout Tags
       const showTags = state.explodeCurrent > 0.12 && state.coasterMode === 'orbit' && !state.cinemaMode;
       const w = wrap.clientWidth, h = wrap.clientHeight;
+      const shipCenterDist = camera.position.distanceTo(shipRoot.position);
       calloutEls.forEach(({ def, el }) => {
         if (!showTags) {
           el.classList.remove('visible');
+          el.style.opacity = '0';
           return;
         }
         const layer = explodeLayers[def.layerIdx];
         tempVec.copy(def.localPos);
         tempVec.y += layer.position.y + shipRoot.position.y;
+        const ptDist = camera.position.distanceTo(tempVec);
+        const occluded = ptDist > shipCenterDist + 8.5;
         tempVec.project(camera);
         if (tempVec.z > 1) {
           el.classList.remove('visible');
+          el.style.opacity = '0';
           return;
         }
         const sx = (tempVec.x * 0.5 + 0.5) * w;
@@ -4646,6 +5095,7 @@
         el.style.left = sx + 'px';
         el.style.top = sy + 'px';
         el.classList.add('visible');
+        el.style.opacity = occluded ? '0.28' : '1';
       });
 
       // 8. Live Bottom Telemetry Sync
@@ -4675,11 +5125,17 @@
     // ==================== INITIALIZE ====================
     applyEnv('golden');
     setLevel(1);
+    document.body.classList.add('v18-ready');
     animate();
 
-    // Expose clean V3 hooks (with V2 alias) for Visual QA & Portal Integration
-    window.__DISNEY_ADVENTURE_V3__ = window.__DISNEY_ADVENTURE_V2__ = {
-      version: '3.0',
+    // Expose V18.0 hooks (with V3/V2 alias) for Visual QA & Portal Integration
+    window.__DISNEY_ADVENTURE_V18__ = window.__DISNEY_ADVENTURE_V3__ = window.__DISNEY_ADVENTURE_V2__ = {
+      version: '18.0',
+      toggleScaleRef,
+      setDirectorTour,
+      unlockStamp,
+      getUnlockedStamps,
+      qualityEngine,
       oceanMat,
       maritimeEnvMaps,
       scene,

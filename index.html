@@ -1787,7 +1787,7 @@
       border-right: 1px solid rgba(255, 255, 255, 0.28);
     }
 
-    /* High-Key White / Deep Viridian Precision Aperture Warp Overlay */
+    /* V18.0 Zero-White-Flash Obsidian Precision Aperture Warp Overlay */
     #warp-overlay {
       position: fixed;
       inset: 0;
@@ -1795,8 +1795,141 @@
       pointer-events: none;
       opacity: 0;
       background:
-        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.96) 0%, rgba(15, 92, 77, 0.20) 38%, rgba(247, 245, 238, 0.96) 82%);
-      transition: opacity 0.45s var(--ease-swiss);
+        radial-gradient(circle at 50% 50%, rgba(46, 196, 166, 0.14) 0%, rgba(15, 92, 77, 0.26) 24%, rgba(5, 8, 13, 0.98) 68%, #05080D 100%);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #warp-overlay::after {
+      content: '';
+      width: 84px;
+      height: 84px;
+      border: 1px solid rgba(217, 167, 74, 0.55);
+      box-shadow: inset 0 0 0 1px rgba(46, 196, 166, 0.25);
+      transform: scale(1.6);
+      opacity: 0;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+    #warp-overlay.is-active::after {
+      transform: scale(0.85);
+      opacity: 1;
+    }
+
+    /* V18.0 Explorer Stamp Badge & Pips (V8.4 Zero-Radius Pure Optical Glass) */
+    .stamp-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid rgba(180, 131, 50, 0.38);
+      border-radius: 0;
+      background: rgba(180, 131, 50, 0.08);
+      color: var(--ink-primary, #141918);
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+    .stamp-pill-btn:hover,
+    .stamp-pill-btn:focus-visible {
+      background: rgba(180, 131, 50, 0.18);
+      border-color: #B48332;
+      outline: none;
+    }
+    .stamp-pill-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: #B48332;
+      fill: none;
+      stroke-width: 1.6;
+      flex-shrink: 0;
+    }
+    .stamp-pips {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+    .stamp-pip {
+      width: 7px;
+      height: 7px;
+      border: 1px solid rgba(180, 131, 50, 0.55);
+      background: transparent;
+      display: inline-block;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .stamp-pip.is-lit {
+      background: #D9A74A;
+      border-color: #B48332;
+    }
+    .rc-stamps-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      margin: 8px 0 10px;
+      border: 1px solid rgba(180, 131, 50, 0.28);
+      border-left: 3px solid #B48332;
+      background: rgba(180, 131, 50, 0.05);
+      font-size: 12px;
+    }
+    .rc-stamps-label {
+      font-family: var(--font-mono, 'JetBrains Mono', monospace);
+      font-size: 12px;
+      color: var(--ink-secondary, #3B4543);
+      letter-spacing: 0.03em;
+    }
+    .stamp-atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 640px) {
+      .stamp-atlas-grid {
+        grid-template-columns: 1fr;
+      }
+      .stamp-pill-btn {
+        height: 44px;
+        min-width: 44px;
+        padding: 0 8px;
+      }
+    }
+    .stamp-atlas-card {
+      border: 1px solid rgba(20, 25, 24, 0.14);
+      border-top: 2px solid #B48332;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.42);
+    }
+    .stamp-atlas-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .stamp-atlas-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+    }
+    .stamp-atlas-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(20, 25, 24, 0.56);
+    }
+    .stamp-atlas-item.is-lit {
+      color: #0F5C4D;
+      font-weight: 600;
     }
 
     #warp-overlay.is-active {
@@ -2535,6 +2668,13 @@
     border: none !important;
     box-shadow: none !important;
   }
+  /* V18.0 Mobile Topbar Zero-Clip Polish */
+  @media (max-width: 640px) {
+    .brand-title-en { display: none !important; }
+    #btn-deploy, #btn-pure { display: none !important; }
+    .utility-group { gap: 4px !important; padding: 2px 4px !important; }
+    .stamp-pill-btn { height: 44px !important; min-width: 44px !important; padding: 0 8px !important; font-size: 12px !important; }
+  }
 </style>
   <script type="importmap">
     {
@@ -2616,17 +2756,23 @@
 
     <div class="utility-group studio-surface" aria-label="实验馆快捷控制">
       <div class="telemetry-status" aria-hidden="true">
-        <span class="telemetry-catalog tabular" id="top-catalog-readout">CATALOG 07</span>
+        <span class="telemetry-catalog tabular" id="top-catalog-readout">CATALOG 08</span>
         <span class="telemetry-track"><span class="status-led-dot"></span><span id="top-status-readout">STATUS • TRACKING</span></span>
       </div>
       <div class="tick-meter-wrap" aria-label="展品与巡航刻度仪表">
         <div class="tick-meter-head">
           <span>PHASE</span>
-          <span id="tick-meter-readout" class="tick-meter-val tabular">03 / 07</span>
+          <span id="tick-meter-readout" class="tick-meter-val tabular">03 / 08</span>
         </div>
         <div id="top-tick-meter" class="tick-meter-bars" aria-hidden="true"></div>
       </div>
       <div class="utility-btns">
+        <button id="btn-stamps" class="stamp-pill-btn" type="button" title="右右的小工程师探索印章 (24枚)" aria-label="探索印章进度">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          <span id="top-stamp-count" class="tabular">0/24</span>
+        </button>
         <button id="btn-audio" class="icon-btn" type="button" title="空间声学开关" aria-label="空间声学开关" aria-pressed="false">
           <svg viewBox="0 0 24 24" id="icon-audio">
             <path d="M11 5L6 9H3v6h3l5 4V5z" />
@@ -2731,6 +2877,10 @@
     </div>
 
     <div id="rc-specs" class="card-specs-grid"></div>
+    <div id="rc-stamps-strip" class="rc-stamps-strip" aria-label="本馆探索印章进度">
+      <span class="rc-stamps-label" id="rc-stamps-label">探索印章 · 0 / 3</span>
+      <span class="stamp-pips" id="rc-stamps-pips"></span>
+    </div>
 
     <div class="radar-panel" aria-label="实时轨道相位雷达">
       <div class="radar-svg-wrap">
@@ -4165,7 +4315,7 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.07;
+    renderer.toneMappingExposure = 1.09;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     container.appendChild(renderer.domElement);
 
@@ -4237,6 +4387,15 @@
       leftStrip.position.set(-30.5, 5.5, 4);
       leftStrip.rotation.y = Math.PI / 2;
       envScene.add(leftStrip);
+
+      // V18.0 Warm Vintage Brass Rim Accent Strip for metallic sculpture separation
+      const brassRimStrip = new THREE.Mesh(
+        new THREE.PlaneGeometry(28, 12),
+        new THREE.MeshBasicMaterial({ map: warmStripTex, color: new THREE.Color(2.15, 1.88, 1.42), side: THREE.DoubleSide })
+      );
+      brassRimStrip.position.set(30.5, 6.2, -4);
+      brassRimStrip.rotation.y = -Math.PI / 2;
+      envScene.add(brassRimStrip);
 
       // Right Warm Tungsten Rim Strip
       const rightStrip = new THREE.Mesh(
@@ -8671,18 +8830,69 @@
       return root;
     }
 
-    function createSculptureForExhibit(exhibit) {
-      switch (exhibit.iconType) {
-        case 'big-boy': return buildBigBoySculpture();
-        case 'saturn-v': return buildSaturnVSculpture();
-        case 'starship': return buildStarshipSculpture();
-        case 'f1': return buildF1Sculpture();
-        case 'concorde': return buildConcordeSculpture();
-        case 'iss': return buildISSSculpture();
-        case 'carrier': return buildCarrierSculpture();
-        case 'disney-adventure': return buildDisneyAdventureSculpture();
-        default: return buildStarshipSculpture();
+    /* ---- V18.0 Step 1: Shared Micro-Grain PBR Texture & Unified V3.0 Sculpture Calibration ---- */
+    const V18_MICRO_GRAIN_TEX = (() => {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const g = c.getContext('2d');
+      const img = g.createImageData(256, 256);
+      for (let y = 0; y < 256; y++) {
+        for (let x = 0; x < 256; x++) {
+          const idx = (y * 256 + x) * 4;
+          const streak = Math.sin(x * 0.45 + y * 0.04) * 10;
+          const grain = ((Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1) * 18;
+          const v = Math.max(96, Math.min(220, Math.round(148 + streak + grain)));
+          img.data[idx] = v; img.data[idx + 1] = v; img.data[idx + 2] = v; img.data[idx + 3] = 255;
+        }
       }
+      g.putImageData(img, 0, 0);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3, 3);
+      return tex;
+    })();
+
+    function applyV18SculpturePBR(root, iconType) {
+      const envBoost = (iconType === 'starship' || iconType === 'iss' || iconType === 'f1') ? 1.38 : 1.24;
+      root.traverse((obj) => {
+        if (!obj.isMesh || !obj.material) return;
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        mats.forEach((m) => {
+          if (!m || (!m.isMeshStandardMaterial && !m.isMeshPhysicalMaterial)) return;
+          if (typeof m.envMapIntensity === 'number') {
+            m.envMapIntensity = Math.max(m.envMapIntensity || 1.0, envBoost);
+          }
+          if (!m.bumpMap && !m.normalMap && (m.metalness >= 0.35 || iconType === 'big-boy' || iconType === 'carrier')) {
+            m.bumpMap = V18_MICRO_GRAIN_TEX;
+            m.bumpScale = iconType === 'big-boy' ? 0.015 : 0.008;
+          }
+          if (m.isMeshPhysicalMaterial && (iconType === 'concorde' || iconType === 'f1' || iconType === 'disney-adventure' || iconType === 'saturn-v')) {
+            if (!m.clearcoat && m.metalness < 0.5) {
+              m.clearcoat = 0.42;
+              m.clearcoatRoughness = 0.18;
+            }
+          }
+          m.needsUpdate = true;
+        });
+      });
+      return root;
+    }
+
+    function createSculptureForExhibit(exhibit) {
+      let sc;
+      switch (exhibit.iconType) {
+        case 'big-boy': sc = buildBigBoySculpture(); break;
+        case 'saturn-v': sc = buildSaturnVSculpture(); break;
+        case 'starship': sc = buildStarshipSculpture(); break;
+        case 'f1': sc = buildF1Sculpture(); break;
+        case 'concorde': sc = buildConcordeSculpture(); break;
+        case 'iss': sc = buildISSSculpture(); break;
+        case 'carrier': sc = buildCarrierSculpture(); break;
+        case 'disney-adventure': sc = buildDisneyAdventureSculpture(); break;
+        default: sc = buildStarshipSculpture(); break;
+      }
+      return applyV18SculpturePBR(sc, exhibit.iconType);
     }
 
     /* =====================================================================
@@ -9351,6 +9561,103 @@
       'shandong-cv17': 'TYPE 002 SKI-JUMP CARRIER'
     };
 
+    /* =====================================================================
+     * V18.0 Step 4: Cross-Exhibit Explorer Stamps System (localStorage)
+     * ===================================================================== */
+    const V18_STAMP_STORAGE_KEY = 'youyou_museum_stamps_v18';
+    const V18_STAMP_CATALOG = {
+      'big-boy-4014':     [['articulated-frame', '铰接转向架'], ['steam-whistle', '蒸汽汽笛'], ['mechanical-stoker', '机械给煤机']],
+      'saturn-v':         [['launch-escape-tower', '逃逸塔'], ['instrument-unit', '仪器单元'], ['lunar-module', '登月舱']],
+      'concorde':         [['droop-snoot', '下垂鼻锥机构'], ['fuel-trim', '油箱配平系统'], ['olympus-afterburner', '加力喷口']],
+      'iss':              [['cupola-window', '穹顶观察舱'], ['canadarm2', '加拿大臂 2'], ['docking-adapter', '国际对接口']],
+      'shandong-cv17':    [['ski-jump-14deg', '14° 滑跃甲板'], ['fresnel-lens', '光学助降系统'], ['arresting-wires', '甲板阻拦索']],
+      'starship':         [['hot-staging-ring', '热分离环'], ['grid-fins', '不锈钢栅格翼'], ['mechazilla-arms', '筷子缓冲轨道']],
+      'f1-racing-car':    [['mgu-k-hybrid', 'MGU-K 混动单元'], ['venturi-tunnel', '文丘里通道'], ['halo-titanium', 'Halo 钛合金保护架']],
+      'disney-adventure': [['ironcycle-launch', 'Ironcycle 弹射轨'], ['lifeboat-davits', '救生艇吊架'], ['bridge-wings', '驾驶台翼桥']]
+    };
+
+    function readMuseumStamps() {
+      try {
+        const raw = localStorage.getItem(V18_STAMP_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return (parsed && typeof parsed === 'object') ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function getExhibitStamps(exhibitId) {
+      const all = readMuseumStamps();
+      return Array.isArray(all[exhibitId]) ? all[exhibitId] : [];
+    }
+
+    function renderStampPipsHTML(exhibitId) {
+      const unlocked = getExhibitStamps(exhibitId);
+      const defs = V18_STAMP_CATALOG[exhibitId] || [];
+      return defs.map(([sid, label]) =>
+        `<span class="stamp-pip${unlocked.includes(sid) ? ' is-lit' : ''}" title="${label}"></span>`
+      ).join('');
+    }
+
+    function updateGlobalStampBadge() {
+      const all = readMuseumStamps();
+      let total = 0;
+      Object.keys(V18_STAMP_CATALOG).forEach((id) => {
+        const arr = Array.isArray(all[id]) ? all[id] : [];
+        const valid = V18_STAMP_CATALOG[id].map(d => d[0]);
+        total += arr.filter(x => valid.includes(x)).length;
+      });
+      const el = document.getElementById('top-stamp-count');
+      if (el) el.textContent = `${total}/24`;
+    }
+
+    function updateRightCardStamps(exhibitId) {
+      const defs = V18_STAMP_CATALOG[exhibitId] || [];
+      const unlocked = getExhibitStamps(exhibitId).filter(x => defs.some(d => d[0] === x));
+      const lbl = document.getElementById('rc-stamps-label');
+      const pips = document.getElementById('rc-stamps-pips');
+      if (lbl) lbl.textContent = `小工程师印章 · ${unlocked.length} / ${defs.length}`;
+      if (pips) pips.innerHTML = renderStampPipsHTML(exhibitId);
+    }
+
+    function showStampAtlasModal() {
+      const all = readMuseumStamps();
+      let total = 0;
+      const cardsHtml = state.exhibits.map((ex) => {
+        const defs = V18_STAMP_CATALOG[ex.id] || [];
+        const unlocked = Array.isArray(all[ex.id]) ? all[ex.id] : [];
+        const count = defs.filter(([sid]) => unlocked.includes(sid)).length;
+        total += count;
+        const rows = defs.map(([sid, label]) => {
+          const lit = unlocked.includes(sid);
+          return `<div class="stamp-atlas-item${lit ? ' is-lit' : ''}"><span class="stamp-pip${lit ? ' is-lit' : ''}"></span><span>${label}</span></div>`;
+        }).join('');
+        return `<div class="stamp-atlas-card"><div class="stamp-atlas-head"><span>${ex.title}</span><span class="tabular">${count}/${defs.length}</span></div><div class="stamp-atlas-list">${rows}</div></div>`;
+      }).join('');
+
+      if (typeof openModal === 'function') {
+        openModal({
+          tag: 'EXPLORER ATLAS · V18.0',
+          title: `右右的小工程师探索印章 (${total} / 24)`,
+          bodyHtml: `<p style="margin:0 0 8px;font-size:13px;line-height:1.55;">进入任意 3D 互动展馆，点击隐藏在模型上的工程彩蛋，即可点亮对应黄铜印章并自动同步回星图门户。</p><div class="stamp-atlas-grid">${cardsHtml}</div>`,
+          actions: [{ label: '关闭图鉴', primary: true, onClick: () => closeModal() }]
+        });
+      }
+    }
+
+    const btnStampsEl = document.getElementById('btn-stamps');
+    if (btnStampsEl) btnStampsEl.addEventListener('click', showStampAtlasModal);
+    window.addEventListener('focus', () => { updateGlobalStampBadge(); if (state.selectedId) updateRightCardStamps(state.selectedId); });
+    window.addEventListener('pageshow', () => { updateGlobalStampBadge(); if (state.selectedId) updateRightCardStamps(state.selectedId); });
+    window.addEventListener('storage', (ev) => {
+      if (ev.key === V18_STAMP_STORAGE_KEY) {
+        updateGlobalStampBadge();
+        renderLeftDirectory();
+        if (state.selectedId) updateRightCardStamps(state.selectedId);
+      }
+    });
+    updateGlobalStampBadge();
+
     function renderLeftDirectory() {
       const visible = state.exhibits.filter(e => isExhibitVisibleInFilter(e.id));
       drawerCountEl.textContent = String(visible.length).padStart(2, '0');
@@ -9383,6 +9690,7 @@
             <span class="exhibit-status-line">
               <span class="exhibit-status-tag ${badgeClass}">${badgeText}</span>
               <span class="exhibit-spec-inline tabular">${primarySpec}</span>
+              <span class="stamp-pips" aria-label="探索印章">${renderStampPipsHTML(item.id)}</span>
             </span>
           </span>
         `;
@@ -9484,6 +9792,7 @@
         ctaBtn.dataset.id = exhibit.id;
       }
 
+      updateRightCardStamps(exhibit.id);
       rightCardEl.classList.toggle('is-open', state.rightCardOpen);
     }
 
@@ -9683,26 +9992,25 @@
       state.warping = true;
       state.warpStartTime = performance.now();
       const rec = orbitRecords.get(exhibit.id);
+      try { sessionStorage.setItem('youyou_museum_transition', exhibit.id); } catch {}
       if (rec && !prefersReducedMotion) {
         const nodePos = rec.anchorGroup.position.clone();
         camAnim.active = true;
         camAnim.isIntro = false;
         camAnim.startTime = performance.now();
-        camAnim.duration = 450;
+        camAnim.duration = 420;
         camAnim.fromPos.copy(camera.position);
-        camAnim.toPos.copy(camera.position).lerp(nodePos, 0.68);
+        camAnim.toPos.copy(camera.position).lerp(nodePos, 0.72);
         camAnim.fromTarget.copy(controls.target);
         camAnim.toTarget.copy(nodePos);
         camAnim.trackExhibitId = null;
+        state.warpFovStart = camera.fov;
       }
       warpOverlay.classList.add('is-active');
       ambientAudio.playWarpSfx();
 
-      const isWebProtocol = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+      const isWebProtocol = window.location.protocol === 'http:' || window.location.protocol === 'https:' || window.location.protocol === 'file:';
       let fileExists = isWebProtocol;
-      if (!isWebProtocol) {
-        fileExists = false;
-      }
 
       setTimeout(() => {
         if (fileExists) {
@@ -10391,11 +10699,58 @@
       }
     })();
 
+    /* ---- V18.0 Step 5: Adaptive DPR/FPS Engine, Visibility Pause & Frustum Culling ---- */
+    let v18PageHidden = document.hidden;
+    let v18FpsSamples = [];
+    let v18CurrentDpr = Math.min(window.devicePixelRatio || 1, 2);
+    let v18LastDprAdjust = 0;
+    const v18Frustum = new THREE.Frustum();
+    const v18ProjMat = new THREE.Matrix4();
+    const v18TmpSphere = new THREE.Sphere(new THREE.Vector3(), 4.2);
+
+    document.addEventListener('visibilitychange', () => {
+      v18PageHidden = document.hidden;
+      if (!v18PageHidden) prevTime = performance.now();
+    });
+
     function animate(now) {
       requestAnimationFrame(animate);
+      if (v18PageHidden) return;
       const rawDt = (now - prevTime) / 1000;
-      const dt = Math.min(rawDt, 0.05);
+      const dt = Math.min(Math.max(rawDt, 0.001), 0.05);
       prevTime = now;
+
+      // Rolling 60-frame FPS adaptive DPR scaler (1.0 - 2.0)
+      if (rawDt > 0.002 && rawDt < 0.5) {
+        v18FpsSamples.push(1 / rawDt);
+        if (v18FpsSamples.length > 60) v18FpsSamples.shift();
+        if (v18FpsSamples.length >= 45 && now - v18LastDprAdjust > 2500) {
+          const avgFps = v18FpsSamples.reduce((a, b) => a + b, 0) / v18FpsSamples.length;
+          const maxDpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (avgFps < 36 && v18CurrentDpr > 1.0) {
+            v18CurrentDpr = Math.max(1.0, Number((v18CurrentDpr - 0.25).toFixed(2)));
+            renderer.setPixelRatio(v18CurrentDpr);
+            v18LastDprAdjust = now;
+            v18FpsSamples.length = 0;
+          } else if (avgFps > 55 && v18CurrentDpr < maxDpr) {
+            v18CurrentDpr = Math.min(maxDpr, Number((v18CurrentDpr + 0.25).toFixed(2)));
+            renderer.setPixelRatio(v18CurrentDpr);
+            v18LastDprAdjust = now;
+            v18FpsSamples.length = 0;
+          }
+        }
+      }
+
+      // Dynamic FOV push-in during zero-white-flash exhibit warp
+      if (state.warping && state.warpFovStart) {
+        const wp = Math.min(1, (now - state.warpStartTime) / 420);
+        const easedWp = wp * wp * (3 - 2 * wp);
+        camera.fov = THREE.MathUtils.lerp(state.warpFovStart, 27, easedWp);
+        camera.updateProjectionMatrix();
+      }
+
+      v18ProjMat.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+      v18Frustum.setFromProjectionMatrix(v18ProjMat);
 
       if (!prefersReducedMotion && rawDt > 0.065) {
         slowFrameAccum = Math.min(slowFrameAccum + 1, 120);
@@ -10455,8 +10810,12 @@
             : 0.08;
         }
 
-        rec.sculpture.rotation.y += dt * (isActiveHighlight ? 0.40 : 0.22);
-        updateLivingDioramas(rec, dt, t);
+        v18TmpSphere.center.copy(rec.anchorGroup.position);
+        const inView = isActiveHighlight || v18Frustum.intersectsSphere(v18TmpSphere);
+        if (inView) {
+          rec.sculpture.rotation.y += dt * (isActiveHighlight ? 0.40 : 0.22);
+          updateLivingDioramas(rec, dt, t);
+        }
 
         // V7 Plinth B Architectural Stone Recessed Light subtle breathing on active selection/hover
         const plinthB = rec.sculpture.userData && rec.sculpture.userData.s2Plinth;
