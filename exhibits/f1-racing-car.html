@@ -1227,6 +1227,26 @@
     }
   </style>
 
+
+  <style id="v181-remove-stamps">
+    #stamp-counter,
+    #btn-stamps,
+    #btn-stamps-badge,
+    #btn-stamp-counter,
+    .stamp-counter-btn,
+    .stamp-counter-pill,
+    #stamp-toast,
+    #v18-stamp-toast,
+    .v18-stamp-toast,
+    #stamp-pins-layer,
+    .stamp-pins-layer,
+    .stamp-pin {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  </style>
+
 </head>
 <body>
   <div id="loader">
@@ -5657,7 +5677,7 @@
         h.coreMat.color.setHex(unlocked ? 0x2ec4a6 : 0xd9a74a);
       });
     }
-    function unlockStamp(stampId) {
+    function unlockStamp(stampId) { return;
       const def = STAMP_DEFS.find(s => s.id === stampId);
       if (!def) return false;
       const store = readStampsStore();

@@ -1686,6 +1686,26 @@
     }
   </style>
 
+
+  <style id="v181-remove-stamps">
+    #stamp-counter,
+    #btn-stamps,
+    #btn-stamps-badge,
+    #btn-stamp-counter,
+    .stamp-counter-btn,
+    .stamp-counter-pill,
+    #stamp-toast,
+    #v18-stamp-toast,
+    .v18-stamp-toast,
+    #stamp-pins-layer,
+    .stamp-pins-layer,
+    .stamp-pin {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  </style>
+
 </head>
 <body>
   <div id="loader">
@@ -6037,7 +6057,7 @@
       return arr.filter(id => STAMP_CATALOG[id]);
     }
     let toastTimer = null;
-    function showStampToast(kicker, title) {
+    function showStampToast(kicker, title) { return;
       const toast = document.getElementById('stamp-toast');
       const kEl = document.getElementById('stamp-toast-kicker');
       const tEl = document.getElementById('stamp-toast-title');
@@ -6060,7 +6080,7 @@
         hs.material.emissive.setHex(unlocked ? 0x0f5c4d : 0xb48332);
       });
     }
-    function unlockStamp(stampId) {
+    function unlockStamp(stampId) { return;
       if (!STAMP_CATALOG[stampId]) return;
       const all = loadMuseumStamps();
       const cur = Array.isArray(all[EXHIBIT_STAMP_ID]) ? all[EXHIBIT_STAMP_ID].slice() : [];
@@ -6080,7 +6100,7 @@
 
     // 3 Clickable 3D Pulsing Brass Easter Egg Hotspot Markers
     const stampHotspots = [];
-    (function buildStampHotspots() {
+    (function buildStampHotspots() { return;
       const defs = [
         { id: 'articulated-frame', parent: frontPivot, pos: [0.0, 1.35, 1.55] },
         { id: 'steam-whistle', parent: domesGroup, pos: [2.6, 4.75, 0.72] },

@@ -2774,6 +2774,26 @@
     }
   </style>
 
+
+  <style id="v181-remove-stamps">
+    #stamp-counter,
+    #btn-stamps,
+    #btn-stamps-badge,
+    #btn-stamp-counter,
+    .stamp-counter-btn,
+    .stamp-counter-pill,
+    #stamp-toast,
+    #v18-stamp-toast,
+    .v18-stamp-toast,
+    #stamp-pins-layer,
+    .stamp-pins-layer,
+    .stamp-pin {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  </style>
+
 </head>
 <body>
   <div id="loader">
@@ -8030,7 +8050,7 @@
       } catch (e) {}
     }
     let toastTimer = null;
-    function showStampToast(title, sub) {
+    function showStampToast(title, sub) { return;
       const toast = document.getElementById('v18-stamp-toast');
       const tTitle = document.getElementById('v18-toast-title');
       const tSub = document.getElementById('v18-toast-sub');
@@ -8050,7 +8070,7 @@
         el.classList.toggle('unlocked', unlockedStamps.includes(def.id));
       });
     }
-    function unlockExplorerStamp(stampId) {
+    function unlockExplorerStamp(stampId) { return;
       const def = STARSHIP_STAMPS.find(s => s.id === stampId);
       if (!def) return;
       const isNew = !unlockedStamps.includes(stampId);
@@ -8096,7 +8116,7 @@
         else flyTo([28, 74, 38], [-5, 64, 0]);
       });
     }
-    function updateStampPins() {
+    function updateStampPins() { return;
       if (!stampPinsLayer) return;
       const showPins = (kidsLaunchPhase === 'idle' && !directorTourActive && !document.body.classList.contains('cinema-mode'));
       stampPinsLayer.style.display = showPins ? 'block' : 'none';

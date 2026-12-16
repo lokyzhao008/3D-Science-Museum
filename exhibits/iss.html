@@ -1498,6 +1498,26 @@
     }
   </style>
 
+
+  <style id="v181-remove-stamps">
+    #stamp-counter,
+    #btn-stamps,
+    #btn-stamps-badge,
+    #btn-stamp-counter,
+    .stamp-counter-btn,
+    .stamp-counter-pill,
+    #stamp-toast,
+    #v18-stamp-toast,
+    .v18-stamp-toast,
+    #stamp-pins-layer,
+    .stamp-pins-layer,
+    .stamp-pin {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  </style>
+
 </head>
 <body>
   <div id="canvas-container"></div>
@@ -6380,7 +6400,7 @@
     }
 
     let stampToastTimer = null;
-    function showStampToast(title, subtitle) {
+    function showStampToast(title, subtitle) { return;
       const toast = document.getElementById('v18-stamp-toast');
       const tEl = document.getElementById('v18-stamp-toast-title');
       const sEl = document.getElementById('v18-stamp-toast-sub');
@@ -6392,7 +6412,7 @@
       stampToastTimer = setTimeout(() => toast.classList.remove('visible'), 3600);
     }
 
-    function unlockExhibitStamp(stampId) {
+    function unlockExhibitStamp(stampId) { return;
       const def = V18_STAMP_DEFS[stampId];
       if (!def) return;
       const store = readMuseumStamps();
