@@ -7117,6 +7117,8 @@
       side: THREE.FrontSide,
       depthWrite: false,
       vertexShader: `
+        #include <common>
+        #include <logdepthbuf_pars_vertex>
         varying vec3 vLocalPos;
         varying vec3 vLocalNorm;
         varying vec3 vNormalV;
@@ -7128,9 +7130,12 @@
           vNormalV = normalize(normalMatrix * normal);
           vViewDir = normalize(-mvPos.xyz);
           gl_Position = projectionMatrix * mvPos;
+          #include <logdepthbuf_vertex>
         }
       `,
       fragmentShader: `
+        #include <common>
+        #include <logdepthbuf_pars_fragment>
         uniform float uTime;
         uniform float uIntensity;
         uniform float uExplodeFade;
@@ -7166,6 +7171,7 @@
         }
 
         void main() {
+          #include <logdepthbuf_fragment>
           float eff = uIntensity * uExplodeFade;
           if (eff < 0.01) discard;
 
