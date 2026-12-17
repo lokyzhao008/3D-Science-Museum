@@ -3962,7 +3962,7 @@
 
     let renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', logarithmicDepthBuffer: true });
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     } catch (glErr) {
       renderer = new THREE.WebGLRenderer({ antialias: false });
     }
