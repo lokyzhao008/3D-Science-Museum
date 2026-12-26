@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="给右右的 3D Science Museum" />
   <meta name="color-scheme" content="light" />
-  <title>给右右的 3D Science Museum</title>
+  <title>给右右的科学馆 · YOUYOU 3D MUSEUM</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5C4D'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23B48332' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23F7F5EE'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2710,6 +2710,8 @@
     }
   </style>
 
+  <link rel="stylesheet" href="./shared/museum-tokens.css" />
+  <link rel="stylesheet" href="./shared/museum-home.css" />
 </head>
 <body class="is-intro">
   <!-- 3D High-Key Ceramic Studio Stage -->
@@ -2770,25 +2772,31 @@
   <!-- Zone 1: Top Swiss Editorial Masthead (Live 3D Icon + Bilingual Brand, Zero Duplicate Filter) -->
   <header id="top-bar" class="hud-zone">
     <div class="brand-pill studio-surface">
-      <div id="brand-3d-icon" class="brand-3d-emblem" aria-hidden="true"></div>
+      <div class="ym-home-emblem" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+          <circle cx="14" cy="14" r="11.5" stroke="#B48332" stroke-width="1.35" stroke-dasharray="5 3"/>
+          <polygon points="14,4.5 22.2,18.8 5.8,18.8" stroke="#0F5C4D" stroke-width="1.55" fill="rgba(15,92,77,0.16)"/>
+          <circle cx="14" cy="14.5" r="2.2" fill="#B48332"/>
+        </svg>
+      </div>
       <div class="brand-text">
         <div class="brand-title-row">
-          <span class="brand-title-cn">给右右的</span>
-          <span class="brand-title-en">3D Science Museum</span>
+          <span class="brand-title-cn">给右右的科学馆</span>
+          <span class="brand-title-en">YOUYOU 3D MUSEUM</span>
         </div>
-        <span class="brand-subtitle">ENGINEERING OBSERVATORY · EST. 2026</span>
+        <span class="brand-subtitle">INTERACTIVE ENGINEERING GALLERY</span>
       </div>
     </div>
 
     <div class="utility-group studio-surface" aria-label="实验馆快捷控制">
       <div class="telemetry-status" aria-hidden="true">
-        <span class="telemetry-catalog tabular" id="top-catalog-readout">CATALOG 08</span>
+        <span class="telemetry-catalog tabular" id="top-catalog-readout">CATALOG 09</span>
         <span class="telemetry-track"><span class="status-led-dot"></span><span id="top-status-readout">STATUS • TRACKING</span></span>
       </div>
       <div class="tick-meter-wrap" aria-label="展品与巡航刻度仪表">
         <div class="tick-meter-head">
           <span>PHASE</span>
-          <span id="tick-meter-readout" class="tick-meter-val tabular">03 / 08</span>
+          <span id="tick-meter-readout" class="tick-meter-val tabular">01 / 09</span>
         </div>
         <div id="top-tick-meter" class="tick-meter-bars" aria-hidden="true"></div>
       </div>
@@ -2798,6 +2806,11 @@
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
           </svg>
           <span id="top-stamp-count" class="tabular">0/24</span>
+        </button>
+                <button id="btn-mobile-catalog" class="icon-btn" type="button" title="展品名录" aria-label="展开或收起展品名录" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h10"/>
+          </svg>
         </button>
         <button id="btn-audio" class="icon-btn" type="button" title="空间声学开关" aria-label="空间声学开关" aria-pressed="false">
           <svg viewBox="0 0 24 24" id="icon-audio">
@@ -2852,16 +2865,17 @@
       <div class="drawer-title-group">
         <span class="module-dot" aria-hidden="true"></span>
         <span class="drawer-title">INDEX // 展品名录</span>
-        <span id="drawer-count" class="drawer-count tabular">07</span>
+        <span id="drawer-count" class="drawer-count tabular">09</span>
       </div>
       <button id="btn-collapse-left" class="icon-btn" type="button" title="折叠展品名录" aria-label="折叠展品名录">◀</button>
     </div>
     <nav class="drawer-filter-bar" aria-label="展品分类筛选">
       <button class="filter-pill is-active" type="button" data-filter="all">全部</button>
       <button class="filter-pill" type="button" data-filter="space">航天</button>
-      <button class="filter-pill" type="button" data-filter="rail">轨道</button>
       <button class="filter-pill" type="button" data-filter="ocean">海洋</button>
-      <button class="filter-pill" type="button" data-filter="blueprint">蓝图</button>
+      <button class="filter-pill" type="button" data-filter="aviation">航空</button>
+      <button class="filter-pill" type="button" data-filter="rail">轨道</button>
+      <button class="filter-pill" type="button" data-filter="land">陆地</button>
     </nav>
     <div id="exhibit-list" class="exhibit-list" role="listbox" aria-label="展品列表"></div>
   </aside>
@@ -3020,482 +3034,627 @@
      * 1. Dual-Mode Data Registry (100% Compatible with exhibits.json)
      * ===================================================================== */
     const DEFAULT_EXHIBITS = [
+  {
+    "id": "big-boy-4014",
+    "year": 1941,
+    "eraLabel": "1941 蒸汽时代",
+    "title": "Big Boy 4014",
+    "shortTitle": "大男孩蒸汽机车",
+    "subtitle": "联合太平洋 4-8-8-4 巨型蒸汽机车",
+    "category": "rail",
+    "categoryLabel": "轨道传奇",
+    "themeColor": "#F59E0B",
+    "secondaryColor": "#FDE68A",
+    "orbitRadius": 12.5,
+    "orbitSpeed": 0.085,
+    "initialAngle": 0.65,
+    "specs": [
       {
-            "id": "big-boy-4014",
-            "year": 1941,
-            "eraLabel": "1941 蒸汽时代",
-            "title": "Big Boy 4014",
-            "subtitle": "联合太平洋 4-8-8-4 巨型蒸汽机车",
-            "category": "rail",
-            "categoryLabel": "轨道传奇",
-            "themeColor": "#F59E0B",
-            "secondaryColor": "#FDE68A",
-            "orbitRadius": 12.5,
-            "orbitSpeed": 0.085,
-            "initialAngle": 0.65,
-            "specs": [
-                  {
-                        "label": "车体全长",
-                        "value": "40.5",
-                        "unit": "m"
-                  },
-                  {
-                        "label": "满载总重",
-                        "value": "548",
-                        "unit": "t"
-                  },
-                  {
-                        "label": "牵引功率",
-                        "value": "6,290",
-                        "unit": "hp"
-                  }
-            ],
-            "annotations": [
-                  {
-                        "label": "高压火箱锅炉",
-                        "detail": "20.7 bar 过热蒸汽",
-                        "anchor": [
-                              0.35,
-                              0.85,
-                              0.0
-                        ],
-                        "side": "left"
-                  },
-                  {
-                        "label": "4-8-8-4 铰接动轮",
-                        "detail": "16 动轮分节过弯",
-                        "anchor": [
-                              0.75,
-                              0.05,
-                              0.25
-                        ],
-                        "side": "right"
-                  },
-                  {
-                        "label": "巨型煤水车",
-                        "detail": "28 吨煤 · 95 吨水",
-                        "anchor": [
-                              -1.85,
-                              0.42,
-                              0.0
-                        ],
-                        "side": "left"
-                  }
-            ],
-            "highlights": "看它像巨龙一样分节转弯的铰接底盘，16 个巨大动轮同时发力翻越落基山脉。",
-            "url": "./exhibits/big-boy-4014.html",
-            "status": "live",
-            "iconType": "big-boy",
-            "timelineShort": "大男孩"
+        "label": "车体全长",
+        "value": "40.5",
+        "unit": "m"
       },
       {
-            "id": "saturn-v",
-            "year": 1969,
-            "eraLabel": "1969 阿波罗登月",
-            "title": "NASA 土星五号",
-            "subtitle": "阿波罗 11 号三级超重型登月火箭",
-            "category": "space",
-            "categoryLabel": "航天探索",
-            "themeColor": "#F97316",
-            "secondaryColor": "#38BDF8",
-            "orbitRadius": 20.5,
-            "orbitSpeed": 0.058,
-            "initialAngle": 2.45,
-            "specs": [
-                  {
-                        "label": "箭体全高",
-                        "value": "110.6",
-                        "unit": "m"
-                  },
-                  {
-                        "label": "起飞推力",
-                        "value": "34.5",
-                        "unit": "MN"
-                  },
-                  {
-                        "label": "地月运力",
-                        "value": "48.6",
-                        "unit": "t"
-                  }
-            ],
-            "annotations": [
-                  {
-                        "label": "阿波罗指令舱",
-                        "detail": "3 人乘组 · 逃逸塔",
-                        "anchor": [
-                              -0.35,
-                              2.35,
-                              0.0
-                        ],
-                        "side": "left"
-                  },
-                  {
-                        "label": "S-II 液氢液氧级",
-                        "detail": "5×J-2 真空引擎",
-                        "anchor": [
-                              0.15,
-                              1.05,
-                              0.25
-                        ],
-                        "side": "right"
-                  },
-                  {
-                        "label": "5×F-1 一级推力",
-                        "detail": "34.5 MN · 13 t/s",
-                        "anchor": [
-                              0.42,
-                              -0.45,
-                              0.25
-                        ],
-                        "side": "left"
-                  }
-            ],
-            "highlights": "5 台 F-1 巨型发动机同时点火，每秒吞掉 13 吨推进剂，把宇航员送上 38 万公里外的月球。",
-            "url": "./exhibits/saturn-v.html",
-            "status": "live",
-            "iconType": "saturn-v",
-            "timelineShort": "土星五号"
+        "label": "满载总重",
+        "value": "548",
+        "unit": "t"
       },
       {
-            "id": "iss",
-            "year": 1998,
-            "eraLabel": "1998 轨道家园",
-            "title": "国际空间站 ISS",
-            "subtitle": "近地轨道人类常驻太空实验室",
-            "category": "space",
-            "categoryLabel": "航天探索",
-            "themeColor": "#2EC4A6",
-            "secondaryColor": "#D9A74A",
-            "orbitRadius": 28.8,
-            "orbitSpeed": 0.042,
-            "initialAngle": 3.55,
-            "specs": [
-                  {
-                        "label": "桁架翼展",
-                        "value": "109.0",
-                        "unit": "m"
-                  },
-                  {
-                        "label": "轨道速度",
-                        "value": "7.66",
-                        "unit": "km/s"
-                  },
-                  {
-                        "label": "日出次数",
-                        "value": "16",
-                        "unit": "次/日"
-                  }
-            ],
-            "annotations": [
-                  {
-                        "label": "琥珀金太阳能帆板",
-                        "detail": "8 组双面 Kapton 供电翼",
-                        "anchor": [
-                              1.22,
-                              1.24,
-                              0.45
-                        ],
-                        "side": "right"
-                  },
-                  {
-                        "label": "中心加压实验舱群",
-                        "detail": "916 立方米微重力空间",
-                        "anchor": [
-                              0.0,
-                              1.28,
-                              0.15
-                        ],
-                        "side": "left"
-                  },
-                  {
-                        "label": "对接龙飞船与穹顶舱",
-                        "detail": "360 度俯瞰蔚蓝地球",
-                        "anchor": [
-                              0.0,
-                              1.15,
-                              0.95
-                        ],
-                        "side": "right"
-                  }
-            ],
-            "highlights": "像太空乐高一样在轨拼接而成的足球场大小空间站，每 90 分钟环绕地球一整圈，在穹顶舱俯瞰蔚蓝地球。",
-            "url": "./exhibits/iss.html",
-            "status": "live",
-            "iconType": "iss",
-            "timelineShort": "国际空间站"
-      },
-      {
-            "id": "shandong-cv17",
-            "year": 2019,
-            "eraLabel": "2019 深蓝航母",
-            "title": "山东舰航母 CV-17",
-            "subtitle": "中国首艘国产滑跃起飞常规动力航母",
-            "category": "ocean",
-            "categoryLabel": "深蓝海洋",
-            "themeColor": "#0F5C4D",
-            "secondaryColor": "#D9A74A",
-            "orbitRadius": 36.2,
-            "orbitSpeed": 0.026,
-            "initialAngle": 5.55,
-            "specs": [
-                  {
-                        "label": "舰体全长",
-                        "value": "305.0",
-                        "unit": "m"
-                  },
-                  {
-                        "label": "满载排水",
-                        "value": "65,000",
-                        "unit": "t"
-                  },
-                  {
-                        "label": "滑跃倾角",
-                        "value": "12",
-                        "unit": "°"
-                  }
-            ],
-            "annotations": [
-                  {
-                        "label": "12° 上翘滑跃甲板",
-                        "detail": "舰艏 17 舷号 · 歼-15 跃飞",
-                        "anchor": [
-                              1.18,
-                              0.62,
-                              0.0
-                        ],
-                        "side": "right"
-                  },
-                  {
-                        "label": "双层舰桥舰岛",
-                        "detail": "346A 相控阵雷达 · 航海舰桥",
-                        "anchor": [
-                              -0.36,
-                              1.02,
-                              -0.24
-                        ],
-                        "side": "left"
-                  },
-                  {
-                        "label": "斜角甲板与舰载机",
-                        "detail": "歼-15 飞鲨 · 直-18 编队",
-                        "anchor": [
-                              -0.68,
-                              0.66,
-                              0.18
-                        ],
-                        "side": "left"
-                  }
-            ],
-            "highlights": "看歼-15 飞鲨舰载机冲上 12° 上翘滑跃甲板腾空而起，探索双层舰岛 346A 相控阵雷达与斜角阻拦甲板的精妙配合。",
-            "url": "./exhibits/shandong-cv17.html",
-            "status": "live",
-            "iconType": "carrier",
-            "timelineShort": "山东舰"
-      },
-      {
-            "id": "starship",
-            "year": 2026,
-            "eraLabel": "2026 星舰纪元",
-            "title": "SpaceX 星舰",
-            "subtitle": "Block 2 完全可复用深空运载系统",
-            "category": "space",
-            "categoryLabel": "航天探索",
-            "themeColor": "#0A84FF",
-            "secondaryColor": "#64D2FF",
-            "orbitRadius": 42.6,
-            "orbitSpeed": 0.019,
-            "initialAngle": 4.55,
-            "specs": [
-                  {
-                        "label": "系统总高",
-                        "value": "123.1",
-                        "unit": "m"
-                  },
-                  {
-                        "label": "起飞推力",
-                        "value": "74.4",
-                        "unit": "MN"
-                  },
-                  {
-                        "label": "猛禽引擎",
-                        "value": "33+6",
-                        "unit": "台"
-                  }
-            ],
-            "annotations": [
-                  {
-                        "label": "哑黑六边形隔热瓦",
-                        "detail": "18,000 块陶瓷热盾",
-                        "anchor": [
-                              0.35,
-                              1.85,
-                              0.25
-                        ],
-                        "side": "right"
-                  },
-                  {
-                        "label": "304L 不锈钢箭体",
-                        "detail": "热分离环 · 筷子回收",
-                        "anchor": [
-                              -0.25,
-                              0.88,
-                              0.22
-                        ],
-                        "side": "left"
-                  },
-                  {
-                        "label": "33×猛禽发动机",
-                        "detail": "74.4 MN · 液氧甲烷",
-                        "anchor": [
-                              -0.32,
-                              -0.58,
-                              0.2
-                        ],
-                        "side": "left"
-                  }
-            ],
-            "highlights": "观察发射塔“筷子”机械臂如何凌空夹住 71 米高的助推器，以及 18,000 块黑色六边形隔热瓦。",
-            "url": "./exhibits/starship.html?v=3060185",
-            "status": "live",
-            "iconType": "starship",
-            "timelineShort": "星舰"
-      },
-      {
-      "id": "f1-racing-car",
-      "year": 2026,
-      "eraLabel": "2026 地面极速",
-      "title": "F1 现代一级方程式赛车",
-      "subtitle": "地面效应空气动力学与 1.6L V6 涡轮混动机械巅峰",
-      "category": "speed",
-      "categoryLabel": "地面极速",
-      "themeColor": "#0F5C4D",
-      "secondaryColor": "#2EC4A6",
-      "orbitRadius": 48.8,
-      "orbitSpeed": 0.016,
-      "initialAngle": 2.95,
-      "specs": [
-            {
-                  "label": "最高尾速",
-                  "value": "352",
-                  "unit": "km/h"
-            },
-            {
-                  "label": "综合马力",
-                  "value": "1,000",
-                  "unit": "hp"
-            },
-            {
-                  "label": "峰值下压力",
-                  "value": "5.5",
-                  "unit": "G"
-            }
-      ],
-      "annotations": [
-            {
-                  "label": "四层碳纤维前翼",
-                  "detail": "前轴下压力与气流外洗",
-                  "anchor": [
-                        1.42,
-                        0.34,
-                        0.0
-                  ],
-                  "side": "right"
-            },
-            {
-                  "label": "碳纤单体壳 & Halo",
-                  "detail": "12 吨承重钛合金守护环",
-                  "anchor": [
-                        0.22,
-                        0.72,
-                        0.0
-                  ],
-                  "side": "right"
-            },
-            {
-                  "label": "1.6L V6 涡轮混动",
-                  "detail": "热效率 >50% · MGU-K/H",
-                  "anchor": [
-                        -0.55,
-                        0.56,
-                        0.25
-                  ],
-                  "side": "left"
-            }
-      ],
-      "highlights": "揭开空气动力学碳纤维外壳，直击热效率超 50% 的 1.6L V6 混动心脏、钛合金 Halo 生存舱与 352 km/h DRS 冲刺火光。",
-      "url": "./exhibits/f1-racing-car.html",
-      "status": "live",
-      "iconType": "f1",
-      "timelineShort": "F1 赛车"
-},
-      {
-            "id": "concorde",
-            "year": 1976,
-            "eraLabel": "FUTURE 未来展馆",
-            "title": "协和超音速客机",
-            "subtitle": "2.04 马赫三角翼民航传奇（筹备中）",
-            "category": "blueprint",
-            "categoryLabel": "筹备蓝图",
-            "themeColor": "#38BDF8",
-            "secondaryColor": "#7DD3FC",
-            "orbitRadius": 54.6,
-            "orbitSpeed": 0.014,
-            "initialAngle": 1.35,
-            "specs": [
-                  {
-                        "label": "巡航速度",
-                        "value": "2.04",
-                        "unit": "Mach"
-                  },
-                  {
-                        "label": "巡航高度",
-                        "value": "18.3",
-                        "unit": "km"
-                  },
-                  {
-                        "label": "跨洋航时",
-                        "value": "3.5",
-                        "unit": "h"
-                  }
-            ],
-            "annotations": [
-                  {
-                        "label": "下垂式机头",
-                        "detail": "起降下偏 12.5 度",
-                        "anchor": [
-                              1.45,
-                              0.52,
-                              0.0
-                        ],
-                        "side": "right"
-                  },
-                  {
-                        "label": "双曲面三角翼",
-                        "detail": "2.04 马赫巡航气动",
-                        "anchor": [
-                              -0.35,
-                              0.55,
-                              0.72
-                        ],
-                        "side": "left"
-                  },
-                  {
-                        "label": "奥林匹斯加力引擎",
-                        "detail": "4 台超音速涡喷",
-                        "anchor": [
-                              -1.0,
-                              0.45,
-                              -0.35
-                        ],
-                        "side": "left"
-                  }
-            ],
-            "highlights": "筹备中：探索可下垂 12.5 度的机头如何帮助飞行员看清跑道，以及超音速飞行时热胀伸长的机身。",
-            "url": "./exhibits/concorde.html",
-            "status": "blueprint",
-            "iconType": "concorde",
-            "timelineShort": "协和号"
+        "label": "牵引功率",
+        "value": "6,290",
+        "unit": "hp"
       }
+    ],
+    "annotations": [
+      {
+        "label": "高压火箱锅炉",
+        "detail": "20.7 bar 过热蒸汽",
+        "anchor": [
+          0.35,
+          0.85,
+          0.0
+        ],
+        "side": "left"
+      },
+      {
+        "label": "4-8-8-4 铰接动轮",
+        "detail": "16 动轮分节过弯",
+        "anchor": [
+          0.75,
+          0.05,
+          0.25
+        ],
+        "side": "right"
+      },
+      {
+        "label": "巨型煤水车",
+        "detail": "28 吨煤 · 95 吨水",
+        "anchor": [
+          -1.85,
+          0.42,
+          0.0
+        ],
+        "side": "left"
+      }
+    ],
+    "highlights": "看它像巨龙一样分节转弯的铰接底盘，16 个巨大动轮同时发力翻越落基山脉。",
+    "url": "./exhibits/big-boy-4014.html",
+    "status": "live",
+    "iconType": "big-boy",
+    "timelineShort": "大男孩"
+  },
+  {
+    "id": "saturn-v",
+    "year": 1969,
+    "eraLabel": "1969 阿波罗登月",
+    "title": "NASA 土星五号",
+    "shortTitle": "土星五号",
+    "subtitle": "阿波罗 11 号三级超重型登月火箭",
+    "category": "space",
+    "categoryLabel": "航天探索",
+    "themeColor": "#F97316",
+    "secondaryColor": "#38BDF8",
+    "orbitRadius": 19.2,
+    "orbitSpeed": 0.062,
+    "initialAngle": 2.35,
+    "specs": [
+      {
+        "label": "箭体全高",
+        "value": "110.6",
+        "unit": "m"
+      },
+      {
+        "label": "起飞推力",
+        "value": "34.5",
+        "unit": "MN"
+      },
+      {
+        "label": "地月运力",
+        "value": "48.6",
+        "unit": "t"
+      }
+    ],
+    "annotations": [
+      {
+        "label": "阿波罗指令舱",
+        "detail": "3 人乘组 · 逃逸塔",
+        "anchor": [
+          -0.35,
+          2.35,
+          0.0
+        ],
+        "side": "left"
+      },
+      {
+        "label": "S-II 液氢液氧级",
+        "detail": "5×J-2 真空引擎",
+        "anchor": [
+          0.15,
+          1.05,
+          0.25
+        ],
+        "side": "right"
+      },
+      {
+        "label": "5×F-1 一级推力",
+        "detail": "34.5 MN · 13 t/s",
+        "anchor": [
+          0.42,
+          -0.45,
+          0.25
+        ],
+        "side": "left"
+      }
+    ],
+    "highlights": "5 台 F-1 巨型发动机同时点火，每秒吞掉 13 吨推进剂，把宇航员送上 38 万公里外的月球。",
+    "url": "./exhibits/saturn-v.html",
+    "status": "live",
+    "iconType": "saturn-v",
+    "timelineShort": "土星五号"
+  },
+  {
+    "id": "concorde",
+    "year": 1976,
+    "eraLabel": "1976 超音速纪元",
+    "title": "协和超音速客机",
+    "shortTitle": "协和号",
+    "subtitle": "2.04 马赫三角翼民航传奇",
+    "category": "aviation",
+    "categoryLabel": "超音速航空",
+    "themeColor": "#0F5C4D",
+    "secondaryColor": "#B48332",
+    "orbitRadius": 25.5,
+    "orbitSpeed": 0.048,
+    "initialAngle": 1.25,
+    "specs": [
+      {
+        "label": "巡航速度",
+        "value": "2.04",
+        "unit": "Mach"
+      },
+      {
+        "label": "巡航高度",
+        "value": "18.3",
+        "unit": "km"
+      },
+      {
+        "label": "跨洋航时",
+        "value": "3.5",
+        "unit": "h"
+      }
+    ],
+    "annotations": [
+      {
+        "label": "下垂式机头",
+        "detail": "起降下偏 12.5 度",
+        "anchor": [
+          1.45,
+          0.52,
+          0.0
+        ],
+        "side": "right"
+      },
+      {
+        "label": "双曲面三角翼",
+        "detail": "2.04 马赫巡航气动",
+        "anchor": [
+          -0.35,
+          0.55,
+          0.72
+        ],
+        "side": "left"
+      },
+      {
+        "label": "奥林匹斯加力引擎",
+        "detail": "4 台超音速涡喷",
+        "anchor": [
+          -1.0,
+          0.45,
+          -0.35
+        ],
+        "side": "left"
+      }
+    ],
+    "highlights": "探索可下垂 12.5° 的尖机鼻与耐热护目镜联动、4 台奥林匹斯 593 加力马赫环，以及 2.04 马赫 127°C 热胀与 13 组油箱重心配平。",
+    "url": "./exhibits/concorde.html",
+    "status": "live",
+    "iconType": "concorde",
+    "timelineShort": "协和号"
+  },
+  {
+    "id": "iss",
+    "year": 1998,
+    "eraLabel": "1998 轨道家园",
+    "title": "国际空间站 ISS",
+    "shortTitle": "国际空间站",
+    "subtitle": "近地轨道人类常驻太空实验室",
+    "category": "space",
+    "categoryLabel": "航天探索",
+    "themeColor": "#2EC4A6",
+    "secondaryColor": "#D9A74A",
+    "orbitRadius": 31.8,
+    "orbitSpeed": 0.038,
+    "initialAngle": 3.55,
+    "specs": [
+      {
+        "label": "桁架翼展",
+        "value": "109.0",
+        "unit": "m"
+      },
+      {
+        "label": "轨道速度",
+        "value": "7.66",
+        "unit": "km/s"
+      },
+      {
+        "label": "日出次数",
+        "value": "16",
+        "unit": "次/日"
+      }
+    ],
+    "annotations": [
+      {
+        "label": "琥珀金太阳能帆板",
+        "detail": "8 组双面 Kapton 供电翼",
+        "anchor": [
+          1.22,
+          1.24,
+          0.45
+        ],
+        "side": "right"
+      },
+      {
+        "label": "中心加压实验舱群",
+        "detail": "916 立方米微重力空间",
+        "anchor": [
+          0.0,
+          1.28,
+          0.15
+        ],
+        "side": "left"
+      },
+      {
+        "label": "对接龙飞船与穹顶舱",
+        "detail": "360 度俯瞰蔚蓝地球",
+        "anchor": [
+          0.0,
+          1.15,
+          0.95
+        ],
+        "side": "right"
+      }
+    ],
+    "highlights": "像太空乐高一样在轨拼接而成的足球场大小空间站，每 90 分钟环绕地球一整圈，在穹顶舱俯瞰蔚蓝地球。",
+    "url": "./exhibits/iss.html",
+    "status": "live",
+    "iconType": "iss",
+    "timelineShort": "空间站"
+  },
+  {
+    "id": "shandong-cv17",
+    "year": 2019,
+    "eraLabel": "2019 深蓝航母",
+    "title": "山东舰航母 CV-17",
+    "shortTitle": "山东舰",
+    "subtitle": "中国首艘国产滑跃起飞常规动力航母",
+    "category": "ocean",
+    "categoryLabel": "深蓝海洋",
+    "themeColor": "#0F5C4D",
+    "secondaryColor": "#D9A74A",
+    "orbitRadius": 37.8,
+    "orbitSpeed": 0.028,
+    "initialAngle": 5.45,
+    "specs": [
+      {
+        "label": "舰体全长",
+        "value": "305.0",
+        "unit": "m"
+      },
+      {
+        "label": "满载排水",
+        "value": "65,000",
+        "unit": "t"
+      },
+      {
+        "label": "滑跃倾角",
+        "value": "12",
+        "unit": "°"
+      }
+    ],
+    "annotations": [
+      {
+        "label": "12° 上翘滑跃甲板",
+        "detail": "舰艏 17 舷号 · 歼-15 跃飞",
+        "anchor": [
+          1.18,
+          0.62,
+          0.0
+        ],
+        "side": "right"
+      },
+      {
+        "label": "双层舰桥舰岛",
+        "detail": "346A 相控阵雷达 · 航海舰桥",
+        "anchor": [
+          -0.36,
+          1.02,
+          -0.24
+        ],
+        "side": "left"
+      },
+      {
+        "label": "斜角甲板与舰载机",
+        "detail": "歼-15 飞鲨 · 直-18 编队",
+        "anchor": [
+          -0.68,
+          0.66,
+          0.18
+        ],
+        "side": "left"
+      }
+    ],
+    "highlights": "看歼-15 飞鲨舰载机冲上 12° 上翘滑跃甲板腾空而起，探索双层舰岛 346A 相控阵雷达与斜角阻拦甲板的精妙配合。",
+    "url": "./exhibits/shandong-cv17.html",
+    "status": "live",
+    "iconType": "carrier",
+    "timelineShort": "山东舰"
+  },
+  {
+    "id": "starship",
+    "year": 2026,
+    "eraLabel": "2026 星舰纪元",
+    "title": "SpaceX 星舰",
+    "shortTitle": "SpaceX 星舰",
+    "subtitle": "Block 2 完全可复用深空运载系统",
+    "category": "space",
+    "categoryLabel": "航天探索",
+    "themeColor": "#0A84FF",
+    "secondaryColor": "#64D2FF",
+    "orbitRadius": 43.6,
+    "orbitSpeed": 0.021,
+    "initialAngle": 4.45,
+    "specs": [
+      {
+        "label": "系统总高",
+        "value": "123.1",
+        "unit": "m"
+      },
+      {
+        "label": "起飞推力",
+        "value": "74.4",
+        "unit": "MN"
+      },
+      {
+        "label": "猛禽引擎",
+        "value": "33+6",
+        "unit": "台"
+      }
+    ],
+    "annotations": [
+      {
+        "label": "哑黑六边形隔热瓦",
+        "detail": "18,000 块陶瓷热盾",
+        "anchor": [
+          0.35,
+          1.85,
+          0.25
+        ],
+        "side": "right"
+      },
+      {
+        "label": "304L 不锈钢箭体",
+        "detail": "热分离环 · 筷子回收",
+        "anchor": [
+          -0.25,
+          0.88,
+          0.22
+        ],
+        "side": "left"
+      },
+      {
+        "label": "33×猛禽发动机",
+        "detail": "74.4 MN · 液氧甲烷",
+        "anchor": [
+          -0.32,
+          -0.58,
+          0.2
+        ],
+        "side": "left"
+      }
+    ],
+    "highlights": "观察发射塔“筷子”机械臂如何凌空夹住 71 米高的助推器，以及 18,000 块黑色六边形隔热瓦。",
+    "url": "./exhibits/starship.html",
+    "status": "live",
+    "iconType": "starship",
+    "timelineShort": "星舰"
+  },
+  {
+    "id": "f1-racing-car",
+    "year": 2026,
+    "eraLabel": "2026 地面极速",
+    "title": "F1 2026 极速赛车",
+    "shortTitle": "F1 赛车",
+    "subtitle": "2026 FIA 主动气动与 1.6L V6 涡轮混动",
+    "category": "land",
+    "categoryLabel": "陆地极速",
+    "themeColor": "#0F5C4D",
+    "secondaryColor": "#2EC4A6",
+    "orbitRadius": 49.0,
+    "orbitSpeed": 0.017,
+    "initialAngle": 2.95,
+    "specs": [
+      {
+        "label": "最高尾速",
+        "value": "355",
+        "unit": "km/h"
+      },
+      {
+        "label": "电机功率",
+        "value": "350",
+        "unit": "kW"
+      },
+      {
+        "label": "整车最低重",
+        "value": "768",
+        "unit": "kg"
+      }
+    ],
+    "annotations": [
+      {
+        "label": "四层碳纤维前翼",
+        "detail": "前轴下压力与气流外洗",
+        "anchor": [
+          1.42,
+          0.34,
+          0.0
+        ],
+        "side": "right"
+      },
+      {
+        "label": "碳纤单体壳 & Halo",
+        "detail": "12 吨承重钛合金守护环",
+        "anchor": [
+          0.22,
+          0.72,
+          0.0
+        ],
+        "side": "right"
+      },
+      {
+        "label": "1.6L V6 涡轮混动",
+        "detail": "热效率 >50% · MGU-K/H",
+        "anchor": [
+          -0.55,
+          0.56,
+          0.25
+        ],
+        "side": "left"
+      }
+    ],
+    "highlights": "近距离鉴赏 2×2 碳纤维编织、4 支 2026 车队高光清漆涂装、倍耐力 P ZERO 轮胎与钻孔碳陶刹车盘，体验主动风洞与亚斯码头双车对决。",
+    "url": "./exhibits/f1-racing-car.html",
+    "status": "live",
+    "iconType": "f1",
+    "timelineShort": "F1 赛车"
+  },
+  {
+    "id": "disney-adventure",
+    "year": 2026,
+    "eraLabel": "2026 海上乐园",
+    "title": "迪士尼探险号邮轮",
+    "shortTitle": "迪士尼探险号",
+    "subtitle": "208,108 GT · 19 层甲板海上主题度假城",
+    "category": "ocean",
+    "categoryLabel": "深蓝海洋",
+    "themeColor": "#0F5C4D",
+    "secondaryColor": "#D9A74A",
+    "orbitRadius": 54.2,
+    "orbitSpeed": 0.013,
+    "initialAngle": 0.35,
+    "specs": [
+      {
+        "label": "总吨位",
+        "value": "208,108",
+        "unit": "GT"
+      },
+      {
+        "label": "船体全长",
+        "value": "342.7",
+        "unit": "m"
+      },
+      {
+        "label": "甲板层数",
+        "value": "19",
+        "unit": "层"
+      }
+    ],
+    "annotations": [
+      {
+        "label": "四座标志性红黑烟囱",
+        "detail": "经典邮轮轮廓 · 浮雕金边徽章",
+        "anchor": [
+          0.15,
+          1.08,
+          0.0
+        ],
+        "side": "right"
+      },
+      {
+        "label": "250m 海上过山车",
+        "detail": "Ironcycle 桁架钢轨环绕顶层甲板",
+        "anchor": [
+          -0.55,
+          1.02,
+          0.28
+        ],
+        "side": "left"
+      },
+      {
+        "label": "3×ABB 全回转吊舱",
+        "detail": "96 MW 绿色甲醇混合动力",
+        "anchor": [
+          -1.1,
+          0.25,
+          0.0
+        ],
+        "side": "left"
+      }
+    ],
+    "highlights": "畅游马六甲海峡物理海浪，6 层垂直爆炸拆解 19 层发光阳台客舱、奇想花园中庭、250 米海上过山车与水下全回转推进吊舱。",
+    "url": "./exhibits/disney-adventure.html",
+    "status": "live",
+    "iconType": "disney-adventure",
+    "timelineShort": "探险号"
+  },
+  {
+    "id": "offroad-pickup",
+    "year": 2026,
+    "eraLabel": "1980s–2020s 越野传奇",
+    "title": "越野皮卡演进史",
+    "shortTitle": "越野皮卡",
+    "subtitle": "非承载梯形大梁 · 悬架革命与全地形四驱",
+    "category": "land",
+    "categoryLabel": "陆地极速",
+    "themeColor": "#B48332",
+    "secondaryColor": "#2EC4A6",
+    "orbitRadius": 59.4,
+    "orbitSpeed": 0.011,
+    "initialAngle": 1.85,
+    "specs": [
+      {
+        "label": "演进跨度",
+        "value": "40+",
+        "unit": "年"
+      },
+      {
+        "label": "离地间隙",
+        "value": "332",
+        "unit": "mm"
+      },
+      {
+        "label": "三把差速锁",
+        "value": "4×4",
+        "unit": "全地形"
+      }
+    ],
+    "annotations": [
+      {
+        "label": "雕塑宽体越野车身",
+        "detail": "高强度钢铝混合货箱",
+        "anchor": [
+          0.25,
+          0.88,
+          0.0
+        ],
+        "side": "right"
+      },
+      {
+        "label": "非承载梯形大梁",
+        "detail": "抗扭纵梁与传动轴",
+        "anchor": [
+          -0.25,
+          0.35,
+          0.25
+        ],
+        "side": "left"
+      },
+      {
+        "label": "37 寸防脱轮毂",
+        "detail": "长行程氮气减震悬架",
+        "anchor": [
+          0.85,
+          0.28,
+          0.45
+        ],
+        "side": "right"
+      }
+    ],
+    "highlights": "跨越 1980s–2020s 四十年机械演进，分层透视非承载梯形大梁、双叉臂氮气减震悬架、分动箱四驱与防脱轮毂如何征服戈壁岩石。",
+    "url": "./exhibits/offroad-pickup.html",
+    "status": "live",
+    "iconType": "offroad-pickup",
+    "timelineShort": "越野皮卡"
+  }
 ];
 
     /* =====================================================================
@@ -3506,6 +3665,7 @@
       'saturn-v': `<svg viewBox="0 0 24 24"><path d="M12 2l2.4 5v9.5L12 19l-2.4-2.5V7L12 2z"/><path d="M9.6 14.5L6.5 18v2l3.1-1.5"/><path d="M14.4 14.5L17.5 18v2l-3.1-1.5"/><path d="M10.5 19.5l1.5 2.5 1.5-2.5"/></svg>`,
       'starship': `<svg viewBox="0 0 24 24"><path d="M12 2.5c2 2 2.6 4.8 2.6 8.2v7.8H9.4v-7.8c0-3.4.6-6.2 2.6-8.2z"/><path d="M9.4 7.5L7 9.6v2.2l2.4-.8"/><path d="M14.6 7.5L17 9.6v2.2l-2.4-.8"/><path d="M9.4 14.5L6.8 17.5v2h2.6"/><path d="M14.6 14.5L17.2 17.5v2h-2.6"/></svg>`,
       'f1': `<svg viewBox="0 0 24 24"><path d="M2 15h4l2-4h7l3 2h4v2h-3l-2 2H6l-1-2H2z"/><circle cx="7" cy="17" r="2"/><circle cx="17.5" cy="17" r="2"/></svg>`,
+      'offroad-pickup': `<svg viewBox="0 0 24 24"><path d="M2 15h3l1.5-5h6l2.5 3h5l2 2v2h-2.5"/><path d="M7.5 17h7"/><circle cx="6.5" cy="17.5" r="2.2"/><circle cx="17" cy="17.5" r="2.2"/><path d="M6 10V8h5"/></svg>`,
       'concorde': `<svg viewBox="0 0 24 24"><path d="M21 12l-5.5-1.2-7-6.3H6.5l3 6.3-4.5.7-2-2H2l1 2.5-1 2.5h1l2-2 4.5.7-3 6.3h2l7-6.3L21 12z"/></svg>`,
       'iss': `<svg viewBox="0 0 24 24"><path d="M2 12h20"/><rect x="4" y="6" width="3" height="12" rx="0.5"/><rect x="17" y="6" width="3" height="12" rx="0.5"/><rect x="10" y="9" width="4" height="6" rx="1"/></svg>`,
       'carrier': `<svg viewBox="0 0 24 24"><path d="M2 15l2.5 4h15l2.5-4H2z"/><path d="M4 15l2-3h14l-1.5 3"/><path d="M14 12V7h3v5"/><path d="M15.5 7V5"/></svg>`
@@ -4337,7 +4497,7 @@
       powerPreference: 'high-performance'
     });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 900 ? 1.5 : 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -8905,6 +9065,133 @@
       return root;
     }
 
+    function buildOffroadPickupSculpture() {
+      const root = new THREE.Group();
+      const explodeParts = [];
+      const addPart = (obj, offset) => {
+        obj.userData.basePos = obj.position.clone();
+        obj.userData.explodeOffset = new THREE.Vector3(...offset);
+        explodeParts.push(obj);
+        root.add(obj);
+      };
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0x1e2426, metalness: 0.72, roughness: 0.36 });
+      const bodyMat = new THREE.MeshStandardMaterial({ color: 0x0f5c4d, metalness: 0.38, roughness: 0.28 });
+      const sandAccentMat = new THREE.MeshStandardMaterial({ color: 0xb48332, metalness: 0.65, roughness: 0.32 });
+      const glassMat = new THREE.MeshStandardMaterial({ color: 0x182529, metalness: 0.85, roughness: 0.12 });
+      const tireMat = new THREE.MeshStandardMaterial({ color: 0x16181a, metalness: 0.08, roughness: 0.86 });
+      const rimMat = new THREE.MeshStandardMaterial({ color: 0xc9a04e, metalness: 0.82, roughness: 0.24 });
+      const shockMat = new THREE.MeshStandardMaterial({ color: 0x2ec4a6, metalness: 0.65, roughness: 0.28 });
+
+      const chassisGrp = new THREE.Group();
+      [-0.28, 0.28].forEach(z => {
+        const rail = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.11, 0.10), frameMat);
+        rail.position.set(0, 0.34, z);
+        chassisGrp.add(rail);
+      });
+      [-0.75, 0.0, 0.75].forEach(x => {
+        const cross = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.09, 0.66), frameMat);
+        cross.position.set(x, 0.34, 0);
+        chassisGrp.add(cross);
+      });
+      const transferCase = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.20, 0.28), sandAccentMat);
+      transferCase.position.set(-0.08, 0.38, 0);
+      chassisGrp.add(transferCase);
+      addPart(chassisGrp, [0, -0.35, 0]);
+
+      const wheelGrp = new THREE.Group();
+      const wheelGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.26, 22);
+      wheelGeo.rotateX(Math.PI / 2);
+      const rimGeo = new THREE.CylinderGeometry(0.20, 0.20, 0.275, 16);
+      rimGeo.rotateX(Math.PI / 2);
+      [[-0.82, 0.36, 0.56], [-0.82, 0.36, -0.56], [0.82, 0.36, 0.56], [0.82, 0.36, -0.56]].forEach(([x, y, z]) => {
+        const w = new THREE.Mesh(wheelGeo, tireMat);
+        w.position.set(x, y, z);
+        wheelGrp.add(w);
+        const r = new THREE.Mesh(rimGeo, rimMat);
+        r.position.set(x, y, z);
+        wheelGrp.add(r);
+        const shock = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.34, 10), shockMat);
+        shock.position.set(x, y + 0.24, z * 0.62);
+        wheelGrp.add(shock);
+      });
+      addPart(wheelGrp, [0, -0.15, 0.35]);
+
+      const headMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xf59e0b, emissiveIntensity: 0.7, roughness: 0.2 });
+      const tailMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 0.6, roughness: 0.2 });
+      const bodyGrp = new THREE.Group();
+      const lowerBody = new THREE.Mesh(new THREE.BoxGeometry(2.56, 0.28, 1.04), bodyMat);
+      lowerBody.position.set(0.02, 0.68, 0);
+      bodyGrp.add(lowerBody);
+      // Wide-body sculpted fender flares
+      [[-0.82, 0.66, 0.54], [-0.82, 0.66, -0.54], [0.82, 0.66, 0.54], [0.82, 0.66, -0.54]].forEach(([x, y, z]) => {
+        const flare = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.14, 0.14), frameMat);
+        flare.position.set(x, y, z);
+        bodyGrp.add(flare);
+      });
+      // Power-dome hood & grille
+      const hood = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.16, 0.96), bodyMat);
+      hood.position.set(0.82, 0.88, 0);
+      bodyGrp.add(hood);
+      const grille = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.26, 0.88), frameMat);
+      grille.position.set(1.29, 0.74, 0);
+      bodyGrp.add(grille);
+      [-0.36, 0.36].forEach(z => {
+        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.10, 0.18), headMat);
+        hl.position.set(1.31, 0.78, z);
+        bodyGrp.add(hl);
+        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.14, 0.12), tailMat);
+        tl.position.set(-1.26, 0.76, z * 1.15);
+        bodyGrp.add(tl);
+      });
+      // Sculpted crew cab with raked windshield
+      const cab = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.42, 0.94), bodyMat);
+      cab.position.set(0.02, 1.04, 0);
+      bodyGrp.add(cab);
+      const glassSide = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.24, 0.96), glassMat);
+      glassSide.position.set(0.02, 1.07, 0);
+      bodyGrp.add(glassSide);
+      const windshield = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.30, 0.86), glassMat);
+      windshield.position.set(0.47, 1.05, 0);
+      windshield.rotation.z = 0.34;
+      bodyGrp.add(windshield);
+      // Open cargo bed walls & bed liner
+      const bedLiner = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.08, 0.88), frameMat);
+      bedLiner.position.set(-0.84, 0.78, 0);
+      bodyGrp.add(bedLiner);
+      // Heavy steel bumpers & brass skid plate
+      const bumperF = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 1.14), frameMat);
+      bumperF.position.set(1.35, 0.56, 0);
+      bodyGrp.add(bumperF);
+      const skid = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.05, 0.72), sandAccentMat);
+      skid.position.set(1.18, 0.44, 0);
+      skid.rotation.z = 0.48;
+      bodyGrp.add(skid);
+      addPart(bodyGrp, [0, 0.55, 0]);
+
+      const rackGrp = new THREE.Group();
+      const rack = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.05, 0.86), frameMat);
+      rack.position.set(0.02, 1.32, 0);
+      rackGrp.add(rack);
+      const lightBar = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.07, 0.76), shockMat);
+      lightBar.position.set(0.44, 1.34, 0);
+      rackGrp.add(lightBar);
+      const spare = new THREE.Mesh(wheelGeo, tireMat);
+      spare.scale.set(0.76, 0.76, 0.76);
+      spare.rotation.z = 0.52;
+      spare.position.set(-0.82, 0.96, 0);
+      rackGrp.add(spare);
+      addPart(rackGrp, [0, 1.12, 0]);
+
+      root.userData.explodeParts = explodeParts;
+      root.userData.updateAnimation = (t, explodeFactor = 0) => {
+        root.position.y = 0.04 + Math.sin(t * 1.5) * 0.012;
+        explodeParts.forEach((p) => {
+          p.position.copy(p.userData.basePos).addScaledVector(p.userData.explodeOffset, explodeFactor);
+        });
+      };
+      return root;
+    }
+
     function createSculptureForExhibit(exhibit) {
       let sc;
       switch (exhibit.iconType) {
@@ -8916,6 +9203,7 @@
         case 'iss': sc = buildISSSculpture(); break;
         case 'carrier': sc = buildCarrierSculpture(); break;
         case 'disney-adventure': sc = buildDisneyAdventureSculpture(); break;
+        case 'offroad-pickup': sc = buildOffroadPickupSculpture(); break;
         default: sc = buildStarshipSculpture(); break;
       }
       return applyV18SculpturePBR(sc, exhibit.iconType);
@@ -9599,6 +9887,7 @@
       'shandong-cv17':    [['ski-jump-14deg', '14° 滑跃甲板'], ['fresnel-lens', '光学助降系统'], ['arresting-wires', '甲板阻拦索']],
       'starship':         [['hot-staging-ring', '热分离环'], ['grid-fins', '不锈钢栅格翼'], ['mechazilla-arms', '筷子缓冲轨道']],
       'f1-racing-car':    [['mgu-k-hybrid', 'MGU-K 混动单元'], ['venturi-tunnel', '文丘里通道'], ['halo-titanium', 'Halo 钛合金保护架']],
+      'offroad-pickup': [],
       'disney-adventure': [['ironcycle-launch', 'Ironcycle 弹射轨'], ['lifeboat-davits', '救生艇吊架'], ['bridge-wings', '驾驶台翼桥']]
     };
 
@@ -10148,7 +10437,7 @@
       resetPanoramicView();
     });
 
-    document.getElementById('btn-deploy').addEventListener('click', () => showDeployGuideModal(null));
+    document.getElementById('btn-deploy')?.addEventListener('click', () => showDeployGuideModal(null));
     document.getElementById('btn-modal-close').addEventListener('click', closeModal);
     modalBackdrop.addEventListener('click', (e) => {
       if (e.target === modalBackdrop) closeModal();
@@ -10605,7 +10894,7 @@
      * 15.5 Live 48x48px Transparent Three.js 3D Brand Armillary Icon
      * ===================================================================== */
     const brandIconController = (() => {
-      const mount = document.getElementById('brand-3d-icon');
+      const mount = null; // Unified crisp SVG brand emblem replaces 2nd WebGL context
       if (!mount) return null;
       try {
         const iconRenderer = new THREE.WebGLRenderer({
@@ -11121,6 +11410,145 @@
       if (ld) ld.classList.add('is-collapsed');
       if (leb) leb.classList.add('is-visible');
     }
+  </script>
+
+  <!-- Unified Mobile One-Handed Exhibit Bar (<= 640px & Landscape Short Viewports) -->
+  <div id="ym-mobile-bar" class="hud-zone" aria-label="移动端展品快捷操作栏">
+    <div class="ym-mb-row-top">
+      <button id="ym-mb-prev" class="ym-mb-nav-btn" type="button" aria-label="上一座展品">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button id="ym-mb-info" class="ym-mb-title-btn" type="button" aria-label="展开当前展品档案">
+        <span id="ym-mb-meta" class="ym-mb-meta">NO.01 · 1941</span>
+        <span id="ym-mb-name" class="ym-mb-name">Big Boy 4014</span>
+      </button>
+      <button id="ym-mb-next" class="ym-mb-nav-btn" type="button" aria-label="下一座展品">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+    <div class="ym-mb-row-actions">
+      <button id="ym-mb-enter" type="button">
+        <span>进入 3D 展厅</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <button id="ym-mb-detail" class="ym-mb-sec-btn" type="button">档案</button>
+      <button id="ym-mb-explode" class="ym-mb-sec-btn" type="button">透视</button>
+    </div>
+  </div>
+
+  <script>
+    (function initHomeResponsiveShell() {
+      const mobileCatBtn = document.getElementById('btn-mobile-catalog');
+      const leftDrawer = document.getElementById('left-drawer');
+      const rightCard = document.getElementById('right-card');
+      const mbMeta = document.getElementById('ym-mb-meta');
+      const mbName = document.getElementById('ym-mb-name');
+      const mbEnter = document.getElementById('ym-mb-enter');
+      const mbPrev = document.getElementById('ym-mb-prev');
+      const mbNext = document.getElementById('ym-mb-next');
+      const mbDetail = document.getElementById('ym-mb-detail');
+      const mbInfo = document.getElementById('ym-mb-info');
+      const mbExplode = document.getElementById('ym-mb-explode');
+
+      function syncSheetBodyClass() {
+        const isNarrow = window.innerWidth <= 640;
+        const leftOpen = leftDrawer && !leftDrawer.classList.contains('is-collapsed');
+        const rightOpen = rightCard && rightCard.classList.contains('is-open');
+        document.body.classList.toggle('ym-home-sheet-open', isNarrow && (leftOpen || rightOpen));
+        if (mobileCatBtn) {
+          mobileCatBtn.classList.toggle('is-active', !!leftOpen);
+          mobileCatBtn.setAttribute('aria-expanded', leftOpen ? 'true' : 'false');
+        }
+      }
+
+      function syncMobileBarReadout() {
+        const num = document.getElementById('rc-num')?.textContent?.trim() || 'NO.01';
+        const year = document.getElementById('rc-year')?.textContent?.trim() || '';
+        const title = document.getElementById('rc-title')?.textContent?.trim() || '选择展品';
+        const ctaText = document.getElementById('primary-cta-text')?.textContent?.trim() || '进入 3D 展厅';
+        if (mbMeta) mbMeta.textContent = year ? `${num} · ${year}` : num;
+        if (mbName) mbName.textContent = title;
+        if (mbEnter) {
+          const span = mbEnter.querySelector('span');
+          if (span) span.textContent = ctaText;
+        }
+        const deskExplode = document.getElementById('btn-explode-toggle');
+        if (mbExplode && deskExplode) {
+          mbExplode.classList.toggle('is-active', deskExplode.classList.contains('is-active'));
+        }
+      }
+
+      if (mobileCatBtn) {
+        mobileCatBtn.addEventListener('click', () => {
+          const leftCollapsed = leftDrawer && leftDrawer.classList.contains('is-collapsed');
+          if (leftCollapsed) {
+            if (rightCard && rightCard.classList.contains('is-open')) {
+              document.getElementById('btn-close-card')?.click();
+            }
+            document.getElementById('left-expand-btn')?.click();
+          } else {
+            document.getElementById('btn-collapse-left')?.click();
+          }
+          setTimeout(syncSheetBodyClass, 30);
+        });
+      }
+
+      const openDossier = () => {
+        if (rightCard && !rightCard.classList.contains('is-open')) {
+          rightCard.classList.add('is-open');
+          rightCard.setAttribute('aria-hidden', 'false');
+        } else if (rightCard && rightCard.classList.contains('is-open')) {
+          document.getElementById('btn-close-card')?.click();
+        }
+        syncSheetBodyClass();
+      };
+
+      mbDetail?.addEventListener('click', openDossier);
+      mbInfo?.addEventListener('click', openDossier);
+      mbEnter?.addEventListener('click', () => document.getElementById('primary-cta')?.click());
+      mbPrev?.addEventListener('click', () => {
+        document.getElementById('btn-prev')?.click();
+        if (window.innerWidth <= 640 && rightCard) rightCard.classList.remove('is-open');
+        setTimeout(() => { syncMobileBarReadout(); syncSheetBodyClass(); }, 40);
+      });
+      mbNext?.addEventListener('click', () => {
+        document.getElementById('btn-next')?.click();
+        if (window.innerWidth <= 640 && rightCard) rightCard.classList.remove('is-open');
+        setTimeout(() => { syncMobileBarReadout(); syncSheetBodyClass(); }, 40);
+      });
+      mbExplode?.addEventListener('click', () => {
+        document.getElementById('btn-explode-toggle')?.click();
+        setTimeout(syncMobileBarReadout, 40);
+      });
+
+      const obsCfg = { attributes: true, attributeFilter: ['class'], subtree: true, childList: true, characterData: true };
+      if (leftDrawer) new MutationObserver(syncSheetBodyClass).observe(leftDrawer, { attributes: true, attributeFilter: ['class'] });
+      if (rightCard) new MutationObserver(() => { syncSheetBodyClass(); syncMobileBarReadout(); }).observe(rightCard, obsCfg);
+
+      const enforceNarrowCleanStart = () => {
+        if (window.innerWidth <= 640 && rightCard && rightCard.classList.contains('is-open')) {
+          rightCard.classList.remove('is-open');
+          rightCard.setAttribute('aria-hidden', 'true');
+        }
+        syncMobileBarReadout();
+        syncSheetBodyClass();
+      };
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth <= 640) {
+          if (leftDrawer && !leftDrawer.classList.contains('is-collapsed')) document.getElementById('btn-collapse-left')?.click();
+          if (rightCard && rightCard.classList.contains('is-open')) {
+            rightCard.classList.remove('is-open');
+            rightCard.setAttribute('aria-hidden', 'true');
+          }
+        }
+        syncSheetBodyClass();
+        syncMobileBarReadout();
+      });
+      window.addEventListener('orientationchange', () => setTimeout(() => { window.dispatchEvent(new Event('resize')); syncSheetBodyClass(); }, 180));
+      setTimeout(enforceNarrowCleanStart, 220);
+      setTimeout(syncMobileBarReadout, 600);
+    })();
   </script>
 </body>
 </html>

@@ -990,6 +990,8 @@
     }
   </style>
 
+  <link rel="stylesheet" href="../shared/museum-tokens.css" />
+  <link rel="stylesheet" href="../shared/museum-shell.css" />
 </head>
 <body>
   <div id="loader">
@@ -1011,13 +1013,13 @@
   <!-- ZONE 1: Single-Row 52px Swiss Topbar -->
   <header class="top-bar" id="top-bar">
     <div class="top-left-cluster">
-      <button id="btn-back-portal" class="back-portal-btn" type="button" data-portal="../index.html" aria-label="返回星图主馆" title="返回 3D 工程星图主馆">
+      <a id="btn-back-portal" class="back-portal-btn" href="../index.html" aria-label="返回星图主馆" title="返回 3D 工程星图主馆">
         <svg class="ui-ico-sm" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M19 12H5"/>
           <path d="M12 19l-7-7 7-7"/>
         </svg>
         <span>星图</span>
-      </button>
+      </a>
       <div class="brand">
         <div class="brand-badge" aria-hidden="true">
           <svg class="ui-ico-brand" viewBox="0 0 24 24">
@@ -1900,7 +1902,7 @@
       logarithmicDepthBuffer: true,
       powerPreference: 'high-performance'
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 900 ? 1.5 : 2));
     renderer.setSize(wrap.clientWidth, wrap.clientHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.10;
@@ -4766,7 +4768,7 @@
     document.getElementById('btn-cinema-mode').addEventListener('click', () => toggleCinemaMode());
     document.getElementById('btn-exit-cinema').addEventListener('click', () => toggleCinemaMode(false));
 
-    document.getElementById('btn-back-portal').addEventListener('click', () => {
+    document.getElementById('btn-back-portal')?.addEventListener('click', (ev) => { ev.preventDefault();
       if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
         // Navigate only if hosted in the museum directory structure
         if (window.location.pathname.includes('/exhibits/')) {
@@ -5506,5 +5508,6 @@
     })();
   </script>
 
+  <script type="module" src="../shared/museum-shell.js"></script>
 </body>
 </html>

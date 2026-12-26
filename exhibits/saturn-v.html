@@ -1591,6 +1591,8 @@
     }
   </style>
 
+  <link rel="stylesheet" href="../shared/museum-tokens.css" />
+  <link rel="stylesheet" href="../shared/museum-shell.css" />
 </head>
 <body>
   <div id="canvas-container"></div>
@@ -1660,10 +1662,10 @@
         <span class="tool-kbd">BGM</span>
       </button>
       <button class="tool-btn active" id="btn-audio" type="button" title="总静音开关（音效与背景音乐）" aria-label="关闭全部声音" aria-pressed="true">
-        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>音效</span>
       </button>
       <button class="tool-btn active" id="btn-toggle-panel" type="button" title="折叠或展开右侧讲解卡" aria-label="折叠右侧讲解卡" aria-pressed="true">
-        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="15" y1="3" x2="15" y2="21"/></svg><span>讲解</span>
       </button>
       <button class="tool-btn" id="btn-cinema" type="button" title="一键纯净影院模式 (H)" aria-label="一键纯净影院模式" aria-pressed="false">
         <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
@@ -2473,7 +2475,7 @@
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 900 ? 1.5 : 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -5034,7 +5036,7 @@
           <button class="shot-pill" id="s1-p2" type="button">${SVG_ICONS.camera}<span>98米小白房</span></button>
           <button class="shot-pill" id="s1-p3" type="button">${SVG_ICONS.camera}<span>4只压紧爪</span></button>
         `;
-        sidePanel.innerHTML = `<div class="drawer-handle-v83" data-close-drawer="1" role="button" tabindex="0" aria-label="收起讲解抽屉"><span class="drawer-handle-label">任务档案</span><span class="drawer-handle-bar"></span><span class="drawer-handle-label">收起 ▾</span></div>
+        sidePanel.innerHTML = `<div class="drawer-handle-v83" data-close-drawer="1" role="button" tabindex="0" aria-label="收起讲解抽屉"><span class="drawer-handle-label">任务档案</span><span class="drawer-handle-bar"></span><span class="drawer-handle-label">收起 ▾</span></div><div class="panel-env-header" aria-label="阿波罗光影环境切换"><div class="env-bar"><button class="env-btn${window._saturnEnv==='default'||!window._saturnEnv?' active':''}" type="button" data-saturn-env="default">卡角晴空</button><button class="env-btn${window._saturnEnv==='space'?' active':''}" type="button" data-saturn-env="space">轨域星夜</button><button class="env-btn${window._saturnEnv==='moon'?' active':''}" type="button" data-saturn-env="moon">阿波罗月昼</button></div></div>
           <div class="panel-header">
             <span class="mission-tag">第 1 关 · 发射台 LC-39A</span>
             <h2 class="mission-title">巨人身高、小白房与压紧爪</h2>
@@ -5094,7 +5096,7 @@
           <button class="shot-pill" id="s2-p2" type="button">${SVG_ICONS.flame}<span>仰拍F-1喷口</span></button>
           <button class="shot-pill" id="s2-p3" type="button">${SVG_ICONS.spark}<span>降噪大水幕</span></button>
         `;
-        sidePanel.innerHTML = `<div class="drawer-handle-v83" data-close-drawer="1" role="button" tabindex="0" aria-label="收起讲解抽屉"><span class="drawer-handle-label">任务档案</span><span class="drawer-handle-bar"></span><span class="drawer-handle-label">收起 ▾</span></div>
+        sidePanel.innerHTML = `<div class="drawer-handle-v83" data-close-drawer="1" role="button" tabindex="0" aria-label="收起讲解抽屉"><span class="drawer-handle-label">任务档案</span><span class="drawer-handle-bar"></span><span class="drawer-handle-label">收起 ▾</span></div><div class="panel-env-header" aria-label="阿波罗光影环境切换"><div class="env-bar"><button class="env-btn${window._saturnEnv==='default'||!window._saturnEnv?' active':''}" type="button" data-saturn-env="default">卡角晴空</button><button class="env-btn${window._saturnEnv==='space'?' active':''}" type="button" data-saturn-env="space">轨域星夜</button><button class="env-btn${window._saturnEnv==='moon'?' active':''}" type="button" data-saturn-env="moon">阿波罗月昼</button></div></div>
           <div class="panel-header">
             <span class="mission-tag">第 2 关 · 第一级 S-IC 拆解</span>
             <h2 class="mission-title">5 台 F-1 巨兽与气膜防烧穿</h2>
@@ -5150,7 +5152,7 @@
           <button class="shot-pill" id="s3-p2" type="button">${SVG_ICONS.flame}<span>沉底火箭与共底</span></button>
           <button class="shot-pill" id="s3-p3" type="button">${SVG_ICONS.cpu}<span>IBM大脑环</span></button>
         `;
-        sidePanel.innerHTML = `<div class="drawer-handle-v83" data-close-drawer="1" role="button" tabindex="0" aria-label="收起讲解抽屉"><span class="drawer-handle-label">任务档案</span><span class="drawer-handle-bar"></span><span class="drawer-handle-label">收起 ▾</span></div>
+        sidePanel.innerHTML = `<div class="drawer-handle-v83" data-close-drawer="1" role="button" tabindex="0" aria-label="收起讲解抽屉"><span class="drawer-handle-label">任务档案</span><span class="drawer-handle-bar"></span><span class="drawer-handle-label">收起 ▾</span></div><div class="panel-env-header" aria-label="阿波罗光影环境切换"><div class="env-bar"><button class="env-btn${window._saturnEnv==='default'||!window._saturnEnv?' active':''}" type="button" data-saturn-env="default">卡角晴空</button><button class="env-btn${window._saturnEnv==='space'?' active':''}" type="button" data-saturn-env="space">轨域星夜</button><button class="env-btn${window._saturnEnv==='moon'?' active':''}" type="button" data-saturn-env="moon">阿波罗月昼</button></div></div>
           <div class="panel-header">
             <span class="mission-tag">第 3 关 · 二三级氢氧与大脑环</span>
             <h2 class="mission-title">失重甩油、共底隔板与大脑环</h2>
@@ -5208,7 +5210,7 @@
           <button class="shot-pill" id="s4-p2" type="button">${SVG_ICONS.orbit}<span>掉头对准</span></button>
           <button class="shot-pill" id="s4-p3" type="button">${SVG_ICONS.cpu}<span>造水电池</span></button>
         `;
-        sidePanel.innerHTML = `<div class="drawer-handle-v83" data-close-drawer="1" role="button" tabindex="0" aria-label="收起讲解抽屉"><span class="drawer-handle-label">任务档案</span><span class="drawer-handle-bar"></span><span class="drawer-handle-label">收起 ▾</span></div>
+        sidePanel.innerHTML = `<div class="drawer-handle-v83" data-close-drawer="1" role="button" tabindex="0" aria-label="收起讲解抽屉"><span class="drawer-handle-label">任务档案</span><span class="drawer-handle-bar"></span><span class="drawer-handle-label">收起 ▾</span></div><div class="panel-env-header" aria-label="阿波罗光影环境切换"><div class="env-bar"><button class="env-btn${window._saturnEnv==='default'||!window._saturnEnv?' active':''}" type="button" data-saturn-env="default">卡角晴空</button><button class="env-btn${window._saturnEnv==='space'?' active':''}" type="button" data-saturn-env="space">轨域星夜</button><button class="env-btn${window._saturnEnv==='moon'?' active':''}" type="button" data-saturn-env="moon">阿波罗月昼</button></div></div>
           <div class="panel-header">
             <span class="mission-tag">第 4 关 · 太空换位对接 TD&E</span>
             <h2 class="mission-title">四瓣花苞与 180° 太空芭蕾</h2>
@@ -5271,7 +5273,7 @@
           <button class="shot-pill" id="s5-p3" type="button">${SVG_ICONS.arrowUp}<span>孤勇起飞</span></button>
           <button class="shot-pill" id="s5-p4" type="button">${SVG_ICONS.arrowDown}<span>烈焰落海</span></button>
         `;
-        sidePanel.innerHTML = `<div class="drawer-handle-v83" data-close-drawer="1" role="button" tabindex="0" aria-label="收起讲解抽屉"><span class="drawer-handle-label">任务档案</span><span class="drawer-handle-bar"></span><span class="drawer-handle-label">收起 ▾</span></div>
+        sidePanel.innerHTML = `<div class="drawer-handle-v83" data-close-drawer="1" role="button" tabindex="0" aria-label="收起讲解抽屉"><span class="drawer-handle-label">任务档案</span><span class="drawer-handle-bar"></span><span class="drawer-handle-label">收起 ▾</span></div><div class="panel-env-header" aria-label="阿波罗光影环境切换"><div class="env-bar"><button class="env-btn${window._saturnEnv==='default'||!window._saturnEnv?' active':''}" type="button" data-saturn-env="default">卡角晴空</button><button class="env-btn${window._saturnEnv==='space'?' active':''}" type="button" data-saturn-env="space">轨域星夜</button><button class="env-btn${window._saturnEnv==='moon'?' active':''}" type="button" data-saturn-env="moon">阿波罗月昼</button></div></div>
           <div class="panel-header">
             <span class="mission-tag">第 5 关 · 鹰号登月与烈焰归来</span>
             <h2 class="mission-title">金箔、触地探针与 36 倍音速回家</h2>
@@ -5471,6 +5473,17 @@
     const sidePanelDelegated = document.getElementById('side-panel');
     if (sidePanelDelegated) {
       sidePanelDelegated.addEventListener('click', (e) => {
+        const envBtn = e.target.closest('[data-saturn-env]');
+        if (envBtn) {
+          const mode = envBtn.getAttribute('data-saturn-env');
+          window._saturnEnv = mode;
+          setLightingProfile(mode);
+          if (mode === 'default') scene.background = new THREE.Color(0x07263b);
+          else scene.background = new THREE.Color(0x030407);
+          sidePanelDelegated.querySelectorAll('[data-saturn-env]').forEach(b => b.classList.toggle('active', b === envBtn));
+          sfx.playClick(660);
+          return;
+        }
         if (e.target.closest('.drawer-handle-v83')) {
           sfx.playClick(580);
           syncSaturnPanelState(true);
@@ -6553,5 +6566,6 @@
     })();
   </script>
 
+  <script type="module" src="../shared/museum-shell.js"></script>
 </body>
 </html>

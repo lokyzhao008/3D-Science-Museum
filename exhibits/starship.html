@@ -2794,6 +2794,8 @@
     }
   </style>
 
+  <link rel="stylesheet" href="../shared/museum-tokens.css" />
+  <link rel="stylesheet" href="../shared/museum-shell.css" />
 </head>
 <body>
   <div id="loader">
@@ -2880,6 +2882,14 @@
     </nav>
 
     <div class="top-right" role="toolbar" aria-label="视图与音效工具">
+            <button class="icon-btn" id="btn-bgm" type="button" title="星港深空氛围背景音乐开关" aria-label="背景音乐开关" aria-pressed="false">
+        <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"/>
+          <circle cx="6" cy="18" r="3"/>
+          <circle cx="18" cy="16" r="3"/>
+        </svg>
+        <span class="btn-label">BGM</span>
+      </button>
       <button class="icon-btn active" id="btn-sound" type="button" title="纯太空音效（无人声旁白，可随时静音）" aria-label="太空音效开关" aria-pressed="true">
         <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
@@ -2913,7 +2923,7 @@
           <rect x="3" y="4" width="18" height="16" rx="2"/>
           <path d="M15 4v16"/>
         </svg>
-      </button>
+      <span class="btn-label">讲解</span></button>
       <button class="icon-btn" id="btn-cinema" type="button" title="一键纯净影院模式 (快捷键 H)" aria-label="纯净影院模式" aria-pressed="false">
         <svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
@@ -3967,7 +3977,7 @@
       renderer = new THREE.WebGLRenderer({ antialias: false });
     }
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 900 ? 1.5 : 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.04;
     renderer.shadowMap.enabled = true;
@@ -8923,5 +8933,60 @@
     })();
   </script>
 
+    <script>
+    // V18 Unified Starbase Ambient BGM (Finite-Envelope Web Audio Chords, 0 continuousDrones)
+    (() => {
+      const btnBgm = document.getElementById('btn-bgm');
+      if (!btnBgm) return;
+      let ctx = null, timer = null, playing = false, step = 0;
+      const chords = [[146.83, 220.0, 293.66, 329.63], [130.81, 196.0, 261.63, 329.63], [116.54, 174.61, 233.08, 293.66], [130.81, 196.0, 246.94, 293.66]];
+      const playPulse = () => {
+        if (!playing) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!ctx) ctx = new AC();
+        if (ctx.state === 'suspended') ctx.resume();
+        const now = ctx.currentTime;
+        const chord = chords[step % chords.length];
+        step++;
+        chord.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const filter = ctx.createBiquadFilter();
+          osc.type = idx === 0 ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(900, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(idx === 0 ? 0.035 : 0.02, now + 0.9);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.6);
+          osc.connect(filter).connect(gain).connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 3.7);
+        });
+      };
+      btnBgm.addEventListener('click', () => {
+        playing = !playing;
+        btnBgm.classList.toggle('active', playing);
+        btnBgm.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        if (playing) {
+          playPulse();
+          timer = setInterval(playPulse, 3800);
+        } else if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && playing) {
+          playing = false;
+          if (timer) { clearInterval(timer); timer = null; }
+          btnBgm.classList.remove('active');
+          btnBgm.setAttribute('aria-pressed', 'false');
+        }
+      });
+    })();
+  </script>
+  <script type="module" src="../shared/museum-shell.js"></script>
 </body>
 </html>

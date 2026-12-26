@@ -1,0 +1,118 @@
+/* ==========================================================================
+ * 给右右的科学馆 · YOUYOU 3D MUSEUM
+ * Shared Design Tokens — Pure Optical Glass · Zero-Border Architecture
+ * ========================================================================== */
+
+:root {
+  /* -------------------- 1. Brand Dual-Accent System -------------------- */
+  --ym-viridian: #0F5C4D;            /* Primary CTA solid fill */
+  --ym-viridian-hover: #147562;      /* Primary CTA hover fill */
+  --ym-viridian-active: #0B473B;     /* Primary CTA active fill */
+  --ym-viridian-bright: #2EC4A6;     /* Dark-scene indicator, focus ring, highlight */
+  --ym-viridian-tint-dark: rgba(15, 92, 77, 0.38);
+  --ym-viridian-hover-dark: rgba(46, 196, 166, 0.24);
+  --ym-viridian-active-dark: rgba(46, 196, 166, 0.36);
+  --ym-viridian-sec-dark: rgba(46, 196, 166, 0.18);   /* In-stage small-green secondary CTA */
+  --ym-viridian-sec-hover: rgba(46, 196, 166, 0.30);
+  --ym-viridian-tint-light: rgba(15, 92, 77, 0.14);
+  --ym-viridian-hover-light: rgba(15, 92, 77, 0.10);
+
+  --ym-brass: #B48332;               /* Editorial accent bar & studio badge */
+  --ym-brass-bright: #D9A74A;        /* Dark-scene numerals & telemetry */
+  --ym-brass-tint-dark: rgba(180, 131, 50, 0.22);
+  --ym-brass-tint-light: rgba(180, 131, 50, 0.14);
+
+  /* Semantic accents */
+  --ym-alert: #E06C5A;
+  --ym-thermal: #E8944A;
+
+  /* -------------------- 2. Pure Transparent Zero-Border Optics -------------------- */
+  /* Dark Exhibit Realm (Universal Smoked Pure Optical Glass — crisp on BOTH bright sun & pitch-black space, ZERO 1px borders) */
+  --ym-dark-void: #0B0E0D;
+  --ym-dark-glass-shell: rgba(14, 20, 19, 0.14);     /* Outer HUD ultra-clear smoked optical glass */
+  --ym-dark-glass-panel: rgba(12, 18, 17, 0.22);     /* Desktop side panel clear optical glass (legible over bright sky!) */
+  --ym-dark-glass-sheet: rgba(11, 16, 15, 0.42);     /* Mobile/Pad expanded reading sheet optical veil */
+  --ym-dark-glass-modal: rgba(10, 15, 14, 0.68);     /* Full-museum quick switcher modal veil */
+  --ym-dark-btn-veil: rgba(24, 34, 32, 0.46);        /* Universal tonal button veil */
+  --ym-dark-btn-subtle: rgba(20, 30, 28, 0.36);      /* Subtle brand/tile optical surface */
+  --ym-dark-blur: blur(20px) saturate(1.20);
+  --ym-dark-blur-heavy: blur(28px) saturate(1.28);
+
+  /* Light Ceramic Studio Realm (Homepage) */
+  --ym-light-studio: #F3F4F2;
+  --ym-light-glass-shell: rgba(243, 244, 242, 0.02);
+  --ym-light-glass-sheet: rgba(243, 244, 242, 0.34);
+  --ym-light-glass-modal: rgba(243, 244, 242, 0.62);
+  --ym-light-btn-veil: rgba(20, 25, 24, 0.065);      /* Light-scene button optical presence (no border!) */
+  --ym-light-btn-hover: rgba(15, 92, 77, 0.14);
+  --ym-light-blur: blur(20px) saturate(1.15);
+  --ym-light-blur-heavy: blur(28px) saturate(1.20);
+
+  /* -------------------- 3. Ink & Optical Legibility Halos -------------------- */
+  --ym-ink-dark-primary: #F3F4F2;
+  --ym-ink-dark-secondary: #D2DAD7;
+  --ym-ink-dark-muted: #9AA8A3;
+  --ym-text-halo-dark: 0 1px 10px rgba(4, 7, 10, 0.92), 0 0 3px rgba(4, 7, 10, 0.96);
+  --ym-icon-halo-dark: drop-shadow(0 1px 4px rgba(4, 7, 10, 0.85));
+
+  --ym-ink-light-primary: #141918;
+  --ym-ink-light-secondary: #3D4744;
+  --ym-ink-light-muted: #5A6562;
+  --ym-text-halo-light: 0 1px 10px rgba(243, 244, 242, 0.96), 0 0 3px rgba(243, 244, 242, 0.98);
+  --ym-icon-halo-light: drop-shadow(0 1px 3px rgba(243, 244, 242, 0.92));
+
+  /* -------------------- 4. Geometry, Motion & Typography -------------------- */
+  --ym-radius: 0px;
+  --ym-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ym-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --ym-font-num: "Chakra Petch", "DIN Alternate", "Bahnschrift", "JetBrains Mono", ui-monospace, monospace;
+  --ym-font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  /* -------------------- 5. Safe Area & Z-Index Ladder -------------------- */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  --ym-z-canvas: 1;
+  --ym-z-callouts: 10;
+  --ym-z-hud: 24;
+  --ym-z-bottom: 26;
+  --ym-z-topbar: 30;
+  --ym-z-drawer: 36;
+  --ym-z-popover: 42;
+  --ym-z-modal: 60;
+  --ym-z-loader: 80;
+  --ym-bottom-hud-h: 68px;
+}
+
+/* Global Modern Viewport & Touch Hygiene */
+html, body {
+  height: 100dvh;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Global Accessible Keyboard Focus Ring (Zero permanent border, visible only on keyboard focus) */
+:focus-visible {
+  outline: 2px solid var(--ym-viridian-bright) !important;
+  outline-offset: 2px !important;
+}
+
+/* Touch Device Utility: Hide desktop keyboard hints automatically on touch screens */
+@media (hover: none), (pointer: coarse) {
+  .kbd-hint,
+  .tool-kbd,
+  .ym-desktop-only {
+    display: none !important;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

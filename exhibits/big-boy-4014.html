@@ -1706,6 +1706,8 @@
     }
   </style>
 
+  <link rel="stylesheet" href="../shared/museum-tokens.css" />
+  <link rel="stylesheet" href="../shared/museum-shell.css" />
 </head>
 <body>
   <div id="loader">
@@ -1786,7 +1788,7 @@
       </button>
       <button class="tool-btn active" type="button" id="btn-bgm" title="背景音乐开关（谢尔曼山西部原野交响）" aria-label="背景音乐开关" aria-pressed="true">
         <svg class="ui-ico" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-        <span>音乐</span>
+        <span>BGM</span>
       </button>
       <button class="tool-btn active" type="button" id="btn-audio" title="蒸汽音效开关" aria-label="蒸汽音效开关" aria-pressed="true">
         <svg class="ui-ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
@@ -2577,7 +2579,7 @@
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 900 ? 1.5 : 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.92;
     renderer.shadowMap.enabled = true;
@@ -6786,5 +6788,6 @@
     })();
   </script>
 
+  <script type="module" src="../shared/museum-shell.js"></script>
 </body>
 </html>

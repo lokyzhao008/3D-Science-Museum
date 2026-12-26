@@ -1,10 +1,11 @@
 {
   "museum": {
-    "title": "给右右的科普",
+    "title": "给右右的科学馆",
+    "titleEn": "YOUYOU 3D MUSEUM",
     "subtitle": "3D 工程星图观测台",
-    "version": "17.1.0",
-    "edition": "V17.1 Full-Museum 8-Exhibit Cinema Edition (Centered HUD + Zero-Border CTA Rules)",
-    "updated": "2026-12-15"
+    "version": "18.0.0",
+    "edition": "V18.0 Unified Pure-Optical 9-Exhibit Museum",
+    "updated": "2026-12-25"
   },
   "exhibits": [
     {
@@ -12,6 +13,7 @@
       "year": 1941,
       "eraLabel": "1941 蒸汽时代",
       "title": "Big Boy 4014",
+      "shortTitle": "大男孩蒸汽机车",
       "subtitle": "联合太平洋 4-8-8-4 巨型蒸汽机车",
       "category": "rail",
       "categoryLabel": "轨道传奇",
@@ -21,53 +23,14 @@
       "orbitSpeed": 0.085,
       "initialAngle": 0.65,
       "specs": [
-        {
-          "label": "车体全长",
-          "value": "40.5",
-          "unit": "m"
-        },
-        {
-          "label": "满载总重",
-          "value": "548",
-          "unit": "t"
-        },
-        {
-          "label": "牵引功率",
-          "value": "6,290",
-          "unit": "hp"
-        }
+        { "label": "车体全长", "value": "40.5", "unit": "m" },
+        { "label": "满载总重", "value": "548", "unit": "t" },
+        { "label": "牵引功率", "value": "6,290", "unit": "hp" }
       ],
       "annotations": [
-        {
-          "label": "高压火箱锅炉",
-          "detail": "20.7 bar 过热蒸汽",
-          "anchor": [
-            0.35,
-            0.85,
-            0
-          ],
-          "side": "left"
-        },
-        {
-          "label": "4-8-8-4 铰接动轮",
-          "detail": "16 动轮分节过弯",
-          "anchor": [
-            0.75,
-            0.05,
-            0.25
-          ],
-          "side": "right"
-        },
-        {
-          "label": "巨型煤水车",
-          "detail": "28 吨煤 · 95 吨水",
-          "anchor": [
-            -1.85,
-            0.42,
-            0
-          ],
-          "side": "left"
-        }
+        { "label": "高压火箱锅炉", "detail": "20.7 bar 过热蒸汽", "anchor": [0.35, 0.85, 0.0], "side": "left" },
+        { "label": "4-8-8-4 铰接动轮", "detail": "16 动轮分节过弯", "anchor": [0.75, 0.05, 0.25], "side": "right" },
+        { "label": "巨型煤水车", "detail": "28 吨煤 · 95 吨水", "anchor": [-1.85, 0.42, 0.0], "side": "left" }
       ],
       "highlights": "看它像巨龙一样分节转弯的铰接底盘，16 个巨大动轮同时发力翻越落基山脉。",
       "url": "./exhibits/big-boy-4014.html",
@@ -80,62 +43,24 @@
       "year": 1969,
       "eraLabel": "1969 阿波罗登月",
       "title": "NASA 土星五号",
+      "shortTitle": "土星五号",
       "subtitle": "阿波罗 11 号三级超重型登月火箭",
       "category": "space",
       "categoryLabel": "航天探索",
       "themeColor": "#F97316",
       "secondaryColor": "#38BDF8",
-      "orbitRadius": 19.5,
+      "orbitRadius": 19.2,
       "orbitSpeed": 0.062,
       "initialAngle": 2.35,
       "specs": [
-        {
-          "label": "箭体全高",
-          "value": "110.6",
-          "unit": "m"
-        },
-        {
-          "label": "起飞推力",
-          "value": "34.5",
-          "unit": "MN"
-        },
-        {
-          "label": "地月运力",
-          "value": "48.6",
-          "unit": "t"
-        }
+        { "label": "箭体全高", "value": "110.6", "unit": "m" },
+        { "label": "起飞推力", "value": "34.5", "unit": "MN" },
+        { "label": "地月运力", "value": "48.6", "unit": "t" }
       ],
       "annotations": [
-        {
-          "label": "阿波罗指令舱",
-          "detail": "3 人乘组 · 逃逸塔",
-          "anchor": [
-            -0.35,
-            2.35,
-            0
-          ],
-          "side": "left"
-        },
-        {
-          "label": "S-II 液氢液氧级",
-          "detail": "5×J-2 真空引擎",
-          "anchor": [
-            0.15,
-            1.05,
-            0.25
-          ],
-          "side": "right"
-        },
-        {
-          "label": "5×F-1 一级推力",
-          "detail": "34.5 MN · 13 t/s",
-          "anchor": [
-            0.42,
-            -0.45,
-            0.25
-          ],
-          "side": "left"
-        }
+        { "label": "阿波罗指令舱", "detail": "3 人乘组 · 逃逸塔", "anchor": [-0.35, 2.35, 0.0], "side": "left" },
+        { "label": "S-II 液氢液氧级", "detail": "5×J-2 真空引擎", "anchor": [0.15, 1.05, 0.25], "side": "right" },
+        { "label": "5×F-1 一级推力", "detail": "34.5 MN · 13 t/s", "anchor": [0.42, -0.45, 0.25], "side": "left" }
       ],
       "highlights": "5 台 F-1 巨型发动机同时点火，每秒吞掉 13 吨推进剂，把宇航员送上 38 万公里外的月球。",
       "url": "./exhibits/saturn-v.html",
@@ -148,62 +73,24 @@
       "year": 1976,
       "eraLabel": "1976 超音速纪元",
       "title": "协和超音速客机",
+      "shortTitle": "协和号",
       "subtitle": "2.04 马赫三角翼民航传奇",
       "category": "aviation",
       "categoryLabel": "超音速航空",
       "themeColor": "#0F5C4D",
       "secondaryColor": "#B48332",
-      "orbitRadius": 26,
+      "orbitRadius": 25.5,
       "orbitSpeed": 0.048,
       "initialAngle": 1.25,
       "specs": [
-        {
-          "label": "巡航速度",
-          "value": "2.04",
-          "unit": "Mach"
-        },
-        {
-          "label": "巡航高度",
-          "value": "18.3",
-          "unit": "km"
-        },
-        {
-          "label": "跨洋航时",
-          "value": "3.5",
-          "unit": "h"
-        }
+        { "label": "巡航速度", "value": "2.04", "unit": "Mach" },
+        { "label": "巡航高度", "value": "18.3", "unit": "km" },
+        { "label": "跨洋航时", "value": "3.5", "unit": "h" }
       ],
       "annotations": [
-        {
-          "label": "下垂式机头",
-          "detail": "起降下偏 12.5 度",
-          "anchor": [
-            1.45,
-            0.52,
-            0
-          ],
-          "side": "right"
-        },
-        {
-          "label": "双曲面三角翼",
-          "detail": "2.04 马赫巡航气动",
-          "anchor": [
-            -0.35,
-            0.55,
-            0.72
-          ],
-          "side": "left"
-        },
-        {
-          "label": "奥林匹斯加力引擎",
-          "detail": "4 台超音速涡喷",
-          "anchor": [
-            -1,
-            0.45,
-            -0.35
-          ],
-          "side": "left"
-        }
+        { "label": "下垂式机头", "detail": "起降下偏 12.5 度", "anchor": [1.45, 0.52, 0.0], "side": "right" },
+        { "label": "双曲面三角翼", "detail": "2.04 马赫巡航气动", "anchor": [-0.35, 0.55, 0.72], "side": "left" },
+        { "label": "奥林匹斯加力引擎", "detail": "4 台超音速涡喷", "anchor": [-1.0, 0.45, -0.35], "side": "left" }
       ],
       "highlights": "探索可下垂 12.5° 的尖机鼻与耐热护目镜联动、4 台奥林匹斯 593 加力马赫环，以及 2.04 马赫 127°C 热胀与 13 组油箱重心配平。",
       "url": "./exhibits/concorde.html",
@@ -216,130 +103,54 @@
       "year": 1998,
       "eraLabel": "1998 轨道家园",
       "title": "国际空间站 ISS",
+      "shortTitle": "国际空间站",
       "subtitle": "近地轨道人类常驻太空实验室",
       "category": "space",
       "categoryLabel": "航天探索",
       "themeColor": "#2EC4A6",
       "secondaryColor": "#D9A74A",
-      "orbitRadius": 32.5,
+      "orbitRadius": 31.8,
       "orbitSpeed": 0.038,
       "initialAngle": 3.55,
       "specs": [
-        {
-          "label": "桁架翼展",
-          "value": "109.0",
-          "unit": "m"
-        },
-        {
-          "label": "轨道速度",
-          "value": "7.66",
-          "unit": "km/s"
-        },
-        {
-          "label": "日出次数",
-          "value": "16",
-          "unit": "次/日"
-        }
+        { "label": "桁架翼展", "value": "109.0", "unit": "m" },
+        { "label": "轨道速度", "value": "7.66", "unit": "km/s" },
+        { "label": "日出次数", "value": "16", "unit": "次/日" }
       ],
       "annotations": [
-        {
-          "label": "琥珀金太阳能帆板",
-          "detail": "8 组双面 Kapton 供电翼",
-          "anchor": [
-            1.22,
-            1.24,
-            0.45
-          ],
-          "side": "right"
-        },
-        {
-          "label": "中心加压实验舱群",
-          "detail": "916 立方米微重力空间",
-          "anchor": [
-            0,
-            1.28,
-            0.15
-          ],
-          "side": "left"
-        },
-        {
-          "label": "对接龙飞船与穹顶舱",
-          "detail": "360 度俯瞰蔚蓝地球",
-          "anchor": [
-            0,
-            1.15,
-            0.95
-          ],
-          "side": "right"
-        }
+        { "label": "琥珀金太阳能帆板", "detail": "8 组双面 Kapton 供电翼", "anchor": [1.22, 1.24, 0.45], "side": "right" },
+        { "label": "中心加压实验舱群", "detail": "916 立方米微重力空间", "anchor": [0.0, 1.28, 0.15], "side": "left" },
+        { "label": "对接龙飞船与穹顶舱", "detail": "360 度俯瞰蔚蓝地球", "anchor": [0.0, 1.15, 0.95], "side": "right" }
       ],
       "highlights": "像太空乐高一样在轨拼接而成的足球场大小空间站，每 90 分钟环绕地球一整圈，在穹顶舱俯瞰蔚蓝地球。",
       "url": "./exhibits/iss.html",
       "status": "live",
       "iconType": "iss",
-      "timelineShort": "国际空间站"
+      "timelineShort": "空间站"
     },
     {
       "id": "shandong-cv17",
       "year": 2019,
       "eraLabel": "2019 深蓝航母",
       "title": "山东舰航母 CV-17",
+      "shortTitle": "山东舰",
       "subtitle": "中国首艘国产滑跃起飞常规动力航母",
       "category": "ocean",
       "categoryLabel": "深蓝海洋",
       "themeColor": "#0F5C4D",
       "secondaryColor": "#D9A74A",
-      "orbitRadius": 38.8,
+      "orbitRadius": 37.8,
       "orbitSpeed": 0.028,
       "initialAngle": 5.45,
       "specs": [
-        {
-          "label": "舰体全长",
-          "value": "305.0",
-          "unit": "m"
-        },
-        {
-          "label": "满载排水",
-          "value": "65,000",
-          "unit": "t"
-        },
-        {
-          "label": "滑跃倾角",
-          "value": "12",
-          "unit": "°"
-        }
+        { "label": "舰体全长", "value": "305.0", "unit": "m" },
+        { "label": "满载排水", "value": "65,000", "unit": "t" },
+        { "label": "滑跃倾角", "value": "12", "unit": "°" }
       ],
       "annotations": [
-        {
-          "label": "12° 上翘滑跃甲板",
-          "detail": "舰艏 17 舷号 · 歼-15 跃飞",
-          "anchor": [
-            1.18,
-            0.62,
-            0
-          ],
-          "side": "right"
-        },
-        {
-          "label": "双层舰桥舰岛",
-          "detail": "346A 相控阵雷达 · 航海舰桥",
-          "anchor": [
-            -0.36,
-            1.02,
-            -0.24
-          ],
-          "side": "left"
-        },
-        {
-          "label": "斜角甲板与舰载机",
-          "detail": "歼-15 飞鲨 · 直-18 编队",
-          "anchor": [
-            -0.68,
-            0.66,
-            0.18
-          ],
-          "side": "left"
-        }
+        { "label": "12° 上翘滑跃甲板", "detail": "舰艏 17 舷号 · 歼-15 跃飞", "anchor": [1.18, 0.62, 0.0], "side": "right" },
+        { "label": "双层舰桥舰岛", "detail": "346A 相控阵雷达 · 航海舰桥", "anchor": [-0.36, 1.02, -0.24], "side": "left" },
+        { "label": "斜角甲板与舰载机", "detail": "歼-15 飞鲨 · 直-18 编队", "anchor": [-0.68, 0.66, 0.18], "side": "left" }
       ],
       "highlights": "看歼-15 飞鲨舰载机冲上 12° 上翘滑跃甲板腾空而起，探索双层舰岛 346A 相控阵雷达与斜角阻拦甲板的精妙配合。",
       "url": "./exhibits/shandong-cv17.html",
@@ -352,65 +163,27 @@
       "year": 2026,
       "eraLabel": "2026 星舰纪元",
       "title": "SpaceX 星舰",
+      "shortTitle": "SpaceX 星舰",
       "subtitle": "Block 2 完全可复用深空运载系统",
       "category": "space",
       "categoryLabel": "航天探索",
       "themeColor": "#0A84FF",
       "secondaryColor": "#64D2FF",
-      "orbitRadius": 44.8,
+      "orbitRadius": 43.6,
       "orbitSpeed": 0.021,
       "initialAngle": 4.45,
       "specs": [
-        {
-          "label": "系统总高",
-          "value": "123.1",
-          "unit": "m"
-        },
-        {
-          "label": "起飞推力",
-          "value": "74.4",
-          "unit": "MN"
-        },
-        {
-          "label": "猛禽引擎",
-          "value": "33+6",
-          "unit": "台"
-        }
+        { "label": "系统总高", "value": "123.1", "unit": "m" },
+        { "label": "起飞推力", "value": "74.4", "unit": "MN" },
+        { "label": "猛禽引擎", "value": "33+6", "unit": "台" }
       ],
       "annotations": [
-        {
-          "label": "哑黑六边形隔热瓦",
-          "detail": "18,000 块陶瓷热盾",
-          "anchor": [
-            0.35,
-            1.85,
-            0.25
-          ],
-          "side": "right"
-        },
-        {
-          "label": "304L 不锈钢箭体",
-          "detail": "热分离环 · 筷子回收",
-          "anchor": [
-            -0.25,
-            0.88,
-            0.22
-          ],
-          "side": "left"
-        },
-        {
-          "label": "33×猛禽发动机",
-          "detail": "74.4 MN · 液氧甲烷",
-          "anchor": [
-            -0.32,
-            -0.58,
-            0.2
-          ],
-          "side": "left"
-        }
+        { "label": "哑黑六边形隔热瓦", "detail": "18,000 块陶瓷热盾", "anchor": [0.35, 1.85, 0.25], "side": "right" },
+        { "label": "304L 不锈钢箭体", "detail": "热分离环 · 筷子回收", "anchor": [-0.25, 0.88, 0.22], "side": "left" },
+        { "label": "33×猛禽发动机", "detail": "74.4 MN · 液氧甲烷", "anchor": [-0.32, -0.58, 0.2], "side": "left" }
       ],
       "highlights": "观察发射塔“筷子”机械臂如何凌空夹住 71 米高的助推器，以及 18,000 块黑色六边形隔热瓦。",
-      "url": "./exhibits/starship.html?v=3060185",
+      "url": "./exhibits/starship.html",
       "status": "live",
       "iconType": "starship",
       "timelineShort": "星舰"
@@ -420,62 +193,24 @@
       "year": 2026,
       "eraLabel": "2026 地面极速",
       "title": "F1 2026 极速赛车",
+      "shortTitle": "F1 赛车",
       "subtitle": "2026 FIA 主动气动与 1.6L V6 涡轮混动",
-      "category": "speed",
-      "categoryLabel": "地面极速",
+      "category": "land",
+      "categoryLabel": "陆地极速",
       "themeColor": "#0F5C4D",
       "secondaryColor": "#2EC4A6",
-      "orbitRadius": 50.2,
+      "orbitRadius": 49.0,
       "orbitSpeed": 0.017,
       "initialAngle": 2.95,
       "specs": [
-        {
-          "label": "最高尾速",
-          "value": "355",
-          "unit": "km/h"
-        },
-        {
-          "label": "电机功率",
-          "value": "350",
-          "unit": "kW"
-        },
-        {
-          "label": "整车最低重",
-          "value": "768",
-          "unit": "kg"
-        }
+        { "label": "最高尾速", "value": "355", "unit": "km/h" },
+        { "label": "电机功率", "value": "350", "unit": "kW" },
+        { "label": "整车最低重", "value": "768", "unit": "kg" }
       ],
       "annotations": [
-        {
-          "label": "四层碳纤维前翼",
-          "detail": "前轴下压力与气流外洗",
-          "anchor": [
-            1.42,
-            0.34,
-            0
-          ],
-          "side": "right"
-        },
-        {
-          "label": "碳纤单体壳 & Halo",
-          "detail": "12 吨承重钛合金守护环",
-          "anchor": [
-            0.22,
-            0.72,
-            0
-          ],
-          "side": "right"
-        },
-        {
-          "label": "1.6L V6 涡轮混动",
-          "detail": "热效率 >50% · MGU-K/H",
-          "anchor": [
-            -0.55,
-            0.56,
-            0.25
-          ],
-          "side": "left"
-        }
+        { "label": "四层碳纤维前翼", "detail": "前轴下压力与气流外洗", "anchor": [1.42, 0.34, 0.0], "side": "right" },
+        { "label": "碳纤单体壳 & Halo", "detail": "12 吨承重钛合金守护环", "anchor": [0.22, 0.72, 0.0], "side": "right" },
+        { "label": "1.6L V6 涡轮混动", "detail": "热效率 >50% · MGU-K/H", "anchor": [-0.55, 0.56, 0.25], "side": "left" }
       ],
       "highlights": "近距离鉴赏 2×2 碳纤维编织、4 支 2026 车队高光清漆涂装、倍耐力 P ZERO 轮胎与钻孔碳陶刹车盘，体验主动风洞与亚斯码头双车对决。",
       "url": "./exhibits/f1-racing-car.html",
@@ -488,68 +223,60 @@
       "year": 2026,
       "eraLabel": "2026 海上乐园",
       "title": "迪士尼探险号邮轮",
+      "shortTitle": "迪士尼探险号",
       "subtitle": "208,108 GT · 19 层甲板海上主题度假城",
       "category": "ocean",
       "categoryLabel": "深蓝海洋",
       "themeColor": "#0F5C4D",
       "secondaryColor": "#D9A74A",
-      "orbitRadius": 55.4,
+      "orbitRadius": 54.2,
       "orbitSpeed": 0.013,
       "initialAngle": 0.35,
       "specs": [
-        {
-          "label": "总吨位",
-          "value": "208,108",
-          "unit": "GT"
-        },
-        {
-          "label": "船体全长",
-          "value": "342.7",
-          "unit": "m"
-        },
-        {
-          "label": "甲板层数",
-          "value": "19",
-          "unit": "层"
-        }
+        { "label": "总吨位", "value": "208,108", "unit": "GT" },
+        { "label": "船体全长", "value": "342.7", "unit": "m" },
+        { "label": "甲板层数", "value": "19", "unit": "层" }
       ],
       "annotations": [
-        {
-          "label": "四座标志性红黑烟囱",
-          "detail": "经典邮轮轮廓 · 浮雕金边徽章",
-          "anchor": [
-            0.15,
-            1.08,
-            0
-          ],
-          "side": "right"
-        },
-        {
-          "label": "250m 海上过山车",
-          "detail": "Ironcycle 桁架钢轨环绕顶层甲板",
-          "anchor": [
-            -0.55,
-            1.02,
-            0.28
-          ],
-          "side": "left"
-        },
-        {
-          "label": "3×ABB 全回转吊舱",
-          "detail": "96 MW 绿色甲醇混合动力",
-          "anchor": [
-            -1.1,
-            0.25,
-            0
-          ],
-          "side": "left"
-        }
+        { "label": "四座标志性红黑烟囱", "detail": "经典邮轮轮廓 · 浮雕金边徽章", "anchor": [0.15, 1.08, 0.0], "side": "right" },
+        { "label": "250m 海上过山车", "detail": "Ironcycle 桁架钢轨环绕顶层甲板", "anchor": [-0.55, 1.02, 0.28], "side": "left" },
+        { "label": "3×ABB 全回转吊舱", "detail": "96 MW 绿色甲醇混合动力", "anchor": [-1.1, 0.25, 0.0], "side": "left" }
       ],
       "highlights": "畅游马六甲海峡物理海浪，6 层垂直爆炸拆解 19 层发光阳台客舱、奇想花园中庭、250 米海上过山车与水下全回转推进吊舱。",
       "url": "./exhibits/disney-adventure.html",
       "status": "live",
       "iconType": "disney-adventure",
-      "timelineShort": "迪士尼探险号"
+      "timelineShort": "探险号"
+    },
+    {
+      "id": "offroad-pickup",
+      "year": 2026,
+      "eraLabel": "1980s–2020s 越野传奇",
+      "title": "越野皮卡演进史",
+      "shortTitle": "越野皮卡",
+      "subtitle": "非承载梯形大梁 · 悬架革命与全地形四驱",
+      "category": "land",
+      "categoryLabel": "陆地极速",
+      "themeColor": "#B48332",
+      "secondaryColor": "#2EC4A6",
+      "orbitRadius": 59.4,
+      "orbitSpeed": 0.011,
+      "initialAngle": 1.85,
+      "specs": [
+        { "label": "演进跨度", "value": "40+", "unit": "年" },
+        { "label": "离地间隙", "value": "332", "unit": "mm" },
+        { "label": "三把差速锁", "value": "4×4", "unit": "全地形" }
+      ],
+      "annotations": [
+        { "label": "雕塑宽体越野车身", "detail": "高强度钢铝混合货箱", "anchor": [0.25, 0.88, 0.0], "side": "right" },
+        { "label": "非承载梯形大梁", "detail": "抗扭纵梁与传动轴", "anchor": [-0.25, 0.35, 0.25], "side": "left" },
+        { "label": "37 寸防脱轮毂", "detail": "长行程氮气减震悬架", "anchor": [0.85, 0.28, 0.45], "side": "right" }
+      ],
+      "highlights": "跨越 1980s–2020s 四十年机械演进，分层透视非承载梯形大梁、双叉臂氮气减震悬架、分动箱四驱与防脱轮毂如何征服戈壁岩石。",
+      "url": "./exhibits/offroad-pickup.html",
+      "status": "live",
+      "iconType": "offroad-pickup",
+      "timelineShort": "越野皮卡"
     }
   ]
 }

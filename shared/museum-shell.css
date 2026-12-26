@@ -1,0 +1,1639 @@
+/* ==========================================================================
+ * 给右右的科学馆 · YOUYOU 3D MUSEUM
+ * Shared Unified Exhibit Shell — Pure Optical Glass · Zero-Border · 5-Device
+ * Harmonized with Cinema Flagship V18.1:
+ *  - Centered Bottom HUD Bar on Desktop & Zero-Collision Mobile/Tablet Sheet
+ *  - Borderless Translucent Small-Green Secondary Actions + Solid #0F5C4D Next-Stage CTA
+ *  - Zero Exploration Stamps / Zero Passport UI
+ * ========================================================================== */
+
+/* ==================== 0. Base Canvas & Zero-Border Optical Discipline ==================== */
+html, body {
+  width: 100%;
+  height: 100dvh !important;
+  overflow: hidden !important;
+  background: var(--ym-dark-void);
+  color: var(--ym-ink-dark-primary);
+  font-family: var(--ym-font-sans);
+}
+
+#canvas-wrap,
+#canvas-container,
+canvas {
+  touch-action: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Hide legacy exploration stamps & toasts everywhere */
+#stamp-counter,
+#btn-stamps,
+#btn-stamps-badge,
+#btn-stamp-counter,
+.stamp-counter-btn,
+.stamp-counter-pill,
+#stamp-toast,
+#v18-stamp-toast,
+.v18-stamp-toast,
+#stamp-pins-layer,
+.stamp-pins-layer,
+.stamp-pin {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Strict Zero-Border & Zero-Radius across ALL HUD containers & interactive controls */
+header.top-bar,
+header.topbar,
+.top-bar,
+.topbar,
+.side-panel,
+#side-panel,
+#panel,
+.bottom-hud-bar,
+#bottom-hud-bar,
+#telemetry-bar,
+.live-telemetry,
+#museum-telemetry-bar,
+.bottom-dock,
+#bottom-dock,
+.shot-dock,
+#shot-dock,
+.cam-bar,
+#cam-bar,
+.inspector-card,
+#inspector-card,
+#hud-detail-card,
+#drive-hud,
+#kids-launch-dock,
+button,
+#panel button,
+#side-panel button,
+#env-switch button,
+.kids-nav-row button,
+a.back-portal-btn,
+a#btn-back-portal,
+.level-btn,
+.top-stage-btn,
+.tool-btn,
+.icon-btn,
+.dock-btn,
+.shot-pill,
+.pill,
+.env-btn,
+.action-btn,
+.kids-cta,
+.launch-dock-btn,
+.v171-stage-primary-cta,
+[role="button"] {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+}
+
+/* Restore crisp circular indicator dots ONLY */
+.tel-dot,
+.telem-pulse,
+#mt-dot,
+.ym-status-dot {
+  border-radius: 50% !important;
+}
+
+/* ==================== 1. Pure Optical Glass Surfaces & Text Halos ==================== */
+.top-bar,
+.topbar {
+  position: fixed !important;
+  top: calc(10px + var(--safe-top)) !important;
+  left: calc(14px + var(--safe-left)) !important;
+  right: calc(14px + var(--safe-right)) !important;
+  height: 52px !important;
+  padding: 0 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  background: var(--ym-dark-glass-shell) !important;
+  backdrop-filter: var(--ym-dark-blur) !important;
+  -webkit-backdrop-filter: var(--ym-dark-blur) !important;
+  z-index: var(--ym-z-topbar) !important;
+  flex-wrap: nowrap;
+}
+
+.top-bar::after,
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(46, 196, 166, 0.55), rgba(243, 244, 242, 0.14) 35%, rgba(217, 167, 74, 0.35) 100%);
+  pointer-events: none;
+}
+
+/* Clean inner containers: strictly transparent so glass never double-stacks */
+.top-left-cluster,
+.brand,
+.glass-pill,
+.level-nav,
+.top-stage-nav,
+.tool-group,
+.top-tools,
+.top-right,
+.env-bar,
+#env-switch,
+.panel-env-header,
+.side-panel-content,
+.panel-body,
+.dock-group,
+.dock-item,
+.dock-explode-group,
+.card,
+.kids-stage-box,
+.kids-diagram-wrap,
+.kids-diagram,
+.kids-nav-row,
+.story-card,
+.param-grid,
+.param-cell,
+.spec-grid,
+.spec-item {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.top-bar,
+.topbar,
+#side-panel,
+#panel,
+#bottom-hud-bar,
+#inspector-card,
+#hud-detail-card,
+#drive-hud {
+  text-shadow: var(--ym-text-halo-dark);
+}
+
+.top-bar svg,
+.topbar svg,
+#bottom-hud-bar svg,
+#side-panel svg,
+#panel svg {
+  filter: var(--ym-icon-halo-dark);
+}
+
+/* ==================== 2. Unified Brand & Topbar Controls (Tonal Zero-Border) ==================== */
+.top-left-cluster {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+#btn-back-portal,
+.back-portal-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  height: 40px;
+  padding: 0 12px !important;
+  background: var(--ym-dark-btn-veil) !important;
+  color: var(--ym-ink-dark-primary) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ym-ease), transform 0.12s ease !important;
+}
+
+#btn-back-portal:hover,
+.back-portal-btn:hover {
+  background: var(--ym-viridian-hover-dark) !important;
+  color: #FFFFFF !important;
+}
+
+#btn-back-portal:active,
+.back-portal-btn:active {
+  background: var(--ym-viridian-active-dark) !important;
+  transform: scale(0.97);
+}
+
+.top-bar .brand,
+.topbar .brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-height: 44px !important;
+  padding: 0 10px !important;
+  background: var(--ym-dark-btn-subtle) !important;
+  cursor: pointer;
+  min-width: 0;
+  transition: background-color 0.18s var(--ym-ease) !important;
+}
+
+.top-bar .brand:hover,
+.topbar .brand:hover {
+  background: var(--ym-viridian-hover-dark) !important;
+}
+
+.ym-brand-emblem {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ym-brand-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.ym-brand-eyebrow {
+  font-family: var(--ym-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ym-brass-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ym-brand-name-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ym-ink-dark-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ym-switcher-caret {
+  width: 14px;
+  height: 14px;
+  color: var(--ym-viridian-bright);
+  flex-shrink: 0;
+  transition: transform 0.2s var(--ym-ease);
+}
+
+.brand.ym-brand-upgraded .brand-badge,
+.brand.ym-brand-upgraded .brand-emblem,
+.brand.ym-brand-upgraded .brand-version,
+.brand.ym-brand-upgraded .brand-tag,
+.brand.ym-brand-upgraded .brand-kicker,
+.brand.ym-brand-upgraded .brand-eyebrow,
+.brand.ym-brand-upgraded .brand-sub,
+.brand.ym-brand-upgraded .brand-title,
+.brand.ym-brand-upgraded .brand-copy,
+.brand.ym-brand-upgraded .brand-meta {
+  display: none !important;
+}
+
+/* ==================== 3. Unified 4-State Zero-Border Button Language ==================== */
+.level-nav,
+.top-stage-nav {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 0 1 auto;
+}
+.level-nav::-webkit-scrollbar,
+.top-stage-nav::-webkit-scrollbar { display: none; }
+
+.level-btn,
+.top-stage-btn {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  height: 40px;
+  padding: 0 11px !important;
+  background: var(--ym-dark-btn-veil) !important;
+  color: var(--ym-ink-dark-primary) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ym-ease), color 0.18s var(--ym-ease), transform 0.12s ease !important;
+}
+
+.level-btn:hover,
+.top-stage-btn:hover {
+  background: var(--ym-viridian-hover-dark) !important;
+  color: #FFFFFF !important;
+}
+
+.level-btn:active,
+.top-stage-btn:active {
+  transform: scale(0.97);
+}
+
+.level-btn.active,
+.top-stage-btn.active {
+  background: var(--ym-viridian-tint-dark) !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+/* Floating 2px Viridian active indicator bar via ::after (Zero CSS border!) */
+.level-btn.active::after,
+.top-stage-btn.active::after,
+.tool-btn.active::after,
+.top-right .icon-btn.active::after,
+.dock-btn.active::after,
+.shot-pill.active::after,
+.cam-bar .pill.active::after,
+.env-btn.active::after,
+#env-switch button.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ym-viridian-bright);
+  pointer-events: none;
+}
+
+.level-btn .level-num,
+.top-stage-btn .top-stage-num,
+.level-btn .lvl-num {
+  font-family: var(--ym-font-num) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: var(--ym-ink-dark-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.level-btn.active .level-num,
+.top-stage-btn.active .top-stage-num,
+.level-btn.active .lvl-num {
+  color: var(--ym-brass-bright) !important;
+}
+
+.tool-group,
+.top-tools,
+.top-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  flex-shrink: 0 !important;
+}
+
+.tool-btn,
+.top-right .icon-btn {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  height: 40px;
+  padding: 0 10px !important;
+  background: var(--ym-dark-btn-veil) !important;
+  color: var(--ym-ink-dark-primary) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ym-ease), transform 0.12s ease !important;
+}
+
+.tool-btn:hover,
+.top-right .icon-btn:hover {
+  background: var(--ym-viridian-hover-dark) !important;
+  color: #FFFFFF !important;
+}
+
+.tool-btn:active,
+.top-right .icon-btn:active {
+  transform: scale(0.97);
+}
+
+.tool-btn.active,
+.top-right .icon-btn.active {
+  background: var(--ym-viridian-tint-dark) !important;
+  color: #FFFFFF !important;
+}
+
+/* Right Panel In-Stage Secondary Actions: V18.1 Translucent Small-Green (Zero Border) */
+#side-panel button:not(.v171-stage-primary-cta):not(.close-btn):not(.hud-detail-close):not(.env-btn):not(#drawer-handle-v83):not(#sheet-handle):not(.primary):not(.kids-cta),
+#panel button:not(.v171-stage-primary-cta):not(.close-btn):not(.hud-detail-close):not(.env-btn):not(#drawer-handle-v83):not(#sheet-handle):not(.primary):not(.kids-cta) {
+  position: relative !important;
+  min-height: 44px !important;
+  min-width: 44px !important;
+  padding: 0 12px !important;
+  background: var(--ym-viridian-sec-dark) !important;
+  color: #E2FBF5 !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ym-ease), color 0.18s var(--ym-ease), transform 0.12s ease !important;
+}
+
+#side-panel button:not(.v171-stage-primary-cta):not(.close-btn):not(.hud-detail-close):not(.env-btn):not(#drawer-handle-v83):not(#sheet-handle):not(.primary):not(.kids-cta):hover,
+#panel button:not(.v171-stage-primary-cta):not(.close-btn):not(.hud-detail-close):not(.env-btn):not(#drawer-handle-v83):not(#sheet-handle):not(.primary):not(.kids-cta):hover {
+  background: var(--ym-viridian-sec-hover) !important;
+  color: #FFFFFF !important;
+}
+
+#side-panel button:not(.v171-stage-primary-cta):not(.close-btn):not(.hud-detail-close):not(.env-btn):not(#drawer-handle-v83):not(#sheet-handle):not(.primary):not(.kids-cta).active,
+#panel button:not(.v171-stage-primary-cta):not(.close-btn):not(.hud-detail-close):not(.env-btn):not(#drawer-handle-v83):not(#sheet-handle):not(.primary):not(.kids-cta).active {
+  background: var(--ym-viridian-active-dark) !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+/* Primary Solid Viridian CTAs (including V18.1 Bottom Next-Stage CTA #0F5C4D) */
+.v171-stage-cta-footer {
+  flex: 0 0 auto !important;
+  padding: 10px 14px 12px !important;
+  margin-top: auto !important;
+  background: transparent !important;
+}
+
+.v171-stage-primary-cta,
+.action-btn.primary,
+.kids-cta,
+.launch-dock-btn.primary,
+.btn-primary,
+button.primary-cta {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  min-height: 44px !important;
+  padding: 10px 16px !important;
+  background: var(--ym-viridian) !important;
+  color: #F3F4F2 !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  text-shadow: none !important;
+  cursor: pointer !important;
+  transition: background-color 0.18s var(--ym-ease), color 0.18s var(--ym-ease), transform 0.12s ease !important;
+}
+
+.v171-stage-primary-cta:hover,
+.action-btn.primary:hover,
+.kids-cta:hover,
+.launch-dock-btn.primary:hover {
+  background: var(--ym-viridian-hover) !important;
+  color: #FFFFFF !important;
+}
+
+.v171-stage-primary-cta:active,
+.action-btn.primary:active,
+.kids-cta:active,
+.launch-dock-btn.primary:active {
+  background: var(--ym-viridian-active) !important;
+  transform: scale(0.98);
+}
+
+.v171-stage-primary-cta svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+/* Dock & Environment Buttons (Smoked Optical Veil — Zero Border) */
+.dock-btn,
+.shot-pill,
+.cam-bar .pill,
+.env-btn,
+#env-switch button,
+.launch-dock-btn:not(.primary) {
+  position: relative !important;
+  min-height: 44px !important;
+  min-width: 44px !important;
+  padding: 0 11px !important;
+  background: var(--ym-dark-btn-veil) !important;
+  color: var(--ym-ink-dark-primary) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ym-ease), transform 0.12s ease !important;
+}
+
+.dock-btn:hover,
+.shot-pill:hover,
+.cam-bar .pill:hover,
+.env-btn:hover,
+#env-switch button:hover {
+  background: var(--ym-viridian-hover-dark) !important;
+  color: #FFFFFF !important;
+}
+
+.dock-btn.active,
+.shot-pill.active,
+.cam-bar .pill.active,
+.env-btn.active,
+#env-switch button.active {
+  background: var(--ym-viridian-tint-dark) !important;
+  background-image: none !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+/* ==================== 4. Right Reading Panel / Mobile Bottom Sheet ==================== */
+#side-panel,
+#panel {
+  position: fixed !important;
+  top: calc(74px + var(--safe-top)) !important;
+  right: calc(14px + var(--safe-right)) !important;
+  bottom: calc(84px + var(--safe-bottom)) !important;
+  left: auto !important;
+  width: 344px !important;
+  max-height: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  background: var(--ym-dark-glass-panel) !important;
+  backdrop-filter: var(--ym-dark-blur) !important;
+  -webkit-backdrop-filter: var(--ym-dark-blur) !important;
+  z-index: var(--ym-z-drawer) !important;
+  transition: transform 0.28s var(--ym-ease), opacity 0.22s var(--ym-ease) !important;
+}
+
+#side-panel:not(:has(.side-panel-content)) {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y !important;
+}
+
+#side-panel::before,
+#panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ym-viridian-bright), var(--ym-brass-bright));
+  pointer-events: none;
+  z-index: 2;
+}
+
+#side-panel.collapsed,
+#panel.collapsed,
+body.panel-collapsed #side-panel,
+body.panel-collapsed #panel,
+body.cinema-mode #side-panel,
+body.cinema-mode #panel,
+#side-panel.cinema-hidden,
+#panel.cinema-hidden {
+  transform: translateX(calc(100% + 28px)) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.panel-env-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+  width: 100% !important;
+  padding: 10px 14px 8px !important;
+  box-sizing: border-box !important;
+}
+
+.env-bar,
+#env-switch {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.env-btn,
+#env-switch button {
+  min-width: 0 !important;
+  width: 100% !important;
+  min-height: 44px !important;
+  padding: 0 6px !important;
+  font-size: 12px !important;
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.side-panel-content,
+.panel-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y !important;
+  padding: 10px 14px 12px !important;
+}
+
+.story-card,
+.detail-highlights,
+.kids-story {
+  position: relative;
+  padding-left: 12px !important;
+}
+.story-card::before,
+.detail-highlights::before,
+.kids-story::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 3px;
+  background: var(--ym-brass);
+}
+
+#drawer-handle-v83,
+#sheet-handle {
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  min-height: 44px !important;
+  padding: 6px 14px !important;
+  flex-shrink: 0 !important;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+/* ==================== 5. Bottom HUD Bar (V18.1 Centered Desktop + Zero-Collision) ==================== */
+#bottom-hud-bar,
+.bottom-hud-bar {
+  position: fixed !important;
+  left: calc(14px + var(--safe-left)) !important;
+  right: calc(14px + var(--safe-right)) !important;
+  bottom: calc(12px + var(--safe-bottom)) !important;
+  top: auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  pointer-events: none !important;
+  z-index: var(--ym-z-bottom) !important;
+  transition: transform 0.26s var(--ym-ease), opacity 0.2s var(--ym-ease) !important;
+}
+
+/* Ultrawide desktop (>= 1760px): telemetry pins cleanly bottom-left while dock stays dead-center */
+@media (min-width: 1760px) {
+  #bottom-hud-bar #telemetry-bar,
+  #bottom-hud-bar .live-telemetry,
+  #bottom-hud-bar #museum-telemetry-bar,
+  .bottom-hud-bar #telemetry-bar,
+  .bottom-hud-bar .live-telemetry,
+  .bottom-hud-bar #museum-telemetry-bar {
+    position: absolute !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    max-width: calc(50vw - 445px) !important;
+  }
+}
+
+body.cinema-mode #bottom-hud-bar,
+body.cinema-mode .bottom-hud-bar,
+body.cinema-mode .top-bar,
+body.cinema-mode .topbar {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+#telemetry-bar,
+.live-telemetry,
+#museum-telemetry-bar {
+  pointer-events: auto !important;
+  position: relative !important;
+  left: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-height: 48px !important;
+  padding: 4px 12px !important;
+  flex: 0 0 auto !important;
+  max-width: 42vw !important;
+  overflow-x: auto !important;
+  scrollbar-width: none;
+  background: var(--ym-dark-glass-shell) !important;
+  backdrop-filter: var(--ym-dark-blur) !important;
+  -webkit-backdrop-filter: var(--ym-dark-blur) !important;
+  white-space: nowrap;
+}
+#telemetry-bar::-webkit-scrollbar,
+.live-telemetry::-webkit-scrollbar,
+#museum-telemetry-bar::-webkit-scrollbar { display: none; }
+
+.bottom-dock,
+#bottom-dock,
+.shot-dock,
+#shot-dock,
+.cam-bar,
+#cam-bar {
+  pointer-events: auto !important;
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: 48px !important;
+  padding: 2px 6px !important;
+  flex: 0 1 auto !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x !important;
+  scrollbar-width: none;
+  background: var(--ym-dark-glass-shell) !important;
+  backdrop-filter: var(--ym-dark-blur) !important;
+  -webkit-backdrop-filter: var(--ym-dark-blur) !important;
+  flex-wrap: nowrap !important;
+}
+.bottom-dock::-webkit-scrollbar,
+.shot-dock::-webkit-scrollbar,
+.cam-bar::-webkit-scrollbar { display: none; }
+
+#camera-dock-shots,
+.dock-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  flex-shrink: 0 !important;
+}
+
+.shot-pill,
+.dock-btn,
+.cam-bar .pill {
+  flex: 0 0 auto !important;
+  white-space: nowrap !important;
+  width: auto !important;
+}
+
+.cam-bar .pill {
+  padding: 0 8px !important;
+  font-size: 12px !important;
+}
+
+.ym-cam-scroll {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x !important;
+  scrollbar-width: none;
+  padding-right: 14px;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+}
+.ym-cam-scroll::-webkit-scrollbar { display: none; }
+
+.ym-dock-pinned {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  flex: 0 0 auto !important;
+}
+
+.dock-divider {
+  width: 1px !important;
+  height: 22px !important;
+  background: rgba(243, 244, 242, 0.18) !important;
+  flex-shrink: 0 !important;
+}
+
+/* ==================== 6. Oversized 44px Ergonomic Explode Range Slider ==================== */
+.dock-item,
+.dock-explode-group {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+  min-height: 44px !important;
+  padding: 0 6px !important;
+}
+
+input[type="range"]#explode-slider,
+input[type="range"].dock-explode-slider,
+input[type="range"]#throttle-slider {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 96px !important;
+  height: 44px !important;
+  background: transparent !important;
+  cursor: pointer;
+  margin: 0 !important;
+  padding: 0 !important;
+  touch-action: pan-x !important;
+}
+
+input[type="range"]#explode-slider::-webkit-slider-runnable-track,
+input[type="range"].dock-explode-slider::-webkit-slider-runnable-track,
+input[type="range"]#throttle-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  background: rgba(243, 244, 242, 0.28);
+  border-radius: 0;
+}
+
+input[type="range"]#explode-slider::-webkit-slider-thumb,
+input[type="range"].dock-explode-slider::-webkit-slider-thumb,
+input[type="range"]#throttle-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -8px;
+  background: var(--ym-viridian-bright);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(15, 92, 77, 0.35);
+}
+
+input[type="range"]#explode-slider::-moz-range-track,
+input[type="range"].dock-explode-slider::-moz-range-track {
+  height: 4px;
+  background: rgba(243, 244, 242, 0.28);
+  border: none;
+}
+
+input[type="range"]#explode-slider::-moz-range-thumb,
+input[type="range"].dock-explode-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--ym-viridian-bright);
+  border: none;
+  border-radius: 50%;
+}
+
+#btn-exit-cinema {
+  position: fixed !important;
+  top: calc(14px + var(--safe-top)) !important;
+  right: calc(14px + var(--safe-right)) !important;
+  min-height: 44px !important;
+  padding: 0 16px !important;
+  background: var(--ym-dark-glass-sheet) !important;
+  backdrop-filter: var(--ym-dark-blur) !important;
+  -webkit-backdrop-filter: var(--ym-dark-blur) !important;
+  color: var(--ym-ink-dark-primary) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  z-index: var(--ym-z-popover) !important;
+}
+
+#drive-hud,
+#kids-launch-dock {
+  bottom: calc(var(--ym-bottom-hud-h) + 18px + var(--safe-bottom)) !important;
+  background: var(--ym-dark-glass-sheet) !important;
+  backdrop-filter: var(--ym-dark-blur) !important;
+  -webkit-backdrop-filter: var(--ym-dark-blur) !important;
+  max-width: calc(100vw - 24px - var(--safe-left) - var(--safe-right)) !important;
+  overflow-x: auto !important;
+}
+
+/* ==================== 7. Shared Mobile Explode Popover & Quick Switcher Modal ==================== */
+.ym-mobile-explode-btn {
+  display: none !important;
+}
+
+#ym-explode-popover {
+  position: fixed;
+  left: calc(12px + var(--safe-left));
+  right: calc(12px + var(--safe-right));
+  bottom: calc(var(--ym-bottom-hud-h) + 14px + var(--safe-bottom));
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  min-height: 52px;
+  background: var(--ym-dark-glass-sheet);
+  backdrop-filter: var(--ym-dark-blur-heavy);
+  -webkit-backdrop-filter: var(--ym-dark-blur-heavy);
+  z-index: var(--ym-z-popover);
+}
+#ym-explode-popover.is-open {
+  display: flex;
+}
+#ym-explode-popover::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--ym-viridian-bright);
+}
+
+#ym-switcher-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 9, 8, 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: var(--ym-z-modal);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: calc(16px + var(--safe-top)) calc(16px + var(--safe-right)) calc(16px + var(--safe-bottom)) calc(16px + var(--safe-left));
+}
+#ym-switcher-backdrop.is-open {
+  display: flex;
+}
+
+.ym-switcher-panel {
+  position: relative;
+  width: min(680px, 100%);
+  max-height: min(82dvh, 640px);
+  display: flex;
+  flex-direction: column;
+  background: var(--ym-dark-glass-modal);
+  backdrop-filter: var(--ym-dark-blur-heavy);
+  -webkit-backdrop-filter: var(--ym-dark-blur-heavy);
+  color: var(--ym-ink-dark-primary);
+  text-shadow: var(--ym-text-halo-dark);
+  overflow: hidden;
+}
+.ym-switcher-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ym-viridian-bright), var(--ym-brass-bright));
+}
+
+.ym-switcher-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  flex-shrink: 0;
+}
+
+.ym-switcher-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ym-switcher-title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.ym-catalog-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--ym-brass-tint-dark);
+  color: var(--ym-brass-bright);
+  font-family: var(--ym-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ym-switcher-close {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ym-dark-btn-veil);
+  color: var(--ym-ink-dark-primary);
+  cursor: pointer;
+}
+.ym-switcher-close:hover {
+  background: var(--ym-viridian-hover-dark);
+}
+
+.ym-switcher-grid {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 18px 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+}
+
+.ym-switcher-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  background: var(--ym-dark-btn-veil);
+  color: var(--ym-ink-dark-primary);
+  text-decoration: none;
+  min-height: 76px;
+  transition: background-color 0.18s var(--ym-ease);
+}
+.ym-switcher-card:hover {
+  background: var(--ym-viridian-hover-dark);
+}
+.ym-switcher-card.is-current {
+  background: var(--ym-viridian-tint-dark);
+}
+.ym-switcher-card.is-current::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ym-viridian-bright);
+}
+
+.ym-sc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--ym-font-mono);
+  font-size: 12px;
+  color: var(--ym-brass-bright);
+}
+
+.ym-sc-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ym-ink-dark-primary);
+}
+
+.ym-sc-sub {
+  font-size: 12px;
+  color: var(--ym-ink-dark-secondary);
+}
+
+.ym-sc-current {
+  font-family: var(--ym-font-mono);
+  font-size: 12px;
+  color: var(--ym-viridian-bright);
+  font-weight: 700;
+}
+
+#ym-touch-hint {
+  position: fixed;
+  top: calc(72px + var(--safe-top));
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  padding: 8px 16px;
+  background: var(--ym-dark-glass-sheet);
+  backdrop-filter: var(--ym-dark-blur);
+  -webkit-backdrop-filter: var(--ym-dark-blur);
+  color: var(--ym-ink-dark-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  z-index: var(--ym-z-popover);
+  transition: opacity 0.3s var(--ym-ease), transform 0.3s var(--ym-ease);
+}
+#ym-touch-hint.is-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+ * 8. MONOTONIC RESPONSIVE BREAKPOINTS (Wide -> Narrow, ZERO Cascade Conflicts)
+ * ========================================================================== */
+
+/* ---------- Tier 1: iPad Landscape & Small Laptop (901px – 1179px) ---------- */
+@media (max-width: 1179px) {
+  .ym-brand-eyebrow {
+    display: none !important;
+  }
+
+  .level-btn:not(.active) .level-lbl,
+  .top-stage-btn:not(.active) .top-stage-lbl {
+    display: none !important;
+  }
+
+  .level-btn,
+  .top-stage-btn {
+    padding: 0 10px !important;
+  }
+
+  .tool-btn span,
+  .top-right .icon-btn .btn-label {
+    display: none !important;
+  }
+
+  .tool-btn,
+  .top-right .icon-btn {
+    padding: 0 !important;
+    width: 44px !important;
+  }
+
+  #side-panel,
+  #panel {
+    width: 304px !important;
+  }
+
+  .tel-status,
+  .telem-status,
+  .mt-status {
+    display: none !important;
+  }
+
+  #telemetry-bar,
+  .live-telemetry,
+  #museum-telemetry-bar {
+    max-width: 34vw !important;
+    gap: 8px !important;
+    padding: 4px 10px !important;
+  }
+
+  .bottom-dock,
+  #bottom-dock,
+  .shot-dock,
+  #shot-dock,
+  .cam-bar,
+  #cam-bar {
+    flex: 1 1 auto !important;
+    justify-content: flex-start !important;
+  }
+
+  input[type="range"]#explode-slider,
+  input[type="range"].dock-explode-slider {
+    width: 76px !important;
+  }
+}
+
+/* ---------- Tier 2: iPad Portrait (641px – 900px) ---------- */
+@media (max-width: 900px) {
+  .top-bar,
+  .topbar {
+    left: calc(10px + var(--safe-left)) !important;
+    right: calc(10px + var(--safe-right)) !important;
+    padding: 0 6px !important;
+  }
+
+  .level-btn:not(.active) .level-lbl,
+  .top-stage-btn:not(.active) .top-stage-lbl {
+    display: none !important;
+  }
+
+  #side-panel,
+  #panel {
+    top: auto !important;
+    left: calc(10px + var(--safe-left)) !important;
+    right: calc(10px + var(--safe-right)) !important;
+    bottom: calc(10px + var(--safe-bottom)) !important;
+    width: auto !important;
+    max-height: 50dvh !important;
+    background: var(--ym-dark-glass-sheet) !important;
+    backdrop-filter: var(--ym-dark-blur-heavy) !important;
+    -webkit-backdrop-filter: var(--ym-dark-blur-heavy) !important;
+  }
+
+  #side-panel.collapsed,
+  #panel.collapsed,
+  body.panel-collapsed #side-panel,
+  body.panel-collapsed #panel {
+    transform: translateY(calc(100% + 24px)) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  #drawer-handle-v83,
+  #sheet-handle {
+    display: flex !important;
+  }
+
+  body.ym-drawer-open #bottom-hud-bar,
+  body.ym-drawer-open .bottom-hud-bar {
+    transform: translateY(calc(100% + 28px)) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  #bottom-hud-bar,
+  .bottom-hud-bar {
+    left: calc(10px + var(--safe-left)) !important;
+    right: calc(10px + var(--safe-right)) !important;
+    bottom: calc(10px + var(--safe-bottom)) !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+  }
+
+  #telemetry-bar,
+  .live-telemetry,
+  #museum-telemetry-bar {
+    max-width: 100% !important;
+    min-height: 36px !important;
+    padding: 4px 10px !important;
+    justify-content: space-between !important;
+  }
+
+  .bottom-dock,
+  #bottom-dock,
+  .shot-dock,
+  #shot-dock,
+  .cam-bar,
+  #cam-bar {
+    width: 100% !important;
+    min-height: 48px !important;
+    justify-content: flex-start !important;
+  }
+
+  #inspector-card,
+  #hud-detail-card {
+    top: calc(70px + var(--safe-top)) !important;
+    left: calc(10px + var(--safe-left)) !important;
+    right: calc(10px + var(--safe-right)) !important;
+    width: auto !important;
+    max-width: 420px !important;
+    background: var(--ym-dark-glass-sheet) !important;
+    backdrop-filter: var(--ym-dark-blur-heavy) !important;
+    -webkit-backdrop-filter: var(--ym-dark-blur-heavy) !important;
+  }
+}
+
+/* ---------- Tier 3: Mobile Portrait (<= 640px, including 390x844 & 375x667) ---------- */
+@media (max-width: 640px) {
+  .top-bar,
+  .topbar {
+    top: calc(6px + var(--safe-top)) !important;
+    left: calc(8px + var(--safe-left)) !important;
+    right: calc(8px + var(--safe-right)) !important;
+    height: auto !important;
+    padding: 4px 6px !important;
+    flex-wrap: wrap !important;
+    row-gap: 4px !important;
+    column-gap: 4px !important;
+  }
+
+  .top-left-cluster {
+    order: 1 !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    gap: 4px !important;
+  }
+
+  #btn-back-portal span,
+  .back-portal-btn span {
+    display: none !important;
+  }
+  #btn-back-portal,
+  .back-portal-btn {
+    width: 44px !important;
+    padding: 0 !important;
+  }
+
+  .top-bar .brand,
+  .topbar .brand {
+    display: inline-flex !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    padding: 0 8px !important;
+    gap: 6px !important;
+  }
+  .ym-brand-emblem {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .ym-brand-name-row {
+    font-size: 13px !important;
+  }
+
+  .tool-group,
+  .top-tools,
+  .top-right {
+    order: 2 !important;
+    gap: 3px !important;
+  }
+
+  #btn-cinema-mode,
+  #btn-cinema,
+  #btn-top-xray,
+  #btn-quality {
+    display: none !important;
+  }
+
+  .level-nav,
+  .top-stage-nav {
+    order: 3 !important;
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 4px !important;
+    overflow: visible !important;
+  }
+
+  .level-btn,
+  .top-stage-btn {
+    width: 100% !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 0 4px !important;
+    justify-content: center !important;
+  }
+
+  .level-btn .level-lbl,
+  .top-stage-btn .top-stage-lbl {
+    display: none !important;
+  }
+
+  .dock-item:has(#explode-slider),
+  .dock-explode-group {
+    display: none !important;
+  }
+
+  .ym-mobile-explode-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 0 10px !important;
+    background: var(--ym-dark-btn-veil) !important;
+    color: var(--ym-ink-dark-primary) !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    flex-shrink: 0 !important;
+  }
+  .ym-mobile-explode-btn.active {
+    background: var(--ym-viridian-tint-dark) !important;
+  }
+
+  #side-panel,
+  #panel {
+    left: calc(8px + var(--safe-left)) !important;
+    right: calc(8px + var(--safe-right)) !important;
+    bottom: calc(8px + var(--safe-bottom)) !important;
+    max-height: 55dvh !important;
+  }
+
+  #bottom-hud-bar,
+  .bottom-hud-bar {
+    left: calc(8px + var(--safe-left)) !important;
+    right: calc(8px + var(--safe-right)) !important;
+    bottom: calc(8px + var(--safe-bottom)) !important;
+    gap: 4px !important;
+  }
+
+  #telemetry-bar,
+  .live-telemetry,
+  #museum-telemetry-bar {
+    min-height: 32px !important;
+    padding: 2px 8px !important;
+    font-size: 12px !important;
+  }
+
+  .anno-pin,
+  .ex-pin {
+    display: none !important;
+  }
+  body.ym-drawer-open #hud-callouts,
+  body.ym-drawer-open #hud-labels-layer {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .bottom-dock,
+  #bottom-dock,
+  .shot-dock,
+  #shot-dock,
+  .cam-bar,
+  #cam-bar {
+    overflow: hidden !important;
+    justify-content: space-between !important;
+  }
+
+  .bottom-dock .dock-divider,
+  .shot-dock .dock-divider,
+  .cam-bar .dock-divider {
+    display: none !important;
+  }
+
+  #btn-reset-cam span {
+    display: none !important;
+  }
+  #btn-reset-cam {
+    min-width: 44px !important;
+    padding: 0 10px !important;
+  }
+}
+
+/* ---------- Tier 4: Mobile Landscape & Short Viewports (max-height <= 500px) ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .top-bar,
+  .topbar {
+    top: calc(6px + var(--safe-top)) !important;
+    height: 44px !important;
+    flex-wrap: nowrap !important;
+    padding: 0 6px !important;
+  }
+
+  .ym-brand-eyebrow { display: none !important; }
+  .level-nav,
+  .top-stage-nav {
+    order: 2 !important;
+    flex: 0 1 auto !important;
+    width: auto !important;
+    display: flex !important;
+  }
+  .level-btn,
+  .top-stage-btn {
+    width: 44px !important;
+    min-height: 40px !important;
+    height: 40px !important;
+  }
+  .level-btn .level-lbl,
+  .top-stage-btn .top-stage-lbl {
+    display: none !important;
+  }
+
+  #telemetry-bar,
+  .live-telemetry,
+  #museum-telemetry-bar {
+    display: none !important;
+  }
+
+  #side-panel,
+  #panel {
+    top: calc(56px + var(--safe-top)) !important;
+    bottom: calc(8px + var(--safe-bottom)) !important;
+    right: calc(8px + var(--safe-right)) !important;
+    left: auto !important;
+    width: min(320px, 46vw) !important;
+    max-height: none !important;
+  }
+
+  #side-panel.collapsed,
+  #panel.collapsed,
+  body.panel-collapsed #side-panel,
+  body.panel-collapsed #panel {
+    transform: translateX(calc(100% + 24px)) !important;
+  }
+
+  body.ym-drawer-open #bottom-hud-bar,
+  body.ym-drawer-open .bottom-hud-bar {
+    transform: none !important;
+    opacity: 1 !important;
+    pointer-events: none !important;
+    right: calc(min(320px, 46vw) + 18px + var(--safe-right)) !important;
+  }
+}
+
+/* Hide ALL legacy V18.0 floating 3D stamp pins (concorde / starship / etc.) */
+.v18-stamp-pin,
+#v18-stamp-pins-layer,
+[class*="v18-stamp"],
+[class*="stamp-pin"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* High-specificity Zero-Border Override against legacy exhibit inline border-bottom !important rules */
+.top-bar .level-btn,
+.top-bar .level-btn.active,
+.topbar .top-stage-btn,
+.topbar .top-stage-btn.active,
+.top-bar .tool-btn,
+.top-bar .tool-btn.active,
+.topbar .icon-btn,
+.topbar .icon-btn.active,
+.top-bar #btn-bgm,
+.top-bar #btn-bgm.active,
+.topbar #btn-bgm,
+.topbar #btn-bgm.active,
+.topbar #btn-sound,
+.topbar #btn-sound.active,
+.top-bar #btn-audio,
+.top-bar #btn-audio.active,
+.top-bar #btn-toggle-panel,
+.top-bar #btn-toggle-panel.active,
+.topbar #btn-panel-toggle,
+.topbar #btn-panel-toggle.active,
+.bottom-dock .dock-btn,
+.bottom-dock .dock-btn.active,
+.shot-dock .shot-pill,
+.shot-dock .shot-pill.active,
+.cam-bar .pill,
+.cam-bar .pill.active {
+  border: none !important;
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+}
+
+/* Landscape short-viewport #drive-hud containment (big-boy-4014) */
+@media (max-height: 500px) and (orientation: landscape) {
+  #drive-hud {
+    left: calc(10px + var(--safe-left)) !important;
+    right: calc(10px + var(--safe-right)) !important;
+    transform: none !important;
+    max-width: calc(100vw - 20px - var(--safe-left) - var(--safe-right)) !important;
+    overflow-x: auto !important;
+    justify-content: flex-start !important;
+  }
+}
+
+/* Final high-specificity Zero-Border Guarantee for all panel, env, whistle & interactive buttons */
+#side-panel button,
+#side-panel button.active,
+#panel button,
+#panel button.active,
+#env-switch button,
+#env-switch button.active,
+.panel-env-header button,
+.panel-env-header button.active,
+#drive-hud button,
+#drive-hud button.active,
+#btn-whistle,
+#btn-whistle.active,
+.side-panel-content button,
+.side-panel-content button.active,
+.panel-body button,
+.panel-body button.active {
+  border: none !important;
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+}
+
+.ex-pin,
+.anno-pin,
+.part-pin,
+.hotspot-pin,
+#hud-labels-layer button,
+#hud-callouts button,
+[id^="s1-p"] {
+  border: none !important;
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+}
+
+.bottom-dock .shot-pill,
+.bottom-dock .shot-pill.active,
+#camera-dock-shots .shot-pill,
+#camera-dock-shots .shot-pill.active,
+#bottom-hud-bar .shot-pill,
+#bottom-hud-bar .shot-pill.active {
+  border: none !important;
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  border-left: none !important;
+}

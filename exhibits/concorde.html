@@ -1265,6 +1265,8 @@
     }
   </style>
 
+  <link rel="stylesheet" href="../shared/museum-tokens.css" />
+  <link rel="stylesheet" href="../shared/museum-shell.css" />
 </head>
 <body>
   <div id="loader">
@@ -1611,7 +1613,7 @@
       logarithmicDepthBuffer: true,
       powerPreference: 'high-performance'
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 900 ? 1.5 : 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.14;
@@ -5593,5 +5595,6 @@
     })();
   </script>
 
+  <script type="module" src="../shared/museum-shell.js"></script>
 </body>
 </html>
